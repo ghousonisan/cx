@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { asset } from "@/lib/assets";
 import { primaryNav, site } from "@/lib/site";
@@ -15,11 +15,14 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
-  // Close everything on navigation.
-  useEffect(() => {
+  // Close the mobile menu and any dropdown when the route changes. Resetting
+  // during render keeps this out of an effect, so there is no extra pass.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setOpen(false);
     setOpenMenu(null);
-  }, [pathname]);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full">
