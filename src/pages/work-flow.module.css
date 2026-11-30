@@ -1,0 +1,268 @@
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  max-width: 555px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pill {
+  composes: heroPill from "../styles/shared.module.css";
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: var(--text-h1-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+.accent {
+  composes: gradientText from "../styles/shared.module.css";
+}
+
+.subtitle {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Orbit illustration — fixed 349 × 317 stage from the design. */
+.orbitClip {
+  width: 100%;
+  overflow: hidden;
+}
+
+.orbitStage {
+  position: relative;
+  width: 349px;
+  height: 317px;
+  margin-inline: auto;
+  transform: scale(0.9);
+  transform-origin: top center;
+}
+
+.orbitTrack {
+  position: absolute;
+  top: 28.87px;
+  left: 0;
+  width: 346px;
+  height: 259.75px;
+  transform: rotate(90.29deg);
+}
+
+.orbitChip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3.3px solid rgba(222, 222, 222, 0.2);
+  border-radius: 15px;
+  background: var(--color-white);
+}
+
+.orbitChip img {
+  width: 28px;
+  height: 28px;
+}
+
+/* --- Phases ------------------------------------------------------- */
+
+.phasesSection {
+  padding-block: 96px;
+}
+
+.phasesInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 96px;
+}
+
+.phasesHeading {
+  max-width: 596px;
+}
+
+.phases {
+  display: flex;
+  width: 100%;
+  max-width: 1042px;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.visual {
+  display: flex;
+  width: 100%;
+  max-width: 412px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 28px;
+}
+
+.visualCard {
+  width: 100%;
+  padding: 28px;
+  border: 6px solid rgba(227, 226, 226, 0.14);
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 2.415px 12.075px 0 rgba(0, 0, 0, 0.05);
+}
+
+.visualIconRow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.visualIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  background-image: linear-gradient(to bottom, #e97735, #ffbc64);
+}
+
+.visualIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--color-heading);
+}
+
+.feature img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.phaseText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.phaseHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.phaseHead > img {
+  width: 32px;
+  height: 32px;
+}
+
+.phaseTitle {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.phaseLead {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+.phaseBody {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+@media (min-width: 640px) {
+  .orbitStage {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-h1);
+  }
+
+  .subtitle {
+    font-size: var(--text-h6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 120px;
+  }
+
+  .heroInner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .orbitClip {
+    width: auto;
+  }
+
+  .phase {
+    flex-direction: row;
+    gap: 133px;
+  }
+
+  .phaseReverse {
+    flex-direction: row-reverse;
+  }
+}

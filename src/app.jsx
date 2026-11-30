@@ -1,0 +1,86 @@
+import { useEffect } from "react";
+import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import HomePage from "@/pages/home";
+import AboutPage from "@/pages/about";
+import ContactPage from "@/pages/contact";
+import WorkFlowPage from "@/pages/work-flow";
+import ServicesPage from "@/pages/services";
+import ServiceDetailPage from "@/pages/service-detail";
+import CaseStudiesPage from "@/pages/case-studies";
+import CaseStudyDetailPage from "@/pages/case-study-detail";
+import CareersPage from "@/pages/careers";
+import JobDetailPage from "@/pages/job-detail";
+import {
+  CookiePolicyPage,
+  PrivacyPolicyPage,
+  TermsPage,
+} from "@/pages/legal";
+import NotFoundPage from "@/pages/not-found";
+
+/**
+ * Browsers restore the previous scroll position on a client-side navigation,
+ * so reset it whenever the path changes. An in-page #hash is left alone.
+ */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function Layout() {
+  return (
+    <>
+      <ScrollToTop />
+      <Header />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="contact" element={<ContactPage />} />
+        <Route path="work-flow" element={<WorkFlowPage />} />
+
+        <Route path="services">
+          <Route index element={<ServicesPage />} />
+          <Route path=":slug" element={<ServiceDetailPage />} />
+        </Route>
+
+        <Route path="case-studies">
+          <Route index element={<CaseStudiesPage />} />
+          <Route path=":slug" element={<CaseStudyDetailPage />} />
+        </Route>
+
+        <Route path="careers">
+          <Route index element={<CareersPage />} />
+          <Route path=":category/:job" element={<JobDetailPage />} />
+        </Route>
+
+        <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="terms-and-conditions" element={<TermsPage />} />
+        <Route path="cookie-policy" element={<CookiePolicyPage />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

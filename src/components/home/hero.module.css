@@ -1,0 +1,221 @@
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  overflow: hidden;
+  margin: 18px auto 0;
+  padding: 64px var(--page-gutter);
+  border-end-start-radius: 72px;
+  border-end-end-radius: 72px;
+  background-image:
+    linear-gradient(0deg, rgb(234, 250, 255) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(248, 248, 248, 0) 100%);
+  box-shadow: 0 4px 23.1px 0 rgba(0, 0, 0, 0.07);
+}
+
+/* Decorative orbit ring behind the hero. */
+.orbitRing {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  display: block;
+  width: 1365px;
+  height: 1365px;
+  transform: translateX(-50%) rotate(-90deg);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.orbitRing img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: var(--page-max);
+  flex-direction: column;
+  align-items: center;
+  gap: 72px;
+  margin-inline: auto;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  max-width: 746px;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  font-size: var(--text-h1-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-navy);
+}
+
+.accent {
+  composes: gradientText from "../../styles/shared.module.css";
+}
+
+.subtitle {
+  font-size: var(--text-h6-sm);
+  text-align: center;
+  color: var(--color-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* --- Industry diagram --------------------------------------------- */
+
+.stageClip {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Fixed 478px stage from the design, scaled down on small screens. */
+.stage {
+  width: 478px;
+  margin-inline: auto;
+  transform: scale(0.62);
+  transform-origin: top center;
+}
+
+.diagram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50.26px;
+}
+
+.halo {
+  position: absolute;
+  top: 75.39px;
+  left: 30.71px;
+  display: block;
+  width: 416.58px;
+  height: 90.46px;
+  pointer-events: none;
+}
+
+.flowLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 478px;
+  height: 241.23px;
+  pointer-events: none;
+}
+
+.flowLine {
+  position: absolute;
+  display: block;
+}
+
+.flowLine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.centreDrop {
+  position: absolute;
+  top: 51.37px;
+  left: 239px;
+  display: block;
+  width: 1px;
+  height: 48.02px;
+}
+
+.centreDrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chipRowTop,
+.chipRowBottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.chipRowTop {
+  width: 100%;
+  gap: 58.08px;
+}
+
+.chipRowBottom {
+  gap: 56.96px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9.828px;
+  border: 4.914px solid rgba(219, 219, 219, 0.22);
+  border-radius: 999px;
+  background: var(--color-white);
+}
+
+.chip img {
+  width: 29.48px;
+  height: 29.48px;
+}
+
+.badge {
+  position: relative;
+  padding: 8.94px 31.27px;
+  border: 1.117px solid var(--color-orange);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.21);
+  font-size: 17.87px;
+  font-weight: 500;
+  color: var(--color-body);
+}
+
+@media (min-width: 640px) {
+  .stage {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-h1);
+  }
+
+  .subtitle {
+    font-size: var(--text-h6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-inline: 100px;
+  }
+}

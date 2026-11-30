@@ -1,0 +1,399 @@
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+
+.section {
+  composes: section from "../styles/shared.module.css";
+}
+
+.sectionMuted {
+  composes: sectionMuted from "../styles/shared.module.css";
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.pill {
+  composes: heroPill from "../styles/shared.module.css";
+}
+
+.accent {
+  composes: gradientText from "../styles/shared.module.css";
+}
+
+.centeredHeading {
+  max-width: 780px;
+  margin-inline: auto;
+  gap: 20px;
+}
+
+/* --- Index -------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.cardLink {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 24px;
+  transition: box-shadow 0.15s ease;
+}
+
+.cardLink:hover {
+  box-shadow: 0 8px 28px rgba(13, 36, 75, 0.1);
+}
+
+.industry {
+  width: fit-content;
+  padding: 4px 16px;
+  border-radius: 24px;
+  background: var(--color-ice);
+  font-size: 13px;
+  color: var(--color-navy);
+}
+
+.cardTitle {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.cardBody {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+.cardStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.cardStat {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardStatLabel {
+  order: 2;
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+.cardStatValue {
+  composes: statValue from "../styles/shared.module.css";
+  order: 1;
+  font-size: var(--text-h5);
+}
+
+.cardMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 16px;
+  color: var(--color-blue);
+}
+
+.cardMore img {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Detail ------------------------------------------------------- */
+
+.detailHeroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.detailHead {
+  display: flex;
+  max-width: 860px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detailTitle {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+.detailIntro {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.metaItem > img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.metaText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaLabel {
+  font-size: 16px;
+  color: var(--color-heading);
+}
+
+.metaValue {
+  font-size: 12px;
+  color: var(--color-body);
+}
+
+/* Metric grid */
+
+.metrics {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.metricValueLg {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: var(--text-h3-sm);
+}
+
+.metricValueMd {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: var(--text-h4);
+}
+
+.metricLabelLg {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.metricLabelMd {
+  font-size: 18px;
+  color: var(--color-body);
+}
+
+/* About / challenges */
+
+.prose {
+  display: flex;
+  max-width: 900px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.proseTitle {
+  font-size: var(--text-h3-sm);
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.proseBody {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+.challenges {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+}
+
+.challenge {
+  composes: cardOutline from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.challengeTitle {
+  font-size: var(--text-h6);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+/* Before / after */
+
+.shift {
+  display: grid;
+  width: 100%;
+  gap: 32px;
+}
+
+.shiftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shiftHeading {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-body);
+}
+
+.shiftHeadingAfter {
+  composes: shiftHeading;
+  color: var(--color-navy);
+}
+
+.shiftList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shiftCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-grey-1);
+  border-radius: 16px;
+  background: var(--color-white-2);
+}
+
+.shiftCardAfter {
+  composes: shiftCard;
+  border-color: var(--color-neutral-300);
+  background: var(--color-white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.shiftCard > img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.shiftText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shiftTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.shiftBody {
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+/* Approach */
+
+.approach {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+}
+
+.approachStep {
+  composes: card from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approachNumber {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-image: var(--gradient-navy);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.approachTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.approachBody {
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+@media (min-width: 768px) {
+  .grid,
+  .shift,
+  .challenges,
+  .approach {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailTitle,
+  .proseTitle {
+    font-size: var(--text-h3);
+  }
+
+  .detailIntro,
+  .metricLabelLg {
+    font-size: var(--text-h6);
+  }
+
+  .metricValueLg {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .challenges,
+  .approach {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

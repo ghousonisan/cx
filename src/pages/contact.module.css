@@ -1,0 +1,101 @@
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  max-width: 415px;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: var(--text-h3-sm);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.subtitle {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.detailIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 8px;
+  border: 4px solid rgba(219, 219, 219, 0.22);
+  border-radius: 10px;
+  background: var(--color-white);
+}
+
+.detailIcon img {
+  width: 24px;
+  height: 24px;
+}
+
+.detailText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailLabel {
+  font-size: 16px;
+  color: var(--color-heading);
+}
+
+.detailValue {
+  font-size: 12px;
+  color: var(--color-body);
+  transition: color 0.15s ease;
+}
+
+a.detailValue:hover {
+  color: var(--color-blue);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-h3);
+  }
+
+  .subtitle {
+    font-size: var(--text-h6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}

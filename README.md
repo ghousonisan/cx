@@ -6,72 +6,119 @@ Figma file.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
-- **Tailwind CSS v4** — design tokens live in `src/app/globals.css` under `@theme`
-- Fonts via `next/font/google`: Outfit (primary), Oxanium, Manrope, DM Sans,
-  Poppins, Anton, Playfair Display SC
+- **React 19** with plain JSX (no TypeScript)
+- **Vite 7** for dev server and build
+- **React Router 7** for routing
+- **CSS Modules** for styling — design tokens are CSS custom properties in
+  `src/styles/globals.css`
+- Fonts loaded from Google Fonts in `index.html`: Outfit (primary), Oxanium,
+  Manrope, DM Sans, Poppins, Anton, Playfair Display SC
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # production build
-npm run start   # serve the production build
+npm run dev       # http://localhost:5173
+npm run build     # production build into dist/
+npm run preview   # serve the production build
 npm run lint
 ```
 
 ## Project layout
 
 ```
+index.html                 app shell, font links, base meta tags
+vite.config.js             Vite config, "@" → src alias
 src/
-  app/                     one directory per route
-    page.tsx               home
-    about/ contact/ work-flow/ careers/ services/ case-studies/
-    privacy-policy/ terms-and-conditions/ cookie-policy/
+  main.jsx                 createRoot + <BrowserRouter>
+  app.jsx                  route table, shared layout, scroll restoration
+  pages/                   one component per route, each with its CSS module
+    home.jsx
+    about.jsx about.module.css
+    contact.jsx contact.module.css
+    work-flow.jsx work-flow.module.css
+    services.jsx service-detail.jsx services.module.css
+    case-studies.jsx case-study-detail.jsx case-studies.module.css
+    careers.jsx job-detail.jsx careers.module.css
+    legal.jsx not-found.jsx
   components/
-    header.tsx footer.tsx  site shell, rendered by app/layout.tsx
-    ui.tsx                 Container, buttons, SectionHeading
-    home/                  the home page's sections
-    faq.tsx marquee.tsx contact-form.tsx application-form.tsx …
+    header.jsx footer.jsx brand.jsx    site shell
+    ui.jsx                             Container, buttons, SectionHeading
+    home/                              the home page's sections
+    faq.jsx marquee.jsx cta-panel.jsx legal-page.jsx
+    contact-form.jsx application-form.jsx form.module.css
   lib/
-    assets.ts              generated map of every Figma asset → /public/figma
-    site.ts                navigation, contact details, service list
-    services-content.ts    per-service page copy
-    case-studies-content.ts
-    careers-content.ts legal-content.ts
+    assets.js              generated map of every Figma asset → /figma/…
+    cx.js                  class-name join helper
+    use-page-meta.js       sets document.title and the meta description
+    site.js                navigation, contact details, service list
+    services-content.js case-studies-content.js
+    careers-content.js legal-content.js
+  styles/
+    globals.css            design tokens, resets, base element styles
+    shared.module.css      patterns modules pull in with `composes`
 public/figma/              assets exported from the Figma file
 ```
 
 ### Design tokens
 
-Colours, the type scale and font families are defined once in
-`src/app/globals.css` and consumed as Tailwind utilities — `text-navy`,
-`text-body`, `bg-ice`, `text-h3`, `font-oxanium`, and so on. Prefer these over
-raw hex values so the site stays in step with the Figma variables.
+Colours, the type scale, fonts, gradients and shadows are defined once as
+custom properties on `:root` in `src/styles/globals.css`, and consumed from
+CSS modules:
+
+```css
+/* Hero.module.css */
+.title {
+  color: var(--color-navy);
+  font-size: var(--text-h3);
+}
+```
+
+Prefer these over literal hex values so the site stays in step with the Figma
+variables.
+
+Patterns that repeat across pages — the page container, the rounded hero
+panel, section rhythm, the gradient headline accent, stat numbers, card
+surfaces — live in `src/styles/shared.module.css` and are pulled in with
+`composes`:
+
+```css
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+```
 
 ### Assets
 
 Everything under `public/figma/` was exported from the Figma file and is
-referenced through the generated `asset` map in `src/lib/assets.ts`, which keeps
-one key per file:
+referenced through the generated `asset` map in `src/lib/assets.js`, which
+keeps one key per file:
 
-```tsx
+```jsx
 import { asset } from "@/lib/assets";
 
-<Image src={asset.arrowRight02} alt="" width={20} height={20} />;
+<img src={asset.arrowRight02} alt="" />;
 ```
 
 ### Content
 
-Page copy is kept in `src/lib/*-content.ts` rather than inline in components, so
+Page copy lives in `src/lib/*-content.js` rather than inline in components, so
 the marketing text can be edited without touching layout code.
 
 ## Notes on the implementation
 
-- The forms (contact enquiry and job application) validate and show their
-  submitted state locally. The design does not specify a backend, so no endpoint
-  is wired up yet — point them at an API route or form service when one exists.
+- **The forms have no backend.** The contact enquiry and job application forms
+  validate and show their submitted state locally. The design does not specify
+  an endpoint, so none is wired up — point them at an API or form service when
+  one exists.
+- **Deploying needs an SPA fallback.** This is a client-rendered single-page
+  app, so the host must serve `index.html` for any unmatched path, otherwise
+  deep links like `/services/seo-and-sem` will 404 on refresh. On Netlify add
+  `/* /index.html 200` to a `_redirects` file; on Vercel add a catch-all
+  rewrite; on nginx use `try_files $uri /index.html`.
+- **SEO is weaker than server rendering.** Titles and meta descriptions are set
+  per route by `usePageMeta` after mount. If search visibility matters, a
+  prerender step or a move back to a framework with SSG is worth considering.
 - The home page's service cards use `position: sticky` to reproduce the stacked
   scroll behaviour from the prototype.
 - Layouts are responsive down to mobile. The Figma file also contains dedicated

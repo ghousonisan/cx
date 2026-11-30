@@ -1,0 +1,27 @@
+.wrap {
+  display: flex;
+  min-height: 48vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-block: 96px;
+  text-align: center;
+}
+
+.code {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: 64px;
+}
+
+.title {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.body {
+  max-width: 420px;
+  font-size: 16px;
+  color: var(--color-body);
+}

@@ -1,0 +1,327 @@
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+
+.section {
+  composes: section from "../styles/shared.module.css";
+}
+
+.sectionMuted {
+  composes: sectionMuted from "../styles/shared.module.css";
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.centeredHeading {
+  max-width: 760px;
+  margin-inline: auto;
+  gap: 20px;
+}
+
+.pill {
+  composes: heroPill from "../styles/shared.module.css";
+}
+
+.accent {
+  composes: gradientText from "../styles/shared.module.css";
+}
+
+/* --- Index grid --------------------------------------------------- */
+
+.grid {
+  display: grid;
+  width: 100%;
+  gap: 20px;
+}
+
+.cardLink {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 24px;
+  transition: box-shadow 0.15s ease;
+}
+
+.cardLink:hover {
+  box-shadow: 0 8px 28px rgba(13, 36, 75, 0.1);
+}
+
+.cardPhoto {
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.cardTitle {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.cardBody {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+.cardMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 16px;
+  color: var(--color-blue);
+}
+
+.cardMore img {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Detail page -------------------------------------------------- */
+
+.detailHeroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.detailCopy {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detailTitle {
+  font-size: var(--text-h1-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+.detailIntro {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.heroCta {
+  width: fit-content;
+}
+
+.detailVisual {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.detailPhoto {
+  width: 329px;
+  height: 299px;
+  border-radius: 123px;
+  object-fit: cover;
+}
+
+.quoteCard {
+  position: absolute;
+  bottom: -24px;
+  left: -24px;
+  display: flex;
+  max-width: 280px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-float);
+}
+
+.quoteCard > img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.quoteText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quoteTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.quoteBody {
+  font-size: 12px;
+  color: var(--color-body);
+}
+
+/* Metrics */
+
+.metrics {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.metric {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.metricValue {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: var(--text-h4);
+}
+
+.metricLabel {
+  font-size: var(--text-h6-sm);
+  text-align: center;
+  color: var(--color-body);
+}
+
+/* Workflow */
+
+.steps {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+}
+
+.step {
+  composes: card from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stepNumber {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: var(--text-h4);
+}
+
+.stepTitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+.stepBody {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+/* Tech stack */
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.logo {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Benefits */
+
+.benefits {
+  display: grid;
+  width: 100%;
+  gap: 16px;
+}
+
+.benefit {
+  composes: card from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefitPill {
+  width: fit-content;
+  padding: 4px 16px;
+  border-radius: 24px;
+  background: var(--color-ice);
+  font-size: 13px;
+  color: var(--color-navy);
+}
+
+.benefitTitle {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-heading);
+}
+
+@media (min-width: 768px) {
+  .grid,
+  .benefits,
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailTitle {
+    font-size: var(--text-h1);
+  }
+
+  .detailIntro,
+  .metricLabel {
+    font-size: var(--text-h6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid,
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detailHeroInner {
+    flex-direction: row;
+  }
+
+  .metrics {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .metric {
+    width: 230px;
+  }
+}

@@ -1,0 +1,86 @@
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.markHeader {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 54.5px;
+  height: 24.25px;
+}
+
+.markHeader img:first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26.69px;
+  height: 24.21px;
+}
+
+.markHeader img:last-child {
+  position: absolute;
+  top: 0;
+  left: 27.52px;
+  width: 27px;
+  height: 24.25px;
+}
+
+.markFooter {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 66px;
+  height: 36px;
+}
+
+.markFooter img:first-child {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 32.32px;
+  height: 29.32px;
+}
+
+.markFooter img:last-child {
+  position: absolute;
+  top: 2px;
+  left: 33px;
+  width: 32.73px;
+  height: 29.32px;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-family: var(--font-oxanium);
+  font-weight: 600;
+  font-size: 13.86px;
+  color: var(--color-navy-deep);
+}
+
+.tagline {
+  font-family: var(--font-poppins);
+  font-size: 5.45px;
+  letter-spacing: 0.109px;
+  color: var(--color-sky);
+}
+
+.footerName {
+  composes: name;
+  font-size: 18px;
+  color: var(--color-navy);
+}
+
+.footerTagline {
+  font-family: var(--font-outfit);
+  font-size: 8px;
+  letter-spacing: 0.16px;
+  color: var(--color-sky);
+}

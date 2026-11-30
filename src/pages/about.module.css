@@ -1,0 +1,332 @@
+.hero {
+  composes: pageHero from "../styles/shared.module.css";
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  max-width: 555px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pill {
+  composes: heroPill from "../styles/shared.module.css";
+}
+
+.title {
+  font-size: var(--text-h1-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+.accent {
+  composes: gradientText from "../styles/shared.module.css";
+}
+
+.subtitle {
+  font-size: var(--text-h6-sm);
+  color: var(--color-body);
+}
+
+.heroCta {
+  width: fit-content;
+}
+
+/* Three concentric orbits carrying the tools we work with. */
+.orbits {
+  position: relative;
+  width: 387px;
+  height: 387px;
+  flex-shrink: 0;
+  margin-inline: auto;
+  transform: scale(0.9);
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbitRing {
+  width: 100%;
+  height: 100%;
+}
+
+.orbitLogo {
+  position: absolute;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 0.4px solid var(--color-neutral-300);
+  border-radius: 999px;
+  background: var(--color-white);
+  filter: drop-shadow(0 0.5px 1.6px rgba(0, 0, 0, 0.11));
+}
+
+.orbitLogo img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+
+/* --- Sections ----------------------------------------------------- */
+
+.section {
+  composes: section from "../styles/shared.module.css";
+}
+
+.sectionMuted {
+  composes: sectionMuted from "../styles/shared.module.css";
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.centeredHeading {
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.metrics {
+  display: grid;
+  gap: 24px;
+}
+
+.metric {
+  composes: cardOutline from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metricValue {
+  composes: statValue from "../styles/shared.module.css";
+  font-size: var(--text-h4);
+}
+
+.metricBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metricLabel {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.metricNote {
+  font-size: 15px;
+  color: var(--color-body);
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.diffCard {
+  composes: card from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 32px;
+}
+
+.diffIcon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9.455px;
+  background-image: var(--gradient-navy);
+}
+
+.diffIcon img {
+  width: 40px;
+  height: 40px;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.cardBody {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+/* Growth rows */
+
+.growthList {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.growthRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.growthPanel {
+  display: flex;
+  width: 100%;
+  max-width: 460px;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 28px;
+  background: var(--color-white-2);
+}
+
+.growthCaption {
+  font-size: 14px;
+  color: var(--color-body);
+}
+
+.growthStats {
+  display: grid;
+  gap: 12px;
+}
+
+.growthStat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.growthStat img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.growthStatText {
+  display: flex;
+  flex-direction: column;
+}
+
+.growthStatValue {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.growthStatLabel {
+  font-size: 13px;
+  color: var(--color-body);
+}
+
+.growthText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.growthTitle {
+  font-size: var(--text-h5);
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.growthBody {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+/* What we build */
+
+.buildCard {
+  composes: card from "../styles/shared.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.buildCard > img {
+  width: 32px;
+  height: 32px;
+}
+
+@media (min-width: 640px) {
+  .metrics,
+  .cards,
+  .growthStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .orbits {
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-h1);
+  }
+
+  .subtitle {
+    font-size: var(--text-h6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroInner {
+    flex-direction: row;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .buildGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .growthRow {
+    flex-direction: row;
+    gap: 80px;
+  }
+
+  .growthRowReverse {
+    flex-direction: row-reverse;
+  }
+}

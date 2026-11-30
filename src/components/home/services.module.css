@@ -1,0 +1,143 @@
+.section {
+  composes: section from "../../styles/shared.module.css";
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.heading {
+  max-width: 736px;
+}
+
+/* The cards stack and pin as you scroll, as in the prototype. */
+.cards {
+  display: flex;
+  width: 100%;
+  max-width: 1015px;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.card {
+  position: sticky;
+  top: 96px;
+  overflow: hidden;
+  padding: 40px 28px;
+  border: 2px solid #f8f8f8;
+  border-radius: 24px;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  max-width: 336px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  width: fit-content;
+  background-clip: text;
+  color: transparent;
+  font-size: var(--text-h5);
+  font-weight: 500;
+}
+
+.body {
+  font-size: 16px;
+  color: var(--color-body);
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+}
+
+.tools {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  margin-right: -16px;
+}
+
+.tool {
+  display: flex;
+  width: 37px;
+  height: 37px;
+  align-items: center;
+  justify-content: center;
+  border: 0.385px solid var(--color-neutral-300);
+  border-radius: 999px;
+  background: var(--color-white);
+  filter: drop-shadow(0 0.51px 1.656px rgba(0, 0, 0, 0.11));
+}
+
+.tool img {
+  width: 20.5px;
+  height: 20.5px;
+  object-fit: contain;
+}
+
+.photo {
+  position: relative;
+  z-index: 1;
+  display: none;
+  width: 329px;
+  height: 299px;
+  flex-shrink: 0;
+}
+
+.photo > img:first-child {
+  width: 100%;
+  height: 100%;
+  border-radius: 123px;
+  object-fit: cover;
+}
+
+.ring {
+  position: absolute;
+  top: 16.5px;
+  left: -3px;
+  width: 150px;
+  height: 283.87px;
+  transform: rotate(90.23deg);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .photo {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: 63px 60px;
+  }
+
+  .cardInner {
+    flex-direction: row;
+    align-items: center;
+  }
+}

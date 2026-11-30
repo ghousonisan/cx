@@ -1,0 +1,170 @@
+/* --- AI Stack ----------------------------------------------------- */
+
+.aiSection {
+  composes: section from "../../styles/shared.module.css";
+}
+
+.aiInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.aiHeading {
+  max-width: 663px;
+  gap: 20px;
+}
+
+.aiDiagram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23.6px;
+}
+
+.aiLines {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: none;
+  width: 322px;
+  height: 362.94px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.aiLine {
+  position: absolute;
+  display: block;
+}
+
+.aiLine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.aiLineFlip {
+  transform: scaleY(-1) rotate(180deg);
+}
+
+.aiRoot {
+  position: relative;
+  display: flex;
+  height: 43.3px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.8px;
+  border-radius: 5.57px;
+  background: var(--color-white);
+  filter: drop-shadow(0 0 2.611px rgba(0, 0, 0, 0.09));
+}
+
+.aiRoot img {
+  width: 35.7px;
+  height: 35.2px;
+}
+
+.aiRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 58px;
+}
+
+.aiRowWide {
+  composes: aiRow;
+  gap: 63px;
+}
+
+.aiNodePlain {
+  position: relative;
+  display: block;
+}
+
+.aiNodePlain img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.aiNodeFramed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.19px;
+  border-radius: 7.6px;
+  background: var(--color-white);
+  filter: drop-shadow(0 0 3.561px rgba(0, 0, 0, 0.09));
+}
+
+.aiNodeFramed img {
+  object-fit: contain;
+}
+
+/* --- Tech Stack --------------------------------------------------- */
+
+.techSection {
+  padding-block: 40px;
+}
+
+.techPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  overflow: hidden;
+  padding: 64px 28px;
+  border-radius: 32px;
+  background-image: linear-gradient(
+    113.95deg,
+    rgb(233, 119, 53) 1.08%,
+    rgb(244, 158, 101) 24.7%,
+    rgb(255, 188, 100) 102.06%
+  );
+}
+
+.techHeading {
+  max-width: 710px;
+  gap: 15px;
+}
+
+.techMarquee {
+  width: 100%;
+  max-width: 693px;
+}
+
+.techLogo {
+  display: flex;
+  width: 52.85px;
+  height: 52.85px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 9.9px;
+  border: 0.55px solid var(--color-neutral-300);
+  border-radius: 8.8px;
+  background: var(--color-white);
+}
+
+.techLogo img {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .aiLines {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .techPanel {
+    padding-inline: 52px;
+  }
+}
