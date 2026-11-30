@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22.321" height="22.321" viewBox="0 0 22.321 22.321" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Facebook">
+<circle id="bg" cx="11.1602" cy="11.1602" r="9.76543" fill="url(#paint0_linear_0_627)"/>
+<path id="f" d="M14.7969 14.1467L15.2307 11.3904H12.517V9.60256C12.517 8.84833 12.8954 8.11269 14.1108 8.11269H15.3453V5.76614C15.3453 5.76614 14.2255 5.57991 13.1553 5.57991C10.9194 5.57991 9.45934 6.90029 9.45934 9.28969V11.3904H6.97497V14.1467H9.45934V20.8101C9.95811 20.8865 10.4684 20.9256 10.9882 20.9256C11.508 20.9256 12.0182 20.8865 12.517 20.8101V14.1467H14.7969Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_627" x1="11.1602" y1="1.39472" x2="11.1602" y2="20.8677" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18ACFE"/>
+<stop offset="1" stop-color="#0163E0"/>
+</linearGradient>
+</defs>
+</svg>

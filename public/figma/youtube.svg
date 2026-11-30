@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.2716" height="30.6914" viewBox="0 0 36.2716 30.6914" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="youtube" style="mix-blend-mode:plus-lighter" opacity="0.5" filter="url(#filter0_f_0_649)">
+<path id="bg" d="M8.54092 11.1194C8.63058 9.73916 9.74028 8.65745 11.1218 8.58901C13.1222 8.4899 15.9815 8.37037 18.1358 8.37037C20.2901 8.37037 23.1494 8.4899 25.1498 8.58901C26.5313 8.65745 27.641 9.73916 27.7307 11.1194C27.8166 12.4418 27.9012 14.069 27.9012 15.3457C27.9012 16.6224 27.8166 18.2496 27.7307 19.5719C27.641 20.9522 26.5313 22.0339 25.1498 22.1024C23.1494 22.2015 20.2901 22.321 18.1358 22.321C15.9815 22.321 13.1222 22.2015 11.1218 22.1024C9.74029 22.0339 8.63058 20.9522 8.54092 19.5719C8.45503 18.2496 8.37037 16.6224 8.37037 15.3457C8.37037 14.069 8.45503 12.4418 8.54092 11.1194Z" fill="#FC0D1B"/>
+<path id="play" d="M16.0432 12.5556V18.1358L21.6235 15.3457L16.0432 12.5556Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_f_0_649" x="-1.39498" y="-4.18485" width="39.0617" height="39.0617" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4.18519" result="effect1_foregroundBlur_0_649"/>
+</filter>
+</defs>
+</svg>

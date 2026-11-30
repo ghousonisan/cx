@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="clock-05">
+<path id="Vector" d="M6.49998 11.9167C3.50843 11.9167 1.08333 9.49152 1.08333 6.5C1.08333 3.50846 3.50846 1.08333 6.49998 1.08333C8.9254 1.08333 10.9556 2.6774 11.6458 4.875H10.2917" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_545)"/>
+<path id="Vector_2" d="M6.5 4.33333V6.5L7.58333 7.58333" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_545)"/>
+<path id="Vector_3" d="M11.8923 7.04167C11.9084 6.8634 11.9167 6.6827 11.9167 6.5M8.125 11.9167C8.31003 11.8558 8.49079 11.7847 8.66667 11.7042M11.2616 9.20833C11.3661 9.00705 11.4592 8.79845 11.5402 8.58336M9.85427 10.9575C10.0408 10.8031 10.2175 10.6361 10.3831 10.4577" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_0_545)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_545" x1="6.36458" y1="1.08333" x2="6.36458" y2="11.9167" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#C30065"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_545" x1="7.04167" y1="4.33333" x2="7.04167" y2="7.58333" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#C30065"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_545" x1="10.0208" y1="6.5" x2="10.0208" y2="11.9167" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#C30065"/>
+</linearGradient>
+</defs>
+</svg>

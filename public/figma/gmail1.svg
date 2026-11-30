@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16.8823" height="16" viewBox="0 0 16.8823 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="gmail" filter="url(#filter0_d_0_865)">
+<g clip-path="url(#clip0_0_865)">
+<g id="gmail_2">
+<path id="Vector" d="M12.5343 3.03041L8.48422 6.19117L4.34152 3.03041V3.03127L4.34652 3.03554V7.46145L8.4375 10.6905L12.5343 7.58617V3.03041Z" fill="#EA4335"/>
+<path id="Vector_2" d="M13.5982 2.26138L12.5346 3.03021V7.58597L15.8815 5.01636V3.46845C15.8815 3.46845 15.4752 1.25762 13.5982 2.26138Z" fill="#FBBC05"/>
+<path id="Vector_3" d="M12.5346 7.58635V13.4953H15.0998C15.0998 13.4953 15.8297 13.4201 15.8823 12.588V5.01674L12.5346 7.58635Z" fill="#34A853"/>
+<path id="Vector_4" d="M4.34671 13.4998V7.46102L4.34152 7.45675L4.34671 13.4998Z" fill="#C5221F"/>
+<path id="Vector_5" d="M4.34186 3.03104L3.28407 2.26648C1.4071 1.26272 1 3.47269 1 3.47269V5.02061L4.34186 7.45695V3.03104Z" fill="#C5221F"/>
+<path id="Vector_6" d="M4.34152 3.03125V7.45716L4.34671 7.46143V3.03552L4.34152 3.03125Z" fill="#C5221F"/>
+<path id="Vector_7" d="M1 5.02176V12.5931C1.05172 13.426 1.78249 13.5003 1.78249 13.5003H4.3477L4.34186 7.45725L1 5.02176Z" fill="#4285F4"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_865" x="-0.558594" y="-0.5" width="18" height="18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.5"/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0627451 0 0 0 0 0.0941176 0 0 0 0 0.156863 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_865"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_865" result="shape"/>
+</filter>
+<clipPath id="clip0_0_865">
+<rect width="16" height="16" fill="white" transform="translate(0.441406)"/>
+</clipPath>
+</defs>
+</svg>

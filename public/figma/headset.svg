@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="headset">
+<path id="Vector" d="M8.125 6.5C8.125 5.90167 8.61001 5.41667 9.20833 5.41667C10.4049 5.41667 11.375 6.38674 11.375 7.58333C11.375 8.77993 10.4049 9.75 9.20833 9.75C8.61001 9.75 8.125 9.26499 8.125 8.66667V6.5Z" stroke-width="0.8125" stroke="url(#paint0_linear_0_557)"/>
+<path id="Vector_2" d="M4.875 6.5C4.875 5.90167 4.38998 5.41667 3.79167 5.41667C2.59505 5.41667 1.625 6.38674 1.625 7.58333C1.625 8.77993 2.59505 9.75 3.79167 9.75C4.38998 9.75 4.875 9.26499 4.875 8.66667V6.5Z" stroke-width="0.8125" stroke="url(#paint1_linear_0_557)"/>
+<path id="Vector_3" d="M1.625 7.58333V5.95833C1.625 3.26595 3.80761 1.08333 6.5 1.08333C9.19241 1.08333 11.375 3.26595 11.375 5.95833V8.58336C11.375 9.67119 11.375 10.2151 11.1841 10.6393C10.9669 11.122 10.5803 11.5085 10.0976 11.7258C9.67341 11.9167 9.12952 11.9167 8.04169 11.9167H6.5" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_0_557)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_557" x1="9.75" y1="5.41667" x2="9.75" y2="9.75" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#1DD399"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_557" x1="3.25" y1="5.41667" x2="3.25" y2="9.75" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#1DD399"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_557" x1="6.5" y1="1.08333" x2="6.5" y2="11.9167" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#1DD399"/>
+</linearGradient>
+</defs>
+</svg>

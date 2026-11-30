@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.2716" height="36.2716" viewBox="0 0 36.2716 36.2716" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="linkedin" style="mix-blend-mode:plus-lighter" opacity="0.5" filter="url(#filter0_f_0_711)">
+<rect id="bg" x="8.37037" y="8.37037" width="19.5309" height="19.5309" rx="9.76543" fill="#1275B1"/>
+<g id="linked_in">
+<path d="M15.7771 13.7359C15.7771 14.3878 15.2121 14.9162 14.5151 14.9162C13.8181 14.9162 13.2531 14.3878 13.2531 13.7359C13.2531 13.084 13.8181 12.5556 14.5151 12.5556C15.2121 12.5556 15.7771 13.084 15.7771 13.7359Z" fill="white"/>
+<path d="M13.4257 15.7838H15.583V22.321H13.4257V15.7838Z" fill="white"/>
+<path d="M19.0563 15.7838H16.8989V22.321H19.0563C19.0563 22.321 19.0563 20.263 19.0563 18.9762C19.0563 18.2039 19.32 17.4282 20.3722 17.4282C21.5614 17.4282 21.5542 18.4389 21.5487 19.2219C21.5414 20.2454 21.5587 21.2899 21.5587 22.321H23.7161V18.8708C23.6978 16.6678 23.1237 15.6527 21.2351 15.6527C20.1136 15.6527 19.4184 16.1618 19.0563 16.6225V15.7838Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_711" x="-1.39523" y="-1.39472" width="39.0617" height="39.0617" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4.18519" result="effect1_foregroundBlur_0_711"/>
+</filter>
+</defs>
+</svg>

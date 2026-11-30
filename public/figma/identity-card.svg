@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="identity-card">
+<path id="Vector" d="M11.6667 2.91667H8.33333C5.19063 2.91667 3.61929 2.91667 2.64297 3.89297C1.66667 4.86929 1.66667 6.44063 1.66667 9.58333V10.4167C1.66667 13.5593 1.66667 15.1308 2.64297 16.107C3.61929 17.0833 5.19063 17.0833 8.33333 17.0833H11.6667C14.8093 17.0833 16.3807 17.0833 17.357 16.107C18.3333 15.1308 18.3333 13.5593 18.3333 10.4167V9.58333C18.3333 6.44063 18.3333 4.86929 17.357 3.89297C16.3807 2.91667 14.8093 2.91667 11.6667 2.91667Z" stroke-width="1.25" stroke-linejoin="round" stroke="url(#paint0_linear_0_1009)"/>
+<path id="Vector_2" d="M4.16667 13.3333C5.02974 11.1824 8.2468 11.0409 9.16667 13.3333" stroke-width="1.25" stroke-linecap="round" stroke="url(#paint1_linear_0_1009)"/>
+<path id="Vector_3" d="M8.125 8.125C8.125 8.93042 7.47208 9.58333 6.66667 9.58333C5.86125 9.58333 5.20833 8.93042 5.20833 8.125C5.20833 7.31958 5.86125 6.66667 6.66667 6.66667C7.47208 6.66667 8.125 7.31958 8.125 8.125Z" stroke-width="1.25" stroke="url(#paint2_linear_0_1009)"/>
+<path id="Vector_4" d="M11.6667 7.08333H15.8333M11.6667 10H15.8333M11.6667 12.9167H13.75" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_0_1009)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1009" x1="10" y1="2.91667" x2="10" y2="17.0833" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#FFBC64"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1009" x1="6.66667" y1="11.6667" x2="6.66667" y2="13.3333" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#FFBC64"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_1009" x1="6.66667" y1="6.66667" x2="6.66667" y2="9.58333" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#FFBC64"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_1009" x1="13.75" y1="7.08333" x2="13.75" y2="12.9167" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#FFBC64"/>
+</linearGradient>
+</defs>
+</svg>

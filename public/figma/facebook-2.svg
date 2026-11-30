@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.2716" height="36.2716" viewBox="0 0 36.2716 36.2716" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Facebook" style="mix-blend-mode:plus-lighter" opacity="0.5" filter="url(#filter0_f_0_636)">
+<circle id="bg" cx="18.1358" cy="18.1358" r="9.76543" fill="url(#paint0_linear_0_636)"/>
+<path id="f" d="M21.7725 21.1223L22.2063 18.3661H19.4927V16.5782C19.4927 15.824 19.871 15.0883 21.0865 15.0883H22.321V12.7418C22.321 12.7418 21.2011 12.5556 20.1309 12.5556C17.895 12.5556 16.435 13.8759 16.435 16.2653V18.3661H13.9506V21.1223H16.435V27.7858C16.9338 27.8621 17.444 27.9012 17.9638 27.9012C18.4836 27.9012 18.9939 27.8621 19.4927 27.7858V21.1223H21.7725Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_f_0_636" x="-1.39472" y="-1.39472" width="39.0617" height="39.0617" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4.18519" result="effect1_foregroundBlur_0_636"/>
+</filter>
+<linearGradient id="paint0_linear_0_636" x1="18.1358" y1="8.37037" x2="18.1358" y2="27.8433" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18ACFE"/>
+<stop offset="1" stop-color="#0163E0"/>
+</linearGradient>
+</defs>
+</svg>

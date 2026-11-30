@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="28.4999" viewBox="0 0 32 28.4999" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="gmail" style="mix-blend-mode:plus-lighter" opacity="0.5" filter="url(#filter0_f_0_748)">
+<g clip-path="url(#clip0_0_748)">
+<g id="gmail_2">
+<path id="Vector" d="M20.4492 9.11914L16.0469 12.5547L11.5439 9.11914V9.12007L11.5494 9.12471V13.9355L15.9961 17.4454L20.4492 14.0711V9.11914Z" fill="#EA4335"/>
+<path id="Vector_2" d="M21.6055 8.28411L20.4494 9.1198V14.0717L24.0873 11.2787V9.59614C24.0873 9.59614 23.6457 7.19307 21.6055 8.28411Z" fill="#FBBC05"/>
+<path id="Vector_3" d="M20.4494 14.0718V20.4945H23.2376C23.2376 20.4945 24.031 20.4128 24.0882 19.5084V11.2787L20.4494 14.0718Z" fill="#34A853"/>
+<path id="Vector_4" d="M11.5496 20.4999V13.936L11.5439 13.9314L11.5496 20.4999Z" fill="#C5221F"/>
+<path id="Vector_5" d="M11.5442 9.12005L10.3945 8.289C8.35426 7.19797 7.91176 9.60011 7.91176 9.60011V11.2826L11.5442 13.9308V9.12005Z" fill="#C5221F"/>
+<path id="Vector_6" d="M11.5439 9.11998V13.9308L11.5496 13.9354V9.12462L11.5439 9.11998Z" fill="#C5221F"/>
+<path id="Vector_7" d="M7.91197 11.2838V19.5134C7.96819 20.4188 8.76251 20.4995 8.76251 20.4995H11.5508L11.5444 13.931L7.91197 11.2838Z" fill="#4285F4"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_748" x="0" y="-1.50056" width="32" height="32" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4" result="effect1_foregroundBlur_0_748"/>
+</filter>
+<clipPath id="clip0_0_748">
+<rect width="16" height="16" fill="white" transform="translate(8 6.49944)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="31.5" height="31.5" viewBox="0 0 31.5 31.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="square-chart-gantt">
+<path id="Vector" d="M3.28006 15.7506C3.28006 9.87276 3.28006 6.93384 5.10607 5.10783C6.93208 3.28183 9.87099 3.28183 15.7488 3.28183C21.6266 3.28183 24.5655 3.28183 26.3916 5.10783C28.2176 6.93384 28.2176 9.87276 28.2176 15.7506C28.2176 21.6283 28.2176 24.5673 26.3916 26.3934C24.5655 28.2193 21.6266 28.2193 15.7488 28.2193C9.87099 28.2193 6.93208 28.2193 5.10607 26.3934C3.28006 24.5673 3.28006 21.6283 3.28006 15.7506Z" stroke-width="1.96875" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_534)"/>
+<path id="Vector_2" d="M22.3115 10.501H11.8115M18.374 15.751H9.18654M14.4365 21.001H22.3115" stroke-width="1.96875" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_534)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_534" x1="15.7488" y1="3.28183" x2="15.7488" y2="28.2193" gradientUnits="userSpaceOnUse">
+<stop stop-color="#006FF7"/>
+<stop offset="1" stop-color="#16B3E8"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_534" x1="15.749" y1="10.501" x2="15.749" y2="21.001" gradientUnits="userSpaceOnUse">
+<stop stop-color="#006FF7"/>
+<stop offset="1" stop-color="#16B3E8"/>
+</linearGradient>
+</defs>
+</svg>

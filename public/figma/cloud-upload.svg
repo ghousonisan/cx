@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="cloud-upload">
+<path id="Vector" d="M9.46703 4.88099L9.47917 4.88096C10.8254 4.88096 11.9167 5.97426 11.9167 7.32295C11.9167 8.57989 10.9687 9.61502 9.75 9.75M9.46703 4.88099C9.47505 4.79162 9.47917 4.7011 9.47917 4.60963C9.47917 2.96126 8.14537 1.625 6.5 1.625C4.94175 1.625 3.66293 2.82353 3.53189 4.35062M9.46703 4.88099C9.41162 5.49662 9.16966 6.05833 8.79818 6.50894M5.41694 4.88096C4.96423 4.54022 4.40149 4.3383 3.79167 4.3383C3.70404 4.3383 3.61739 4.34247 3.53189 4.35062C2.15799 4.4816 1.08333 5.64086 1.08333 7.05158C1.08333 8.36425 2.01379 9.45923 3.25 9.71062" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_493)"/>
+<path id="Vector_2" d="M6.5 7.04167V11.375M6.5 7.04167C6.12073 7.04167 5.41208 8.12191 5.14583 8.39583M6.5 7.04167C6.87928 7.04167 7.58794 8.12191 7.85417 8.39583" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_493)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_493" x1="6.5" y1="1.625" x2="6.5" y2="9.75" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#1DD399"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_493" x1="6.5" y1="7.04167" x2="6.5" y2="11.375" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#1DD399"/>
+</linearGradient>
+</defs>
+</svg>
