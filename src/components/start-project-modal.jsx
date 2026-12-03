@@ -1,10 +1,11 @@
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { asset } from "@/lib/assets";
 import { useDialogClose } from "@/lib/use-dialog-close";
 import { useScrollLock } from "@/lib/use-scroll-lock";
 import { services } from "@/lib/site";
+import { StartProjectContext } from "@/lib/start-project";
 import { FieldError, phoneInputProps, useFormValidation } from "./form-validation";
 import formStyles from "./form.module.css";
 import { RocketIcon, SuccessPopup } from "./success-popup";
@@ -213,5 +214,28 @@ export function StartProjectModal({ open, onClose }) {
         </>
       </div>
     </div>
+  );
+}
+
+/**
+ * Provides `openModal()` / `closeModal()` to the whole site (see
+ * `useStartProject` in `@/lib/start-project`) and renders the overlay once.
+ */
+export function StartProjectProvider({ children }) {
+  const [open, setOpen] = useState(false);
+
+  const openModal = useCallback(() => setOpen(true), []);
+  const closeModal = useCallback(() => setOpen(false), []);
+
+  const value = useMemo(
+    () => ({ openModal, closeModal }),
+    [openModal, closeModal],
+  );
+
+  return (
+    <StartProjectContext.Provider value={value}>
+      {children}
+      <StartProjectModal open={open} onClose={closeModal} />
+    </StartProjectContext.Provider>
   );
 }

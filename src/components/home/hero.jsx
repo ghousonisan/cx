@@ -1,8 +1,7 @@
-import { useState } from "react";
 
 import { asset } from "@/lib/assets";
-import { StartProjectModal } from "../start-project-modal";
 import { useScheduleCall } from "../schedule-call";
+import { useStartProject } from "@/lib/start-project";
 import { PrimaryButton, SecondaryButton } from "../ui";
 import styles from "./hero.module.css";
 
@@ -139,7 +138,7 @@ function IndustryChip({ icon, label }) {
 
 export function Hero() {
   const { openScheduleCall } = useScheduleCall();
-  const [projectModalOpen, setProjectModalOpen] = useState(false);
+  const { openModal } = useStartProject();
 
   return (
     <section className={styles.hero}>
@@ -162,9 +161,7 @@ export function Hero() {
           </div>
 
           <div className={styles.actions}>
-            <PrimaryButton onClick={() => setProjectModalOpen(true)}>
-              Start a Project
-            </PrimaryButton>
+            <PrimaryButton onClick={openModal}>Start a Project</PrimaryButton>
             <SecondaryButton onClick={openScheduleCall}>
               Get Free Consultation
             </SecondaryButton>
@@ -222,10 +219,6 @@ export function Hero() {
         </div>
       </div>
 
-      <StartProjectModal
-        open={projectModalOpen}
-        onClose={() => setProjectModalOpen(false)}
-      />
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Chatbot } from "@/components/chatbot";
 import { ScheduleCallProvider } from "@/components/schedule-call";
+import { StartProjectProvider } from "@/components/start-project-modal";
 import HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
 import ContactPage from "@/pages/contact";
@@ -41,7 +42,7 @@ function ScrollToTop() {
 
 function Layout() {
   return (
-    <>
+    <StartProjectProvider>
       <ScrollToTop />
       <Header />
       <main>
@@ -49,7 +50,7 @@ function Layout() {
       </main>
       <Footer />
       <Chatbot />
-    </>
+    </StartProjectProvider>
   );
 }
 

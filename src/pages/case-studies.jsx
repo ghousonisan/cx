@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { asset } from "@/lib/assets";
 import { caseStudiesContent } from "@/lib/case-studies-content";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Container, SectionHeading } from "@/components/ui";
+import { Container, HeroPill, SectionHeading } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
 import styles from "./case-studies.module.css";
 
@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
       <section className={styles.hero}>
         <Container>
           <SectionHeading
-            eyebrow={<span className={styles.pill}>Case Studies</span>}
+            eyebrow={<HeroPill>Case Studies</HeroPill>}
             title={
               <>
                 Client Stories,{" "}

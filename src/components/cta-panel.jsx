@@ -1,4 +1,5 @@
 import { asset } from "@/lib/assets";
+import { useStartProject } from "@/lib/start-project";
 import { PrimaryButton } from "./ui";
 import styles from "./cta-panel.module.css";
 
@@ -14,6 +15,9 @@ export function CtaPanel({
   compact = false,
   topGap,
 }) {
+  const { openModal } = useStartProject();
+  const opensProjectModal = action === "Start a Project" && to === "/contact";
+
   return (
     <section
       className={compact ? `${styles.section} ${styles.tight}` : styles.section}
@@ -30,7 +34,7 @@ export function CtaPanel({
           </div>
           <PrimaryButton
             to={to}
-            onClick={onAction}
+            onClick={onAction ?? (opensProjectModal ? openModal : undefined)}
             className={styles.action}
           >
             {action}

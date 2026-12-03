@@ -5,6 +5,7 @@ import { asset } from "@/lib/assets";
 import { cx } from "@/lib/cx";
 import { serviceContent, serviceFaqs } from "@/lib/services-content";
 import { usePageMeta } from "@/lib/use-page-meta";
+import { useStartProject } from "@/lib/start-project";
 import { Container, PrimaryButton, SectionHeading } from "@/components/ui";
 import { BenefitCards } from "@/components/benefit-cards";
 import { CtaPanel } from "@/components/cta-panel";
@@ -203,6 +204,7 @@ function ToolRow({ tools, start, second }) {
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
+  const { openModal } = useStartProject();
   const content = serviceContent[slug];
 
   usePageMeta(content?.eyebrow, content?.intro);
@@ -261,7 +263,7 @@ export default function ServiceDetailPage() {
                   </h1>
                   <p className={styles.detailIntro}>{content.intro}</p>
                 </div>
-                <PrimaryButton to="/contact" className={styles.heroCta}>
+                <PrimaryButton onClick={openModal} className={styles.heroCta}>
                   Start a Project
                 </PrimaryButton>
               </div>
