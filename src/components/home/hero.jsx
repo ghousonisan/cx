@@ -1,4 +1,5 @@
 import { asset } from "@/lib/assets";
+import { useStartProject } from "@/lib/start-project";
 import { PrimaryButton, SecondaryButton } from "../ui";
 import styles from "./hero.module.css";
 
@@ -39,6 +40,8 @@ function IndustryChip({ icon, label }) {
 }
 
 export function Hero() {
+  const { openModal } = useStartProject();
+
   return (
     <section className={styles.hero}>
       <span aria-hidden className={styles.orbitRing}>
@@ -60,7 +63,7 @@ export function Hero() {
           </div>
 
           <div className={styles.actions}>
-            <PrimaryButton to="/contact">Start a Project</PrimaryButton>
+            <PrimaryButton onClick={openModal}>Start a Project</PrimaryButton>
             <SecondaryButton to="/contact">
               Get Free Consultation
             </SecondaryButton>

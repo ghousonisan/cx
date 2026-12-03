@@ -13,30 +13,38 @@
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: 80px var(--page-gutter);
+  padding-block: 80px;
   border-end-start-radius: 72px;
   border-end-end-radius: 72px;
   background-image: var(--gradient-page-top);
 }
 
-@media (min-width: 1024px) {
-  .pageHero {
-    padding-inline: 100px;
-  }
-}
-
 /* Section rhythm. */
 .section {
-  padding-block: 80px;
+  padding-block: 48px;
 }
 
 .sectionTight {
-  padding-block: 64px;
+  padding-block: 40px;
 }
 
 .sectionMuted {
-  padding-block: 80px;
+  padding-block: 48px;
   background: var(--color-white-2);
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: 80px;
+  }
+
+  .sectionTight {
+    padding-block: 64px;
+  }
+
+  .sectionMuted {
+    padding-block: 80px;
+  }
 }
 
 /* The two-tone headline accent. */
@@ -52,17 +60,6 @@
   background-clip: text;
   color: transparent;
   font-weight: 500;
-}
-
-/* Outlined pill above an interior page's headline. */
-.heroPill {
-  width: fit-content;
-  padding: 8px 28px;
-  border: 1px solid var(--color-navy);
-  border-radius: 60px;
-  background: rgba(255, 255, 255, 0.21);
-  color: var(--color-navy);
-  font-size: 12px;
 }
 
 /* White card with the design's soft shadow. */

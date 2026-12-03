@@ -7,12 +7,18 @@
 
 /* Announcement strip — Figma "Header tab" top row. */
 .announcement {
+  display: none;
   position: relative;
-  display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   padding: 10px 16px;
+}
+
+@media (min-width: 640px) {
+  .announcement {
+    display: flex;
+  }
 }
 
 .announcementImage {

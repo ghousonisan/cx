@@ -402,44 +402,44 @@ export const caseStudiesContent = [
         "Every business challenge was matched with a focused design solution for buyers and the Inilaxa team.",
       before: [
         {
-          icon: asset.shuffle,
+          icon: asset.imageNotFound01,
           title: "Products Lacked Detail",
           body: "Small images and limited information made jewellery hard to evaluate.",
         },
         {
-          icon: asset.userWarning01,
+          icon: asset.shieldAlert,
           title: "Low Buyer Confidence",
           body: "Customers hesitated to buy high-value pieces online.",
         },
         {
-          icon: asset.cursor01,
+          icon: asset.shoppingCartRemove01,
           title: "Lengthy Checkout",
           body: "Too many steps caused shoppers to drop off before paying.",
         },
         {
-          icon: asset.smartphone,
+          icon: asset.puzzle,
           title: "Scattered Operations",
           body: "Orders, stock and deliveries were managed in separate places.",
         },
       ],
       after: [
         {
-          icon: asset.blockchain04,
+          icon: asset.zoomInArea,
           title: "Rich Product Showcases",
           body: "Large galleries, zoom views and detailed specs highlight every craft detail.",
         },
         {
-          icon: asset.checkList,
+          icon: asset.checkmarkBadge01,
           title: "Trust-Focused Design",
           body: "Clear pricing, certifications, reviews and policies build confidence to buy.",
         },
         {
-          icon: asset.workflow,
+          icon: asset.shoppingCartCheck01,
           title: "Simplified Checkout",
           body: "A streamlined 3-step checkout makes buying quick and easy on any device.",
         },
         {
-          icon: asset.computerPhoneSync,
+          icon: asset.dashboardSquare01,
           title: "Unified Admin Dashboard",
           body: "One dashboard to manage orders, inventory, deliveries, customers and revenue.",
         },

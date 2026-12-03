@@ -4,7 +4,7 @@ import { asset } from "@/lib/assets";
 import { serviceContent } from "@/lib/services-content";
 import { services } from "@/lib/site";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Container, SectionHeading } from "@/components/ui";
+import { Container, HeroPill, SectionHeading } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
 import styles from "./services.module.css";
 
@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <section className={styles.hero}>
         <Container>
           <SectionHeading
-            eyebrow={<span className={styles.pill}>Our Services</span>}
+            eyebrow={<HeroPill>Our Services</HeroPill>}
             title={
               <>
                 Everything you need to move{" "}

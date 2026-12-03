@@ -23,10 +23,6 @@
   gap: 20px;
 }
 
-.pill {
-  composes: heroPill from "../styles/shared.module.css";
-}
-
 .accent {
   composes: gradientText from "../styles/shared.module.css";
 }
