@@ -17,8 +17,8 @@
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 32px;
+  column-gap: 32px;
+  row-gap: 40px;
 }
 
 .metric {
@@ -52,8 +52,11 @@
 /* --- Why choose us ------------------------------------------------ */
 
 .whySection {
-  padding-block: 52px;
-  background-image: var(--gradient-page-top);
+  padding-top: 52px;
+  padding-bottom: 24px;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    var(--gradient-page-top);
 }
 
 .whyInner {
@@ -84,6 +87,74 @@
   border-radius: 32px;
   background: var(--color-white);
   box-shadow: var(--shadow-card);
+}
+
+/* Cards swipe in from the page edge nearest their column the first time
+   the grid scrolls into view. A keyframe animation (not a transition) is
+   used so the "from" position always plays, even if the swipeIn class is
+   added before the browser has painted the hidden starting frame. */
+.swipe {
+  opacity: 0;
+}
+
+.swipeLeft {
+  transform: translateX(-72px);
+}
+
+.swipeRight {
+  transform: translateX(72px);
+}
+
+.swipeIn.swipeLeft {
+  animation: swipeInLeft 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.swipeIn.swipeRight {
+  animation: swipeInRight 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reasons .swipeIn:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.reasons .swipeIn:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.reasons .swipeIn:nth-child(4) {
+  animation-delay: 1.05s;
+}
+
+@keyframes swipeInLeft {
+  from {
+    transform: translateX(-72px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes swipeInRight {
+  from {
+    transform: translateX(72px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
 }
 
 /* Each card drops one corner, matching the pinwheel in the design. */
@@ -150,10 +221,101 @@
   .metrics {
     display: flex;
     justify-content: center;
-    gap: 60px;
+    gap: 76px;
   }
 
   .metric {
     width: 230px;
+  }
+}
+
+/* Figma "Home Page – Mobile (412)": 24/18 headings, one 180x104 metric card
+   per row, 12px between cards, full-radius reason cards. */
+@media (max-width: 767px) {
+  section.section {
+    padding: 0;
+    margin-top: 52px;
+  }
+
+  .inner {
+    gap: 28px;
+  }
+
+  .heading {
+    max-width: none;
+  }
+
+  .heading h2,
+  .whyHeading h2 {
+    font-size: 24px;
+    line-height: normal;
+    color: #353535;
+  }
+
+  .heading p,
+  .whyHeading p {
+    max-width: none;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .metric {
+    width: 180px;
+    height: 104px;
+    justify-content: space-between;
+    gap: 0;
+    padding: 16px;
+  }
+
+  .metricValue {
+    font-size: 32px;
+    line-height: normal;
+  }
+
+  .metricLabel {
+    font-size: 16px;
+    line-height: normal;
+  }
+
+  .whySection {
+    margin-top: 52px;
+    padding-block: 40px;
+  }
+
+  .whyInner {
+    gap: 32px;
+  }
+
+  .whyHeading {
+    max-width: none;
+    gap: 16px;
+  }
+
+  .whyHeading > a,
+  .whyHeading > button {
+    margin-top: 6px;
+  }
+
+  .reasons {
+    gap: 12px;
+  }
+
+  .reasons .reason {
+    padding: 24px 20px;
+    border-radius: 32px;
+  }
+
+  .reasonTitle {
+    line-height: normal;
+  }
+
+  .reasonBody {
+    line-height: normal;
   }
 }

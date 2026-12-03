@@ -13,7 +13,10 @@
   border-radius: 12px;
   font-size: 16px;
   text-align: center;
-  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: gap 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .primary {
@@ -23,8 +26,14 @@
   color: var(--color-white);
 }
 
+/* Figma "Primary CTA Button" Variant2: the text/arrow spread apart and a
+   white ring plus a soft grey shadow lift the button off the page. */
 .primary:hover {
-  opacity: 0.9;
+  gap: 12px;
+  box-shadow:
+    0 0 0 6px #ffffff,
+    0 2px 10px 1px rgba(0, 0, 0, 0.1),
+    inset 0 5px 8.3px rgba(0, 0, 0, 0.25);
 }
 
 .dark {
@@ -32,10 +41,13 @@
   padding: 12px 24px;
   background-image: var(--gradient-dark);
   color: var(--color-white);
+  transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dark:hover {
-  opacity: 0.9;
+  box-shadow:
+    0 4px 8.7px 0 #2e2e2e inset,
+    0 21px 6.3px -17px #00000045;
 }
 
 .secondary {
@@ -47,15 +59,30 @@
   font-weight: 500;
 }
 
+/* Figma "Secondary CTA Button" Variant2: the ring darkens and the label
+   moves away from the phone icon. */
 .secondary:hover {
-  border-color: var(--color-blue);
-  color: var(--color-navy);
+  gap: 12px;
+  border-color: var(--color-grey-2);
 }
 
 .buttonIcon {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
+}
+
+/* The phone icon turns smoothly in place on hover rather than crossfading
+   to a different glyph. */
+.callIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.secondary:hover .callIcon {
+  transform: rotate(25deg);
 }
 
 .block {

@@ -7,7 +7,9 @@ const designTools = [
   { icon: asset.illustrator, label: "Illustrator" },
   { icon: asset.photoshop, label: "Photoshop" },
   { icon: asset.sketchLogomark, label: "Sketch" },
-  { icon: asset.procreateLogomark, label: "Procreate" },
+  { icon: asset.procreateTool, label: "Procreate" },
+  // Exported from Figma as a whole tile (it carries its own shadow).
+  { icon: asset.frame2284, label: "InVision", bare: true },
 ];
 
 const engineeringTools = [
@@ -18,6 +20,7 @@ const engineeringTools = [
   { icon: asset.logosNextjsOriginal, label: "Next.js" },
   { icon: asset.codePenLogomark, label: "CodePen" },
   { icon: asset.dockerLogomark, label: "Docker" },
+  { icon: asset.gitTool, label: "Git" },
 ];
 
 const marketingTools = [
@@ -28,6 +31,7 @@ const marketingTools = [
   { icon: asset.googleAnalyticsLogomark, label: "Google Analytics" },
   { icon: asset.bufferLogomark, label: "Buffer" },
   { icon: asset.mailchimpLogomark, label: "Mailchimp" },
+  { icon: asset.metaAds, label: "Meta Ads" },
 ];
 
 export const serviceContent = {
@@ -40,6 +44,12 @@ export const serviceContent = {
       "From first impression to final conversion, we build digital experiences that attract attention, create engagement, and move your business forward.",
     hero: {
       photo: asset.circleFrame,
+      copyWidth: 565,
+      accent: {
+        border: "#ffe7c7",
+        text: "linear-gradient(to right, #e97735, #ffbc64)",
+      },
+      mirror: true,
       quoteTitle: "I Ordered this Product with few clicks",
       quoteBody:
         "“Smooth flow from product page to payment. Loved how fast it was.”",
@@ -59,6 +69,10 @@ export const serviceContent = {
       title: "Our UI/UX Work Flow",
       subtitle:
         "A clear, step-by-step process that takes your idea from planning to a fast, secure and scalable product.",
+      // Layout details this design draws differently from the others.
+      copyWidth: 480,
+      background: "linear-gradient(to bottom, #fbfbfb, #ffffff)",
+      secondColumnWidth: 339,
       // The design numbers these 01, 03–07; that sequence is kept as drawn.
       steps: [
         {
@@ -70,11 +84,15 @@ export const serviceContent = {
           number: "03",
           title: "IA & User Flow Planning",
           body: "We structure content and navigation into a clear, intuitive journey that’s easy to follow.",
+          // Drawn 339px wide in the design (every other card is 332px).
+          width: 339,
         },
         {
           number: "04",
           title: "Wireframing",
           body: "Early wireframes shape layout and content, so you can review ideas before visual design.",
+          // This body is set in the medium weight in the design.
+          bodyWeight: 500,
         },
         {
           number: "05",
@@ -139,6 +157,12 @@ export const serviceContent = {
       "We create secure, scalable, and high-performing websites and mobile applications that elevate user experiences, streamline business operations, and support your long-term growth.",
     hero: {
       photo: asset.circleFrame2,
+      copyWidth: 512,
+      accent: {
+        border: "#daf6ff",
+        text: "linear-gradient(to right, #02a6dc, #1dd399)",
+      },
+      mirror: true,
       quoteTitle: "Faster Pages and More Enquiries",
       quoteBody: "Our new website and app went live last month.",
     },
@@ -231,12 +255,19 @@ export const serviceContent = {
   "custom-software-solutions": {
     slug: "custom-software-solutions",
     eyebrow: "Custom Software Solutions",
-    headline: "Custom Software,",
-    headlineAccent: "Built for Your Business",
+    // The design sets the whole Custom Software headline in one navy run.
+    headline: "Custom Software, Built for Your Business",
+    headlineAccent: "",
     intro:
       "Successful businesses need more than generic tools. Custom software streamlines workflows, improves operational efficiency, and provides the flexibility to adapt as your business grows.",
     hero: {
       photo: asset.circleFrame3,
+      copyWidth: 512,
+      accent: {
+        border: "#d2e3c6",
+        text: "linear-gradient(to right, #137f5d, #8fda57)",
+      },
+      mirror: true,
       quoteTitle: "Faster Pages and More Enquiries",
       quoteBody: "Our new website and app went live last month.",
     },
@@ -335,6 +366,13 @@ export const serviceContent = {
       "We combine creativity, data and strategy to help your business stand out online, attract the right customers and achieve measurable growth.",
     hero: {
       photo: asset.circleFrame4,
+      copyWidth: 512,
+      accent: {
+        border: "#ffd8cd",
+        text: "linear-gradient(to right, #d88e0f, #c30065)",
+      },
+      mirror: true,
+      crop: { width: "161.81%", height: "132.74%", left: "-26.38%", top: "-12.41%" },
       quoteTitle: "Our New campaigns went live",
       quoteBody:
         "The Google Ads and Instagram campaigns are bringing in the most leads",
@@ -434,6 +472,14 @@ export const serviceContent = {
       "We combine organic SEO and targeted paid ads, so your business gets found faster, attracts quality traffic and keeps growing.",
     hero: {
       photo: asset.circleFrame5,
+      copyWidth: 512,
+      accent: {
+        border: "#d1f3ff",
+        text: "linear-gradient(to right, #006ff7, #16b3e8)",
+      },
+      mirror: false,
+      chatTop: 245,
+      crop: { width: "177.68%", height: "145.76%", left: "-57.15%", top: "-22.71%" },
       quoteTitle: "Organic traffic keeps climbing.",
       quoteBody:
         "We're now on the first page of Google for our main keywords",
@@ -533,6 +579,16 @@ export const serviceContent = {
       "Our Branding & Creative Design services help businesses establish a unique identity that stands out in competitive markets.",
     hero: {
       photo: asset.circleFrame6,
+      // Branding's accent gradient has different stops in the design.
+      headlineGradient: "linear-gradient(-90deg, #006ff7 0%, #16b3e8 57.617%)",
+      copyWidth: 512,
+      accent: {
+        border: "#f3e3ff",
+        textImage: asset.brandingAndCreativeDesign2,
+      },
+      mirror: false,
+      chatTop: 245,
+      crop: { width: "148.75%", height: "122.03%", left: "-22.18%", top: "-5.25%" },
       quoteTitle: "We launched the new brand identity,",
       quoteBody: "Customers keep complimenting our logo and the new look.",
     },

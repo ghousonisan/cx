@@ -1,40 +1,93 @@
+/* Careers (Figma 1217:7680) and Careers development (Figma 1221:9170). */
+
+/* Both heroes share the design's panel: a white-to-grey fade, a faint tile
+   pattern (341x226 tile, scaled to 29% of the width) and a white fade on the
+   left that hides it. The height is not fixed: the panel fills the screen under
+   the header (the same as the service pages) and is never shorter than its
+   content, with padding that scales with the viewport height, so it adapts to
+   any resolution and zoom level. */
+.hero,
+.detailHero {
+  display: flex;
+  width: 100%;
+  padding: clamp(40px, 11svh, 141px) var(--page-gutter);
+  border-end-start-radius: 72px;
+  border-end-end-radius: 72px;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    url("/figma/service-hero-pattern.svg"),
+    linear-gradient(180deg, #ffffff 44.128%, #f8f8f8 100%);
+  background-size: auto, 29% auto, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-position: 0 0;
+}
+
 .hero {
-  composes: pageHero from "../styles/shared.module.css";
+  min-height: calc(100vh - var(--header-h, 0px));
+  min-height: calc(100svh - var(--header-h, 0px));
+  align-items: center;
+  justify-content: center;
+}
+
+.detailHero {
+  min-height: calc(100vh - var(--header-h, 0px));
+  min-height: calc(100svh - var(--header-h, 0px));
+  align-items: center;
 }
 
 .heroInner {
   display: flex;
+  width: 100%;
+  max-width: 443px;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
   text-align: center;
 }
 
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 .title {
-  max-width: 760px;
-  font-size: var(--text-h1-sm);
+  font-size: var(--text-h3-sm);
   font-weight: 500;
   line-height: 1.2;
   color: var(--color-navy);
 }
 
 .accent {
-  composes: gradientText from "../styles/shared.module.css";
+  background-image: linear-gradient(to left, #e97735, #ffbc64);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-family: "Sedgwick Ave", cursive;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .subtitle {
-  max-width: 640px;
   font-size: var(--text-h6-sm);
   color: var(--color-body);
 }
 
+/* --- Open positions ------------------------------------------------ */
+
 .section {
-  padding-block: 80px;
-  scroll-margin-top: 128px;
+  padding-block: clamp(48px, 7vw, 104px);
+  padding-inline: var(--page-gutter);
+  scroll-margin-top: 96px;
 }
 
 .categories {
   display: flex;
+  width: 100%;
+  max-width: 1030px;
+  margin-inline: auto;
   flex-direction: column;
   gap: 64px;
 }
@@ -42,13 +95,15 @@
 .category {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 .categoryHead {
   display: flex;
+  max-width: 442px;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
+  padding-left: 24px;
 }
 
 .categoryTitleRow {
@@ -59,7 +114,7 @@
 }
 
 .categoryTitle {
-  font-size: var(--text-h3-sm);
+  font-size: 28px;
   font-weight: 500;
   color: var(--color-navy);
 }
@@ -77,27 +132,34 @@
 .jobs {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 32px;
 }
 
+/* Figma "Component 52": white card, 24 radius, soft all-round shadow. */
 .job {
   display: flex;
+  min-height: 103px;
   flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   gap: 16px;
   padding: 24px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: 20px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 0 17.9px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .jobText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
 }
 
 .jobTitle {
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-heading);
 }
 
@@ -106,21 +168,17 @@
   color: var(--color-body);
 }
 
+/* Figma "apply now": blue text + arrow; Variant2 spreads them apart. */
 .applyLink {
   display: inline-flex;
-  width: fit-content;
+  flex-shrink: 0;
   align-items: center;
   gap: 4px;
   padding: 12px 24px;
   border-radius: 12px;
-  background: var(--color-blue);
   font-size: 16px;
-  color: var(--color-white);
-  transition: opacity 0.15s ease;
-}
-
-.applyLink:hover {
-  opacity: 0.9;
+  color: var(--color-blue);
+  transition: gap 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .applyLink img {
@@ -128,23 +186,29 @@
   height: 20px;
 }
 
-/* --- Job detail --------------------------------------------------- */
-
-.article {
-  padding-block: 64px;
+.job:hover,
+.job:focus-visible {
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.09);
 }
 
-.detailInner {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+.job:hover .applyLink,
+.job:focus-visible .applyLink {
+  gap: 12px;
 }
 
-.detailMain {
+@media (prefers-reduced-motion: no-preference) {
+  .job:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* --- Job detail ---------------------------------------------------- */
+
+.detailHeroInner {
   display: flex;
-  flex: 1;
+  width: 100%;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
 .breadcrumb {
@@ -152,7 +216,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
+  font-size: var(--text-h6-sm);
   color: var(--color-body);
 }
 
@@ -165,17 +229,18 @@
 }
 
 .current {
-  color: var(--color-navy);
+  font-weight: 500;
+  color: var(--color-heading);
 }
 
 .detailHead {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .detailTitle {
-  font-size: 30px;
+  font-size: var(--text-h3-sm);
   font-weight: 500;
   color: var(--color-navy);
 }
@@ -183,7 +248,7 @@
 .facts {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 40px;
+  column-gap: 20px;
   row-gap: 8px;
   font-size: var(--text-h6-sm);
   color: var(--color-body);
@@ -191,7 +256,35 @@
 
 .fact {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+}
+
+.fact dt {
+  font-weight: 600;
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: clamp(40px, 6vw, 96px) var(--page-gutter);
+}
+
+.detailMain {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.typeLine {
+  font-size: 20px;
+  color: var(--color-body);
+}
+
+.typeLine strong {
+  font-weight: 500;
+  color: var(--color-heading);
 }
 
 .block {
@@ -201,31 +294,65 @@
 }
 
 .blockTitle {
-  font-size: var(--text-h5);
+  font-size: 20px;
   font-weight: 500;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .blockBody {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.323;
   color: var(--color-body);
 }
 
 .bullets {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   padding-left: 24px;
   list-style: disc;
 }
 
 .bullets li {
-  font-size: var(--text-h6-sm);
+  font-size: 17px;
+  line-height: 1.323;
   color: var(--color-body);
 }
 
-@media (min-width: 640px) {
+.detailAside {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .title,
+  .detailTitle {
+    font-size: var(--text-h3);
+  }
+
+  .title {
+    max-width: 340px;
+  }
+
+  .subtitle,
+  .facts,
+  .breadcrumb {
+    font-size: var(--text-h6);
+  }
+
+  .categoryTitle {
+    font-size: 32px;
+  }
+
+  .typeLine,
+  .blockTitle {
+    font-size: 24px;
+  }
+
+  .blockBody,
+  .bullets li {
+    font-size: 20px;
+  }
+
   .job {
     flex-direction: row;
     align-items: center;
@@ -233,32 +360,156 @@
   }
 }
 
-@media (min-width: 768px) {
-  .title {
-    font-size: var(--text-h1);
-  }
-
-  .subtitle,
-  .facts,
-  .bullets li {
-    font-size: var(--text-h6);
-  }
-
-  .categoryTitle,
-  .detailTitle {
-    font-size: var(--text-h3);
-  }
-}
-
 @media (min-width: 1024px) {
-  .detailInner {
+  .detailBody {
     flex-direction: row;
     align-items: flex-start;
-    gap: 64px;
+    justify-content: space-between;
+    gap: 111px;
+  }
+
+  .detailMain {
+    flex: 1;
+    max-width: 715px;
   }
 
   .detailAside {
     position: sticky;
-    top: 128px;
+    top: calc(var(--header-h, 72px) + 24px);
+    width: 414px;
+    flex-shrink: 0;
+  }
+}
+
+/* Figma "careers mobile" (1316:5603): content-sized 40px-radius banner,
+   centred 24/18 headings and centred job cards, 52px between blocks. */
+@media (max-width: 767px) {
+  .hero {
+    padding: clamp(40px, 8svh, 72px) var(--page-gutter);
+    border-end-start-radius: 40px;
+    border-end-end-radius: 40px;
+  }
+
+  .heroInner {
+    max-width: none;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .section {
+    padding-block: 52px 12px;
+  }
+
+  .categories {
+    max-width: none;
+    gap: 52px;
+  }
+
+  .categoryHead {
+    max-width: none;
+    align-items: center;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .categoryTitleRow {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .categoryTitle {
+    font-size: 24px;
+  }
+
+  .categoryBlurb {
+    font-size: 18px;
+  }
+
+  .job {
+    align-items: center;
+    text-align: center;
+  }
+
+  .jobText {
+    align-items: center;
+  }
+}
+
+/* Figma "careers development mobile" (1316:5895): content-sized banner, the
+   application form first, then the role description at its 20/16 sizes. */
+@media (max-width: 767px) {
+  .detailHero {
+    align-items: center;
+    padding-block: clamp(40px, 7svh, 64px);
+    border-end-start-radius: 40px;
+    border-end-end-radius: 40px;
+  }
+
+  .detailHeroInner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .breadcrumb {
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .detailHead {
+    align-items: center;
+  }
+
+  .detailTitle {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .facts {
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .detailBody {
+    padding-block: 52px 12px;
+  }
+
+  .detailAside {
+    order: -1;
+  }
+
+  .detailMain {
+    gap: 0;
+  }
+
+  .typeLine,
+  .blockTitle {
+    font-size: 20px;
+    line-height: 1.323;
+  }
+
+  .typeLine {
+    margin-bottom: 20px;
+  }
+
+  .block + .block,
+  .typeLine + .block {
+    margin-top: 20px;
+  }
+
+  .block {
+    gap: 20px;
+  }
+
+  .blockBody,
+  .bullets li {
+    font-size: 16px;
   }
 }

@@ -17,6 +17,18 @@
   gap: 48px;
 }
 
+/* "Design That Drives Results": the design sets this heading block 504px wide
+   (so the subtitle breaks after "…how well it") with 12px between title and
+   subtitle, and 58px between the heading and the stats. */
+.impactStack {
+  gap: 58px;
+}
+
+.impactHeading {
+  max-width: 504px;
+  gap: 12px;
+}
+
 .centeredHeading {
   max-width: 760px;
   margin-inline: auto;
@@ -88,31 +100,119 @@
 
 /* --- Detail page -------------------------------------------------- */
 
+/* Detail hero — Figma "uiux service page" hero (node 1002:5530).
+   Everything that has a pixel size in the design is expressed against the
+   viewport so the hero fills the screen under the header at any resolution. */
+.detailHero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - var(--header-h, 0px));
+  min-height: calc(100svh - var(--header-h, 0px));
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(28px, 8vh, 112px);
+  border-end-start-radius: 72px;
+  border-end-end-radius: 72px;
+  /* Figma stacks three fills on this panel: the vertical grey fade, a faint
+     tile pattern (341x226 on the 1444px design, so 23.61% of the width), and
+     the white-to-clear fade on top, which hides the pattern on the left. */
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    var(--hero-pattern),
+    linear-gradient(180deg, #ffffff 44.128%, #f8f8f8 100%);
+  background-size: auto, 23.61% auto, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-position: 0 0;
+}
+
 .detailHeroInner {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 64px;
+  gap: clamp(24px, 5vh, 64px);
 }
 
+/* The copy column is a size container: its width follows the screen height
+   (565px on the design's ~900px-tall screen) and every size inside it is a
+   fixed fraction of that width (1cqw = 1% of the column). So the text keeps
+   the design's proportions and breaks onto the same lines at any size. */
 .detailCopy {
+  /* --copy-design is the column's width in the design (565px for UI/UX,
+     512px for the other services); it is set per service from the content. */
+  width: min(100%, calc(var(--copy-design, 565) * 1px), calc(var(--copy-design, 565) / 898 * 100vh));
+  container-type: inline-size;
+}
+
+.detailCopyBody {
+  /* --u = one design pixel at the column's current width. */
+  --u: calc(100cqw / var(--copy-design, 565));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(24 * var(--u));
+}
+
+.detailPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(8 * var(--u)) calc(28 * var(--u));
+  border: 2px solid #ffe7c7;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0.21);
+}
+
+.detailPillText {
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-position: center;
+  background-size: cover;
+  color: transparent;
+  font-size: max(10px, calc(12 * var(--u)));
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.detailStack {
   display: flex;
   width: 100%;
-  max-width: 600px;
   flex-direction: column;
-  gap: 24px;
+  align-items: flex-start;
+  gap: calc(32 * var(--u));
+}
+
+.detailText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
 }
 
 .detailTitle {
-  font-size: var(--text-h1-sm);
+  font-size: max(22px, calc(44 * var(--u)));
   font-weight: 500;
-  line-height: 1.2;
-  color: var(--color-navy);
+  line-height: 1.25;
+  color: #0d244b;
+}
+
+.detailAccent {
+  background-image: linear-gradient(-90deg, #006ff7 47.526%, #16b3e8 99.98%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .detailIntro {
-  font-size: var(--text-h6-sm);
+  /* Figma and Chrome measure text a hair differently. At the design's 512px
+     column the Web & App paragraph's first line is 512.02px (Figma wraps
+     "websites") while Custom Software's widest kept line is 511.31px, so the
+     paragraph's measure has to sit between them; 0.34 design px under the
+     column does, at every scale. */
+  max-width: calc(100% - 0.34 * var(--u));
+  font-size: max(14px, calc(20 * var(--u)));
+  line-height: 1.25;
   color: var(--color-body);
 }
 
@@ -121,53 +221,297 @@
 }
 
 .detailVisual {
-  position: relative;
   flex-shrink: 0;
+  /* Frame height tracks the screen height (395px at the design size) but
+     never outgrows the width available on narrow screens. */
+  --hero-h: clamp(220px, min(46vh, 73vw), 395px);
 }
 
-.detailPhoto {
-  width: 329px;
-  height: 299px;
-  border-radius: 123px;
+/* The portrait frame: 483x395 in the design, with a 62px radius. Its size and
+   everything inside it derive from --hero-h, so it scales as one piece. */
+.frame {
+  position: relative;
+  width: calc(var(--hero-h) * 1.22278);
+  height: var(--hero-h);
+  overflow: hidden;
+  border-radius: calc(var(--hero-h) * 0.15696);
+  background: #ecf0f6;
+  container-type: size;
+}
+
+.frameMedia {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Figma flips the frame (scaleY(-1) + rotate(180deg), i.e. a horizontal
+   mirror) and then flips the chat card back, so only the photo is mirrored. */
+.frameMediaMirrored {
+  transform: scaleX(-1);
+}
+
+.frameImg {
+  position: absolute;
+  max-width: none;
+}
+
+.frameImgCover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.quoteCard {
+.frameFade {
   position: absolute;
-  bottom: -24px;
-  left: -24px;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #ffffff 1.545%,
+    rgba(255, 255, 255, 0) 52.339%
+  );
+}
+
+/* Chat card: every length is design pixels times --u (one design pixel in
+   the frame's own container units), so it shrinks with the frame. */
+.chat {
+  --u: calc(100cqh / 395);
+  position: absolute;
+  left: calc(48 * var(--u));
+  top: calc(var(--chat-top) * var(--u));
   display: flex;
-  max-width: 280px;
+  width: calc(387 * var(--u));
+  flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--color-white);
-  box-shadow: var(--shadow-float);
+  margin: 0;
 }
 
-.quoteCard > img {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  margin-top: 2px;
+.chatTab {
+  display: flex;
+  align-items: center;
+  margin-bottom: calc(-4 * var(--u));
+  padding-left: calc(18 * var(--u));
 }
 
-.quoteText {
+.chatTabIcon {
+  display: flex;
+  align-items: center;
+  padding: calc(12 * var(--u));
+  border-radius: calc(14 * var(--u)) calc(14 * var(--u)) 0 0;
+  background: #ffffff;
+  animation:
+    chatTabFade 2.5s infinite,
+    chatTabTurn 2.5s infinite,
+    chatTabScale 2.5s infinite;
+}
+
+.chatTabIcon img {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.chatCard {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(12 * var(--u)) calc(24 * var(--u));
+  border: max(1.5px, calc(3 * var(--u))) solid rgba(19, 127, 93, 0.52);
+  border-radius: calc(19 * var(--u));
+  background: #ffffff;
+  animation:
+    chatCardFade 2.5s infinite,
+    chatCardRise 2.5s infinite;
+}
+
+.chatText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4 * var(--u));
+  animation:
+    chatTextFade 2.5s infinite,
+    chatTextRise 2.5s infinite;
 }
 
-.quoteTitle {
-  font-size: 14px;
+.chatTitle {
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-position: center;
+  background-size: cover;
+  color: transparent;
+  font-size: max(12px, calc(16 * var(--u)));
   font-weight: 500;
-  color: var(--color-heading);
+  line-height: 1.25;
 }
 
-.quoteBody {
-  font-size: 12px;
+.chatBody {
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 1.25;
   color: var(--color-body);
+}
+
+/* Motion from Figma (2.5s loop). Fade, turn, scale and rise are separate
+   keyframes on the individual transform properties, so each keeps its own
+   timing and easing exactly as authored. The timing function written on a
+   keyframe governs the segment that starts there. */
+@keyframes chatTabFade {
+  0% {
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+
+  40% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  48% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes chatTabTurn {
+  0% {
+    rotate: -12deg;
+    animation-timing-function: linear;
+  }
+
+  40% {
+    rotate: -12deg;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  60% {
+    rotate: 0deg;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes chatTabScale {
+  0% {
+    scale: 0.4;
+    animation-timing-function: linear;
+  }
+
+  40% {
+    scale: 0.4;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  52% {
+    scale: 1.12;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  60% {
+    scale: 1;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes chatCardFade {
+  0% {
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+
+  18% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  36% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes chatCardRise {
+  0% {
+    translate: 0 calc(28 * var(--u));
+    animation-timing-function: linear;
+  }
+
+  18% {
+    translate: 0 calc(28 * var(--u));
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  40% {
+    translate: 0 0;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes chatTextFade {
+  0% {
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+
+  30% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  46% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes chatTextRise {
+  0% {
+    translate: 0 calc(10 * var(--u));
+    animation-timing-function: linear;
+  }
+
+  30% {
+    translate: 0 calc(10 * var(--u));
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  48% {
+    translate: 0 0;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatTabIcon,
+  .chatCard,
+  .chatText {
+    animation: none;
+  }
 }
 
 /* Metrics */
@@ -184,8 +528,10 @@
   width: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 20px;
+  /* Figma: 24px between the number and its label, and no card padding (the
+     class sits on both the wrapper and the dd, so padding would double up). */
+  gap: 24px;
+  padding: 0;
 }
 
 .metricValue {
@@ -199,115 +545,480 @@
   color: var(--color-body);
 }
 
-/* Workflow */
-
-.steps {
-  display: grid;
-  width: 100%;
-  gap: 16px;
+/* Workflow — Figma "Our UI/UX Work Flow": the heading block on the left and a
+   grid of cards on the right. On desktop every length is design pixels times
+   --u, which is 1px at the design's 1240px-wide content and shrinks in
+   proportion on narrower desktops (it never grows past the design). */
+.workflow {
+  /* The design frame is 738px tall with its 620px of content centred in it,
+     which leaves 59px above and below. */
+  padding-block: clamp(40px, 4.1vw, 59px);
 }
 
-.step {
-  composes: card from "../styles/shared.module.css";
+.workflowContainer {
+  container-type: inline-size;
+}
+
+.workflowInner {
+  --u: 1px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
 }
 
-.stepNumber {
-  composes: statValue from "../styles/shared.module.css";
-  font-size: var(--text-h4);
-}
-
-.stepTitle {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--color-heading);
-}
-
-.stepBody {
-  font-size: 16px;
-  color: var(--color-body);
-}
-
-/* Tech stack */
-
-.logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-}
-
-.logo {
-  display: flex;
-  width: 64px;
-  height: 64px;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: 12px;
-  background: var(--color-white);
-}
-
-.logo img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-}
-
-/* Benefits */
-
-.benefits {
-  display: grid;
-  width: 100%;
-  gap: 16px;
-}
-
-.benefit {
-  composes: card from "../styles/shared.module.css";
+.workflowCopy {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.benefitPill {
-  width: fit-content;
-  padding: 4px 16px;
-  border-radius: 24px;
-  background: var(--color-ice);
-  font-size: 13px;
-  color: var(--color-navy);
+.workflowTitle {
+  font-size: var(--text-h3-sm);
+  font-weight: 500;
+  line-height: normal;
+  color: #0d244b;
 }
 
-.benefitTitle {
-  font-size: var(--text-h5);
+.workflowSubtitle {
+  font-size: var(--text-h6-sm);
+  line-height: normal;
+  color: var(--color-body);
+}
+
+.workflowSteps {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 20px;
+  /* A short card sits centred in its row, which is what staggers the two
+     columns in the design. */
+  align-items: center;
+}
+
+.workflowStep {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px;
+  border: 1px solid #e7e7e7;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.workflowNumber {
+  font-size: 32px;
   font-weight: 500;
-  color: var(--color-heading);
+  line-height: normal;
+  color: #353535;
+  /* Hover paints the number with the blue gradient; the fill is only made
+     transparent then, so the gradient shows through the clipped text. */
+  background-image: linear-gradient(-90deg, #006ff7 88.593%, #16b3e8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Only the first card's number is the navy in the design. */
+.workflowStep:first-child .workflowNumber {
+  color: #0d244b;
+}
+
+/* Figma's hovered card: no hairline, a pale blue glow pooled along the inside
+   edge (inset 0 -1px 27.1px #c8e1ff) and the blue gradient number. */
+.workflowStep:hover,
+.workflowStep:focus-within {
+  border-color: transparent;
+  box-shadow: inset 0 -1px 27.1px #c8e1ff;
+}
+
+.workflowStep:hover .workflowNumber,
+.workflowStep:focus-within .workflowNumber {
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflowStep {
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .workflowNumber {
+    transition: -webkit-text-fill-color 0.25s ease;
+  }
+}
+
+.workflowStepTitle {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: normal;
+  color: #353535;
+}
+
+.workflowStepBody {
+  font-size: 16px;
+  line-height: normal;
+  color: var(--color-body);
+}
+
+@media (max-width: 639px) {
+  .workflowSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (min-width: 768px) {
-  .grid,
-  .benefits,
-  .steps {
+  .workflowTitle {
+    font-size: 36px;
+  }
+
+  .workflowSubtitle {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workflowInner {
+    --u: min(1px, calc(100cqw / 1240));
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(40 * var(--u));
+  }
+
+  .workflowCopy {
+    flex-shrink: 0;
+    width: calc(var(--wf-copy, 468) * var(--u));
+    gap: calc(12 * var(--u));
+  }
+
+  .workflowTitle {
+    font-size: max(26px, calc(36 * var(--u)));
+  }
+
+  .workflowSubtitle {
+    font-size: max(15px, calc(20 * var(--u)));
+  }
+
+  .workflowSteps {
+    width: auto;
+    flex-shrink: 0;
+    grid-template-columns:
+      calc(332 * var(--u))
+      calc(var(--wf-col2, 332) * var(--u));
+    gap: calc(13 * var(--u)) calc(20 * var(--u));
+  }
+
+  .workflowStep {
+    gap: calc(14 * var(--u));
+    justify-self: start;
+    /* --step-w is set on the one card the design draws wider than 332px. */
+    width: calc(var(--step-w, 332) * var(--u));
+    padding: calc(20 * var(--u)) calc(16 * var(--u));
+    border-radius: calc(16 * var(--u));
+  }
+
+  .workflowNumber {
+    font-size: max(22px, calc(32 * var(--u)));
+  }
+
+  .workflowStepTitle {
+    font-size: max(16px, calc(22 * var(--u)));
+  }
+
+  .workflowStepBody {
+    font-size: max(13px, calc(16 * var(--u)));
+  }
+}
+
+/* Pinned scroll (desktop, motion allowed). The section is one screen tall
+   plus the extra scroll distance the cards need (--wf-extra, set by the
+   script). The screen-high wrapper sticks under the header, so the heading
+   stays fixed while the page scroll slides the cards up through a window about
+   two rows tall (470 design px, capped to the room under the header). Once the
+   last card has rolled all the way out of the top, the wrapper un-sticks and
+   the page carries on. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .workflow {
+    padding-block: 0;
+    min-height: calc(100vh - var(--header-h, 0px) + var(--wf-extra, 0px));
+    min-height: calc(100svh - var(--header-h, 0px) + var(--wf-extra, 0px));
+  }
+
+  /* The next section rises over the emptied window while the last cards leave,
+     instead of waiting for a blank pinned screen to finish. */
+  .workflow + section {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * min(420px, 48svh));
+  }
+
+  .workflowPin {
+    position: sticky;
+    top: var(--header-h, 0px);
+    display: flex;
+    height: calc(100vh - var(--header-h, 0px));
+    height: calc(100svh - var(--header-h, 0px));
+    align-items: center;
+  }
+
+  .workflowWindow {
+    flex-shrink: 0;
+    height: min(
+      calc(470 * var(--u)),
+      calc(100svh - var(--header-h, 0px) - 48px)
+    );
+    overflow: hidden;
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent 100%
+    );
+  }
+
+  .workflowSteps {
+    will-change: transform;
+  }
+
+  /* Soft fades show only on an edge that still has rows beyond it. */
+  .fadeTop {
+    --fade-top: 40px;
+  }
+
+  .fadeBottom {
+    --fade-bottom: 56px;
+  }
+}
+
+/* Tech stack — Figma "Our Tech Stack": a blue wash from the bottom right, a
+   centred heading, and two rows of white tool tiles that hop one after another
+   (2.5s loop, each tile starting 0.1s after the last). */
+
+.techStack {
+  padding-block: clamp(56px, 6.6vw, 95px);
+  /* Opaque base so the section can slide over the pinned work-flow above it. */
+  background-color: #ffffff;
+  background-image: linear-gradient(292.14deg, rgba(0, 111, 247, 0.54) -0.57%, rgba(22, 179, 232, 0) 99.1%);
+}
+
+.techInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(36px, 4.4vw, 63px);
+}
+
+.techHeading {
+  display: flex;
+  width: min(100%, 506px);
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  color: #0d244b;
+}
+
+.techTitle {
+  font-size: var(--text-h3-sm);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.techSubtitle {
+  font-size: var(--text-h6-sm);
+  line-height: normal;
+}
+
+.techRows {
+  display: flex;
+  width: min(100%, 482px);
+  flex-direction: column;
+  align-items: center;
+  gap: 31.84px;
+}
+
+.logos {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: min(53.31px, max(8px, calc((100% - 5 * 53.75px) / 4)));
+}
+
+.logosSecond {
+  gap: min(75.53px, max(8px, calc((100% - 3 * 53.75px) / 2)));
+}
+
+.logo {
+  position: relative;
+  display: flex;
+  width: 53.75px;
+  height: 53.75px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0.56px solid #ebeff6;
+  border-radius: 8.96px;
+  background: #ffffff;
+  filter: drop-shadow(0 0.74px 2.41px rgba(0, 0, 0, 0.11));
+}
+
+.logoBare {
+  border: 0;
+  background: none;
+  filter: none;
+}
+
+.logo img {
+  width: 29.86px;
+  height: 29.86px;
+  object-fit: contain;
+}
+
+.logoBare img {
+  width: 100%;
+  height: 100%;
+}
+
+.logoIcon {
+  position: relative;
+  width: 29.86px;
+  height: 29.86px;
+}
+
+.miroBase,
+.miroMark {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.miroBase {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.miroMark {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    animation: tileHop 2.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+  }
+
+  .miroMark {
+    animation: miroWiggle 2.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+  }
+
+  .sketchGem {
+    animation: sketchFlip 2.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+  }
+
+  .procreateIcon {
+    animation: procreateSettle 2.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+  }
+}
+
+@keyframes tileHop {
+  0% { transform: translateY(0); animation-timing-function: ease-out; }
+  8% { transform: translateY(-7.405px); animation-timing-function: ease-in; }
+  16% { transform: translateY(0); animation-timing-function: ease-out; }
+  24% { transform: translateY(7.405px); animation-timing-function: ease-in; }
+  32% { transform: translateY(0); animation-timing-function: ease-out; }
+  40% { transform: translateY(-7.405px); animation-timing-function: ease-in; }
+  48% { transform: translateY(0); animation-timing-function: ease-out; }
+  56% { transform: translateY(7.405px); animation-timing-function: ease-in; }
+  64%, 100% { transform: translateY(0); }
+}
+
+/* The Miro mark waggles inside its tile. Figma times it from the tile's own
+   start, so the delay is the tile's delay and the pauses are kept. */
+@keyframes miroWiggle {
+  0%, 29.2% { transform: rotate(0); animation-timing-function: ease-in-out; }
+  34% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
+  39.6% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
+  45.2% { transform: rotate(5deg); animation-timing-function: ease-out; }
+  49.2%, 100% { transform: rotate(0); }
+}
+
+@keyframes sketchFlip {
+  0%, 42% { transform: scaleX(1); animation-timing-function: ease-in-out; }
+  50% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
+  60%, 100% { transform: scaleX(1); }
+}
+
+/* Procreate starts tilted and springs upright with a little overshoot. */
+@keyframes procreateSettle {
+  0%, 45.2% {
+    transform: rotate(-35deg);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  67.2%, 100% { transform: rotate(0); }
+}
+
+@media (min-width: 768px) {
+  .techTitle {
+    font-size: 36px;
+  }
+
+  .techSubtitle {
+    font-size: 20px;
+  }
+}
+
+/* Benefits — the heading pins and the cards stack under it (see benefit-cards). */
+
+.benefitsSection {
+  padding-block: clamp(56px, 6.8vw, 98px);
+  /* Figma stacks three fills: white, the rounded-tile pattern sized 3.09x
+     (about 135% of the 1440 frame, pinned top left) and a white fade that is
+     clear at the top and solid by 60vw. */
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, #ffffff 60vw),
+    var(--benefit-pattern);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%, 134.6% auto;
+}
+
+.benefitsInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 3.6vw, 52px);
+}
+
+@media (min-width: 768px) {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .detailTitle {
-    font-size: var(--text-h1);
-  }
-
-  .detailIntro,
   .metricLabel {
     font-size: var(--text-h6);
   }
 }
 
 @media (min-width: 1024px) {
-  .grid,
-  .steps {
+  .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -315,13 +1026,221 @@
     flex-direction: row;
   }
 
+  /* Figma: four equal columns across the whole row with a 34px gutter, so
+     the stats spread out instead of bunching in the middle. */
   .metrics {
-    display: flex;
-    justify-content: center;
-    gap: 60px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px;
+  }
+}
+
+/* FAQ — Figma "Got Questions?": a 703px column, 50px under the heading. The
+   space above is kept short because the benefits section already ends with its
+   own padding. */
+
+.faqSection {
+  padding-top: clamp(24px, 2.8vw, 40px);
+  padding-bottom: 80px;
+}
+
+.faqInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 3.5vw, 50px);
+}
+
+.faqHeading {
+  display: flex;
+  width: min(100%, 703px);
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.faqTitle {
+  font-size: var(--text-h3-sm);
+  font-weight: 500;
+  line-height: normal;
+  color: #353535;
+}
+
+.faqSubtitle {
+  font-size: var(--text-h6-sm);
+  line-height: normal;
+  color: var(--color-body);
+}
+
+@media (min-width: 768px) {
+  .faqHeading {
+    gap: 24px;
+  }
+
+  .faqTitle {
+    font-size: 36px;
+  }
+
+  .faqSubtitle {
+    font-size: 20px;
+  }
+}
+
+/* Figma service pages, mobile (412): centred hero with a 24/18 headline, a
+   full-width CTA and the 372x304 portrait, then 24/18 section headings. */
+@media (max-width: 767px) {
+  .detailHero {
+    padding-block: clamp(32px, 6svh, 56px);
+  }
+
+  .detailHeroInner {
+    gap: 40px;
+  }
+
+  .detailCopy {
+    width: 100%;
+  }
+
+  .detailCopyBody {
+    --u: 1px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .detailStack,
+  .detailText {
+    align-items: center;
+  }
+
+  .detailTitle {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .detailIntro {
+    max-width: none;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .detailPillText {
+    font-size: 12px;
+  }
+
+  .heroCta {
+    width: 100%;
+  }
+
+  .detailVisual {
+    --hero-h: min(304.224px, calc((100vw - 2 * var(--page-gutter)) / 1.22278));
+  }
+
+  .impactStack {
+    gap: 32px;
+  }
+
+  .impactHeading h2,
+  .workflowTitle,
+  .techTitle {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .impactHeading p,
+  .workflowSubtitle,
+  .techSubtitle {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .workflowSteps {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 40px;
   }
 
   .metric {
-    width: 230px;
+    gap: 8px;
+  }
+
+  .metricValue {
+    font-size: 32px;
+    line-height: normal;
+  }
+
+  .metricLabel {
+    font-size: 16px;
+    line-height: normal;
+  }
+
+  .techStack {
+    padding-block: 40px;
+  }
+
+  .techInner {
+    gap: 36px;
+  }
+
+  .techHeading {
+    gap: 12px;
+  }
+
+  .techRows {
+    width: min(100%, 282px);
+    gap: 24px;
+  }
+
+  .logos,
+  .logosSecond {
+    flex-wrap: wrap;
+    gap: 12.13px;
+  }
+
+  .logo {
+    width: 40.87px;
+    height: 40.87px;
+    border-radius: 6.81px;
+  }
+
+  .logo img,
+  .logoIcon {
+    width: 22.7px;
+    height: 22.7px;
+  }
+
+  .benefitsSection {
+    padding-block: 48px 24px;
+  }
+
+  .benefitsInner {
+    gap: 32px;
+  }
+
+  .faqSection {
+    padding-block: 0 12px;
+  }
+
+  .faqInner {
+    gap: 32px;
+  }
+
+  .faqTitle {
+    font-size: 24px;
+  }
+
+  .faqSubtitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section:has(.impactStack) {
+    padding-block: 0;
+    margin-block: 52px;
   }
 }

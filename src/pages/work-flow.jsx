@@ -3,6 +3,7 @@ import { asset } from "@/lib/assets";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { Container, PrimaryButton, SecondaryButton, SectionHeading,  } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
+import { useScheduleCall } from "@/components/schedule-call";
 import styles from "./work-flow.module.css";
 
 /** The six orbit chips in the hero illustration, at their Figma positions. */
@@ -130,6 +131,7 @@ function PhaseVisual({ phase }) {
 }
 
 export default function WorkFlowPage() {
+  const { openScheduleCall } = useScheduleCall();
   usePageMeta(
     "Our Work Flow",
     "A seamless journey from idea to execution, powered by human-centered thinking, creative excellence, and a commitment to lasting digital impact.",
@@ -155,7 +157,7 @@ export default function WorkFlowPage() {
               </div>
               <div className={styles.actions}>
                 <PrimaryButton to="/contact">Start a Project</PrimaryButton>
-                <SecondaryButton to="/contact">
+                <SecondaryButton onClick={openScheduleCall}>
                   Get Free Consultation
                 </SecondaryButton>
               </div>

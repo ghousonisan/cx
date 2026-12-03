@@ -1,9 +1,9 @@
 import { asset } from "@/lib/assets";
 import { site } from "@/lib/site";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Container } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
 import { CtaPanel } from "@/components/cta-panel";
+import { useScheduleCall } from "@/components/schedule-call";
 import styles from "./contact.module.css";
 
 const details = [
@@ -28,6 +28,7 @@ const details = [
 ];
 
 export default function ContactPage() {
+  const { openScheduleCall } = useScheduleCall();
   usePageMeta(
     "Contact Us",
     "Let’s work together to transform your vision into innovative digital experiences that make a lasting impact.",
@@ -36,7 +37,7 @@ export default function ContactPage() {
   return (
     <>
       <section className={styles.hero}>
-        <Container className={styles.inner}>
+        <div className={styles.inner}>
           <div className={styles.copy}>
             <div className={styles.headings}>
               <h1 className={styles.title}>Let’s Build Something Great</h1>
@@ -68,13 +69,16 @@ export default function ContactPage() {
           </div>
 
           <ContactForm />
-        </Container>
+        </div>
       </section>
 
       <CtaPanel
+        compact
+        topGap={40}
         title="Wanna Schedule a Meet"
         body="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
         action="Book a Call"
+        onAction={openScheduleCall}
       />
     </>
   );

@@ -33,7 +33,10 @@ function FooterLinkList({ heading, links }) {
 
 export function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer
+      className={styles.footer}
+      style={{ backgroundImage: `url("${asset.footerBg}")` }}
+    >
       <div className={styles.inner}>
         <div className={styles.brandRow}>
           <div className={styles.brandSummary}>

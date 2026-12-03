@@ -1,12 +1,21 @@
+/* Figma DROPDOWN: 16px / 20px padding, 16px regular question, a 24px arrow and
+   an #e7e7e7 hairline under every row. */
+
 .list {
   display: flex;
   width: 100%;
-  max-width: 640px;
+  max-width: 703px;
   flex-direction: column;
 }
 
 .item {
-  border-bottom: 1px solid var(--color-grey-1);
+  border-bottom: 1px solid #e7e7e7;
+}
+
+/* Figma's open row: a #f7f7f7 panel with 4px corners. */
+.itemOpen {
+  border-radius: 4px 4px 0 0;
+  background: #f7f7f7;
 }
 
 .trigger {
@@ -19,27 +28,132 @@
   border: 0;
   background: none;
   text-align: left;
+  cursor: pointer;
 }
 
 .question {
   font-size: 16px;
-  font-weight: 500;
-  color: var(--color-heading);
+  font-weight: 400;
+  line-height: normal;
+  color: #353535;
+  transition: color 0.2s ease;
 }
 
 .chevron {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
-  transition: transform 0.15s ease;
 }
 
 .chevronOpen {
   transform: rotate(180deg);
 }
 
+/* The answer's height animates through the grid row, so it never needs a
+   measured pixel value. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.panelClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .answer {
-  padding: 0 16px 20px;
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 20px;
+}
+
+.answerText {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  line-height: normal;
   color: var(--color-body);
+}
+
+/* The 22 x 21 box the design gives the arrow; the artwork is turned a quarter
+   so the dot sits on top and the head points right. */
+.arrow {
+  position: relative;
+  display: block;
+  width: 22.181px;
+  height: 20.98px;
+  flex-shrink: 0;
+}
+
+.arrowSvg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 31.9532px;
+  height: 27.4313px;
+  max-width: none;
+  overflow: visible;
+  transform: translate(-50%, -50%) rotate(90.23deg);
+}
+
+.arrowDraw {
+  stroke-dasharray: 1 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  .panel {
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .panelOpen {
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s;
+  }
+
+  .answerText {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s ease;
+  }
+
+  .panelOpen .answerText {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+
+  /* Figma: the arrow draws in the first quarter of a loop, then holds (3s here, so the draw takes 0.75s). */
+  .panelOpen .arrowDraw {
+    animation: arrowDraw 3s linear infinite;
+  }
+}
+
+@keyframes arrowDraw {
+  0% {
+    stroke-dasharray: 0 1;
+    visibility: hidden;
+    animation-timing-function: ease-out;
+  }
+  25%,
+  100% {
+    stroke-dasharray: 1 1;
+    visibility: visible;
+  }
 }

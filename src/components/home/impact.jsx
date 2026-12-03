@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
 import { Container, DarkButton, SectionHeading } from "../ui";
@@ -59,7 +61,39 @@ const reasons = [
   },
 ];
 
+/**
+ * Swipes each reason card in from the page edge nearest its grid column
+ * (left column from the left, right column from the right) the first time
+ * the grid scrolls into view.
+ */
+function useSwipeReveal(count) {
+  const refs = useRef([]);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const nodes = refs.current.filter(Boolean);
+    if (nodes.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(nodes[0].closest("ul") ?? nodes[0]);
+    return () => observer.disconnect();
+  }, [count]);
+
+  return { refs, visible };
+}
+
 export function WhyChooseUs() {
+  const { refs, visible } = useSwipeReveal(reasons.length);
+
   return (
     <section className={styles.whySection}>
       <Container className={styles.whyInner}>
@@ -72,10 +106,19 @@ export function WhyChooseUs() {
         </SectionHeading>
 
         <ul className={styles.reasons}>
-          {reasons.map((reason) => (
+          {reasons.map((reason, index) => (
             <li
               key={reason.title}
-              className={cx(styles.reason, styles[reason.corner])}
+              ref={(node) => {
+                refs.current[index] = node;
+              }}
+              className={cx(
+                styles.reason,
+                styles[reason.corner],
+                styles.swipe,
+                index % 2 === 0 ? styles.swipeLeft : styles.swipeRight,
+                visible && styles.swipeIn,
+              )}
             >
               <span className={styles.reasonIcon}>
                 <img src={asset.checkmarkBadge01} alt="" />

@@ -3,6 +3,8 @@ import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Chatbot } from "@/components/chatbot";
+import { ScheduleCallProvider } from "@/components/schedule-call";
 import HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
 import ContactPage from "@/pages/contact";
@@ -14,7 +16,6 @@ import CaseStudyDetailPage from "@/pages/case-study-detail";
 import CareersPage from "@/pages/careers";
 import JobDetailPage from "@/pages/job-detail";
 import {
-  CookiePolicyPage,
   PrivacyPolicyPage,
   TermsPage,
 } from "@/pages/legal";
@@ -47,12 +48,14 @@ function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Chatbot />
     </>
   );
 }
 
 export default function App() {
   return (
+    <ScheduleCallProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
@@ -77,10 +80,9 @@ export default function App() {
 
         <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="terms-and-conditions" element={<TermsPage />} />
-        <Route path="cookie-policy" element={<CookiePolicyPage />} />
-
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </ScheduleCallProvider>
   );
 }

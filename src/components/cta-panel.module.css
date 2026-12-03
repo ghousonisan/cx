@@ -5,15 +5,29 @@
 .panel {
   display: flex;
   width: 100%;
-  max-width: var(--page-max);
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-inline: auto;
   padding: 64px 32px;
   border-radius: 40px;
-  background-image: var(--gradient-navy);
+  /* The design's exported panel background (squircle pattern over the navy
+     gradient) is set inline from the asset map; this colour only shows
+     while it loads. */
+  background-color: #1f54b1;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Same hover as the shared primary button, but with a 2px ring instead of
+   6px. Scoped under .panel so it out-ranks .primary:hover regardless of
+   stylesheet order. */
+.panel .action:hover {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 2px 10px 1px rgba(0, 0, 0, 0.1),
+    inset 0 5px 8.3px rgba(0, 0, 0, 0.25);
 }
 
 .inner {
@@ -54,11 +68,30 @@
 }
 
 @media (min-width: 1024px) {
-  .section {
-    padding-inline: 100px;
-  }
-
   .panel {
     padding: 80px 72px;
+  }
+}
+
+/* Figma "Home Page – Mobile (412)" closing panel: 40px/20px padding,
+   24/18 copy, 52px above (the footer adds its own 40px). */
+@media (max-width: 767px) {
+  .tight.section {
+    padding: 0 var(--page-gutter);
+    margin-top: var(--cta-top, 52px);
+  }
+
+  .tight .panel {
+    padding: 40px 20px;
+  }
+
+  .tight .title {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .tight .body {
+    font-size: 18px;
+    line-height: normal;
   }
 }

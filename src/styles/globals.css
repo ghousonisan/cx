@@ -21,6 +21,7 @@
   --color-white: #ffffff;
   --color-white-2: #f7f7f7;
   --color-grey-1: #e8e8e8;
+  --color-grey-2: #afafaf;
   --color-neutral-300: #ebeff6;
   --color-ice: #f2f8ff;
 
@@ -47,15 +48,14 @@
   --font-playfair: "Playfair Display SC", serif;
 
   /* Layout */
-  --page-max: 1240px;
-  --page-gutter: 24px;
+  --page-gutter: 5vw;
 
   /* Elevation */
   --shadow-card: 0 0 17.9px 0 rgba(0, 0, 0, 0.07);
   --shadow-float: 0 8px 28px rgba(13, 36, 75, 0.12);
 
   /* Recurring gradients */
-  --gradient-brand: linear-gradient(to left, #16b3e8, #006ff7);
+  --gradient-brand: linear-gradient(to left, #006ff7 24.196%, #16b3e8 84.115%);
   --gradient-brand-v: linear-gradient(to bottom, #006ff7, #16b3e8);
   --gradient-navy: linear-gradient(to right, #0d244b, #1f54b1);
   --gradient-dark: linear-gradient(to right, #353535, #535353);
@@ -74,10 +74,24 @@
 
 html {
   scroll-behavior: smooth;
+  /* No sideways movement or rubber-banding on any side; "clip" (unlike
+     "hidden") keeps the sticky header working. */
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+/* Scrolling still works (wheel, touch, keys); only the bars are hidden. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--color-white);
   color: var(--color-heading);
   font-family: var(--font-outfit);

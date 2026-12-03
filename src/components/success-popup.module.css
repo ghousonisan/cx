@@ -1,0 +1,393 @@
+/* Success popup (Figma "contact form submitted" 1232:20408, 309 x 212). */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup:focus {
+  outline: none;
+}
+
+.popup {
+  display: flex;
+  width: 100%;
+  max-width: 309px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 24px;
+  border-radius: 30px;
+  background: var(--color-white);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+}
+
+.plate {
+  display: flex;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f7f7f7;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #353535;
+}
+
+.text {
+  font-size: 12px;
+  color: var(--color-body);
+}
+
+/* Figma "Primary CTA Button" Variant2 (hover): the dark gradient button gets
+   a 1px #006ff7 ring and a soft cyan drop shadow. */
+.done {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 23px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-image: var(--gradient-dark);
+  font-size: 12px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.25s ease, filter 0.25s ease;
+}
+
+.doneCompact {
+  padding-block: 7px;
+}
+
+.done:hover,
+.done:focus-visible {
+  border-color: #006ff7;
+  filter: drop-shadow(0 4px 5.35px rgba(2, 166, 220, 0.33));
+}
+
+
+/* --- Rocket icon ---------------------------------------------------- */
+
+.rocket {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.layer {
+  position: absolute;
+}
+
+.art {
+  position: absolute;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+@property --rk-scale { syntax: "<number>"; initial-value: 1; inherits: false; }
+@property --rk-y { syntax: "<length>"; initial-value: 0px; inherits: false; }
+@property --rk-rot { syntax: "<angle>"; initial-value: 0rad; inherits: false; }
+.fileIcon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.fcTick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.calIcon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.calTick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@property --rk-flame { syntax: "<number>"; initial-value: 1; inherits: false; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: popupBackdropIn 0.3s ease;
+    will-change: opacity;
+  }
+
+  .popup {
+    animation: popupIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+
+  /* Design loop: 2s, infinite. The plate pops in with a bounce, the rocket
+     rises, wobbles, then hops; the window pops and the flame flickers. */
+  .plate {
+    --rk-scale: 0.6;
+    transform: scale(var(--rk-scale));
+    opacity: 0;
+    animation: rkPlateOpacity 2s linear infinite, rkPlateScale 2s linear infinite;
+  }
+
+  .rocket {
+    --rk-y: 10px;
+    transform: translateY(var(--rk-y)) rotate(var(--rk-rot));
+    animation: rkRise 2s linear infinite, rkWobble 2s linear infinite;
+  }
+
+  .rocketWindow {
+    --rk-scale: 0;
+    transform: scale(var(--rk-scale));
+    animation: rkWindow 2s linear infinite;
+  }
+
+  .rocketFlame {
+    --rk-flame: 0;
+    transform: scaleY(var(--rk-flame));
+    opacity: 0;
+    animation: rkFlameOpacity 2s linear infinite, rkFlame 2s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "application form submitted": the file lifts in while straightening, the
+     folded corner pops, then the tick draws. */
+  .fileIcon {
+    --rk-y: 10px;
+    --rk-rot: -0.174533rad;
+    transform: translateY(var(--rk-y)) rotate(var(--rk-rot));
+    animation: fcRise 2s linear infinite, fcRotate 2s linear infinite;
+  }
+
+  .fcCorner {
+    --rk-scale: 0;
+    transform: scale(var(--rk-scale));
+    animation: fcCorner 2s linear infinite;
+  }
+
+  .fcTick {
+    opacity: 0;
+    animation: fcTickOpacity 2s linear infinite;
+  }
+
+  .fcTick path {
+    stroke-dasharray: 0 1;
+    animation: fcTrim 2s linear infinite;
+  }
+}
+
+@keyframes fcRise {
+  0% { --rk-y: 10px; }
+  7.5% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --rk-y: 10px; }
+  27.5% { --rk-y: 0px; }
+  100% { --rk-y: 0px; }
+}
+
+@keyframes fcRotate {
+  0% { --rk-rot: -0.174533rad; }
+  7.5% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --rk-rot: -0.174533rad; }
+  30% { --rk-rot: 0rad; }
+  100% { --rk-rot: 0rad; }
+}
+
+@keyframes fcCorner {
+  0% { --rk-scale: 0; }
+  22.5% { animation-timing-function: ease-out; --rk-scale: 0; }
+  35% { animation-timing-function: ease-in-out; --rk-scale: 1.15; }
+  42.5% { --rk-scale: 1; }
+  100% { --rk-scale: 1; }
+}
+
+@keyframes fcTickOpacity {
+  0% { opacity: 0; }
+  37.5% { animation-timing-function: ease-out; opacity: 0; }
+  42.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes fcTrim {
+  0% { stroke-dasharray: 0 1; visibility: hidden; }
+  37.5% { animation-timing-function: ease-in-out; stroke-dasharray: 0 1; visibility: hidden; }
+  57.5% { stroke-dasharray: 1 1; visibility: visible; }
+  100% { stroke-dasharray: 1 1; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "call requested": the plate pops (a touch earlier than the others), the
+     calendar drops in straightening from a tilt, then the tick draws. */
+  .plateCall {
+    animation: rkPlateOpacity 2s linear infinite, callPlateScale 2s linear infinite;
+  }
+
+  .calIcon {
+    --rk-y: -6px;
+    --rk-rot: 0.244346rad;
+    transform: translateY(var(--rk-y)) rotate(var(--rk-rot));
+    animation: calDrop 2s linear infinite, calRotate 2s linear infinite;
+  }
+
+  .calTick path {
+    stroke-dasharray: 0 1;
+    animation: callTrim 2s linear infinite;
+  }
+}
+
+@keyframes callPlateScale {
+  0% { animation-timing-function: ease-out; --rk-scale: 0.6; }
+  17.5% { animation-timing-function: ease-in-out; --rk-scale: 1.1; }
+  27.5% { --rk-scale: 1; }
+  57.5% { animation-timing-function: ease-in-out; --rk-scale: 1; }
+  67.5% { animation-timing-function: ease-in-out; --rk-scale: 1.06; }
+  80% { --rk-scale: 1; }
+  100% { --rk-scale: 1; }
+}
+
+@keyframes calDrop {
+  0% { --rk-y: -6px; }
+  10% { animation-timing-function: ease-out; --rk-y: -6px; }
+  30% { --rk-y: 0px; }
+  100% { --rk-y: 0px; }
+}
+
+@keyframes calRotate {
+  0% { --rk-rot: 0.244346rad; }
+  10% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --rk-rot: 0.244346rad; }
+  30% { --rk-rot: 0rad; }
+  100% { --rk-rot: 0rad; }
+}
+
+@keyframes callTrim {
+  0% { stroke-dasharray: 0 1; visibility: hidden; }
+  30% { animation-timing-function: ease-in-out; stroke-dasharray: 0 1; visibility: hidden; }
+  52.5% { stroke-dasharray: 1 1; visibility: visible; }
+  100% { stroke-dasharray: 1 1; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Swapped in for a dialog that already dimmed the page: no second fade. */
+  .instant {
+    animation: none;
+  }
+
+  .closing {
+    animation: popupBackdropOut 0.22s ease forwards;
+  }
+
+  .closing .popup {
+    animation: popupOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+@keyframes popupBackdropOut {
+  to { opacity: 0; }
+}
+
+@keyframes popupOut {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@keyframes popupBackdropIn {
+  from { opacity: 0; }
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+
+@keyframes rkPlateOpacity {
+  0% { animation-timing-function: ease-out; opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes rkPlateScale {
+  0% { animation-timing-function: ease-out; --rk-scale: 0.6; }
+  17.5% { animation-timing-function: ease-in-out; --rk-scale: 1.1; }
+  27.5% { --rk-scale: 1; }
+  65% { animation-timing-function: ease-in-out; --rk-scale: 1; }
+  72.5% { animation-timing-function: ease-in-out; --rk-scale: 1.06; }
+  85% { --rk-scale: 1; }
+  100% { --rk-scale: 1; }
+}
+
+@keyframes rkRise {
+  0% { --rk-y: 10px; }
+  7.5% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --rk-y: 10px; }
+  27.5% { --rk-y: 0px; }
+  60% { animation-timing-function: ease-in-out; --rk-y: 0px; }
+  70% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --rk-y: -5px; }
+  85% { --rk-y: 0px; }
+  100% { --rk-y: 0px; }
+}
+
+@keyframes rkWobble {
+  0% { --rk-rot: 0rad; }
+  27.5% { animation-timing-function: ease-in-out; --rk-rot: 0rad; }
+  35% { animation-timing-function: ease-in-out; --rk-rot: 0.087266rad; }
+  42.5% { animation-timing-function: ease-in-out; --rk-rot: -0.069813rad; }
+  50% { animation-timing-function: ease-in-out; --rk-rot: 0.034907rad; }
+  57.5% { --rk-rot: 0rad; }
+  100% { --rk-rot: 0rad; }
+}
+
+@keyframes rkWindow {
+  0% { --rk-scale: 0; }
+  22.5% { animation-timing-function: ease-out; --rk-scale: 0; }
+  32.5% { animation-timing-function: ease-in-out; --rk-scale: 1.25; }
+  40% { --rk-scale: 1; }
+  100% { --rk-scale: 1; }
+}
+
+@keyframes rkFlameOpacity {
+  0% { opacity: 0; }
+  15% { animation-timing-function: ease-out; opacity: 0; }
+  22.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes rkFlame {
+  0% { --rk-flame: 0; }
+  15% { animation-timing-function: ease-out; --rk-flame: 0; }
+  25% { animation-timing-function: ease-in-out; --rk-flame: 1.3; }
+  35% { animation-timing-function: ease-in-out; --rk-flame: 0.85; }
+  45% { animation-timing-function: ease-in-out; --rk-flame: 1.2; }
+  55% { animation-timing-function: ease-in-out; --rk-flame: 0.9; }
+  70% { animation-timing-function: ease-in-out; --rk-flame: 1.5; }
+  85% { --rk-flame: 1; }
+  100% { --rk-flame: 1; }
+}
