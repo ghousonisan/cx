@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { asset } from "@/lib/assets";
@@ -13,19 +14,29 @@ export function Container({ className, children }) {
 export function PrimaryButton({
   children,
   to = "/contact",
+  onClick,
   withArrow = true,
   block = false,
   className,
 }) {
+  const classes = cx(styles.primary, block && styles.block, className);
+  const arrow = withArrow ? (
+    <img src={asset.arrowRight02} alt="" className={styles.buttonIcon} />
+  ) : null;
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={classes}>
+        {children}
+        {arrow}
+      </button>
+    );
+  }
+
   return (
-    <Link
-      to={to}
-      className={cx(styles.primary, block && styles.block, className)}
-    >
+    <Link to={to} className={classes}>
       {children}
-      {withArrow ? (
-        <img src={asset.arrowRight02} alt="" className={styles.buttonIcon} />
-      ) : null}
+      {arrow}
     </Link>
   );
 }
@@ -62,6 +73,70 @@ export function EyebrowPill({ children, tone = "ice" }) {
   return (
     <span className={tone === "ice" ? styles.pillIce : styles.pillWhite}>
       {children}
+    </span>
+  );
+}
+
+/** Outlined pill above an interior page's headline, matching the 1px gradient border spec. */
+export function HeroPill({ children, className }) {
+  const ref = useRef(null);
+  const gradId = useId();
+  const [size, setSize] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      setSize((prev) =>
+        prev.width === width && prev.height === height ? prev : { width, height },
+      );
+    };
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span
+      ref={ref}
+      className={cx(
+        styles.heroPill,
+        !size.width && styles.heroPillFallback,
+        className,
+      )}
+    >
+      {size.width > 0 ? (
+        <svg
+          width={size.width}
+          height={size.height}
+          viewBox={`0 0 ${size.width} ${size.height}`}
+          className={styles.heroPillSvg}
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#C3D9FF" />
+              <stop offset="100%" stopColor="#0D244B" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="0.5"
+            y="0.5"
+            width={Math.max(1, size.width - 1)}
+            height={Math.max(1, size.height - 1)}
+            rx={Math.max(1, (size.height - 1) / 2)}
+            fill="rgba(255, 255, 255, 0.21)"
+            stroke={`url(#${gradId})`}
+            strokeWidth="1"
+          />
+        </svg>
+      ) : null}
+      <span className={styles.heroPillLabel}>{children}</span>
     </span>
   );
 }

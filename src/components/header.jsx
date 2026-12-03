@@ -1,5 +1,5 @@
 import { cx } from "@/lib/cx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { asset } from "@/lib/assets";
@@ -8,10 +8,31 @@ import { BrandLockup } from "./brand";
 import { PrimaryButton } from "./ui";
 import styles from "./header.module.css";
 
+// Exposed as --header-h so sections below can size themselves to exactly
+// fill the rest of the viewport; the header's own height shifts with the
+// announcement banner's text wrapping, so this can't be a fixed constant.
+function useHeaderHeightVar(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const setVar = () =>
+      document.documentElement.style.setProperty(
+        "--header-h",
+        `${el.offsetHeight}px`,
+      );
+    setVar();
+    const observer = new ResizeObserver(setVar);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+}
+
 export function Header() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const headerRef = useRef(null);
+  useHeaderHeightVar(headerRef);
 
   // Close the mobile menu and any dropdown when the route changes. Resetting
   // during render keeps this out of an effect, so there is no extra pass.
@@ -26,7 +47,7 @@ export function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={styles.announcement}>
         <img src={asset.frame673} alt="" className={styles.announcementImage} />
         <p className={styles.announcementText}>

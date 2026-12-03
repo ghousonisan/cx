@@ -93,6 +93,8 @@ export const asset = {
   computerPhoneSync: "/figma/computer-phone-sync.svg",
   computerPhoneSync1: "/figma/computer-phone-sync1.svg",
   containerTruck: "/figma/container-truck.svg",
+  cxLogomark: "/figma/cx-logomark.svg",
+  aboutHeroBg: "/figma/about-hero-bg.jpg",
   copy01: "/figma/copy01.svg",
   cursorDisabled01: "/figma/cursor-disabled01.svg",
   cursor01: "/figma/cursor01.svg",

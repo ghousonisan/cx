@@ -3,6 +3,7 @@ import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { StartProjectProvider } from "@/components/start-project-modal";
 import HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
 import ContactPage from "@/pages/contact";
@@ -40,14 +41,14 @@ function ScrollToTop() {
 
 function Layout() {
   return (
-    <>
+    <StartProjectProvider>
       <ScrollToTop />
       <Header />
       <main>
         <Outlet />
       </main>
       <Footer />
-    </>
+    </StartProjectProvider>
   );
 }
 

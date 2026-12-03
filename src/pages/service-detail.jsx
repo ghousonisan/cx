@@ -3,13 +3,15 @@ import { Navigate, useParams } from "react-router-dom";
 import { asset } from "@/lib/assets";
 import { serviceContent, serviceFaqs } from "@/lib/services-content";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Container, PrimaryButton, SectionHeading } from "@/components/ui";
+import { useStartProject } from "@/lib/start-project";
+import { Container, HeroPill, PrimaryButton, SectionHeading } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
 import { Faq } from "@/components/faq";
 import styles from "./services.module.css";
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
+  const { openModal } = useStartProject();
   const content = serviceContent[slug];
 
   usePageMeta(content?.eyebrow, content?.intro);
@@ -21,13 +23,13 @@ export default function ServiceDetailPage() {
       <section className={styles.hero}>
         <Container className={styles.detailHeroInner}>
           <div className={styles.detailCopy}>
-            <span className={styles.pill}>{content.eyebrow}</span>
+            <HeroPill>{content.eyebrow}</HeroPill>
             <h1 className={styles.detailTitle}>
               {content.headline}{" "}
               <span className={styles.accent}>{content.headlineAccent}</span>
             </h1>
             <p className={styles.detailIntro}>{content.intro}</p>
-            <PrimaryButton to="/contact" className={styles.heroCta}>
+            <PrimaryButton onClick={openModal} className={styles.heroCta}>
               Start a Project
             </PrimaryButton>
           </div>
