@@ -11,11 +11,11 @@ import styles from "./header.module.css";
 
 // Figma "Header tab" (Our Services open): two columns of three cards.
 const megaOrder = [
+  "custom-software-solutions",
   "web-and-app-development",
   "digital-marketing",
   "seo-and-sem",
   "ui-ux-and-product-design",
-  "custom-software-solutions",
   "branding-and-creative-design",
 ];
 

@@ -6,8 +6,12 @@ import { cx } from "@/lib/cx";
 import styles from "./ui.module.css";
 
 /** Page gutter + max width used by every section of the design. */
-export function Container({ className, children }) {
-  return <div className={cx(styles.container, className)}>{children}</div>;
+export function Container({ className, children, ref }) {
+  return (
+    <div ref={ref} className={cx(styles.container, className)}>
+      {children}
+    </div>
+  );
 }
 
 /**

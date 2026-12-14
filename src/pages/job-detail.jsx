@@ -1,7 +1,9 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 
 import { findJob } from "@/lib/careers-content";
+import { site } from "@/lib/site";
 import { usePageMeta } from "@/lib/use-page-meta";
+import AnimatedContent from "@/components/animated-content";
 import { ApplicationForm } from "@/components/application-form";
 import styles from "./careers.module.css";
 
@@ -18,7 +20,14 @@ export default function JobDetailPage() {
   return (
     <article>
       <section className={styles.detailHero}>
-        <div className={styles.detailHeroInner}>
+        <AnimatedContent
+          key={`hero-${categorySlug}-${jobSlug}`}
+          distance={40}
+          duration={0.8}
+          stagger={0.12}
+          threshold={0.05}
+          className={styles.detailHeroInner}
+        >
           <nav aria-label="Breadcrumb">
             <ol className={styles.breadcrumb}>
               <li>
@@ -48,11 +57,18 @@ export default function JobDetailPage() {
               </div>
             </dl>
           </div>
-        </div>
+        </AnimatedContent>
       </section>
 
       <div className={styles.detailBody}>
-        <div className={styles.detailMain}>
+        <AnimatedContent
+          key={`main-${categorySlug}-${jobSlug}`}
+          distance={44}
+          duration={0.75}
+          stagger={0.1}
+          threshold={0.08}
+          className={styles.detailMain}
+        >
           <p className={styles.typeLine}>
             <strong>Type:</strong> {job.type}
           </p>
@@ -79,10 +95,30 @@ export default function JobDetailPage() {
               ))}
             </ul>
           </section>
-        </div>
+
+          <section className={styles.block}>
+            <h2 className={styles.blockTitle}>How to apply</h2>
+            <p className={styles.blockBody}>
+              Fill in the application form, or email your resume to{" "}
+              <a href={`mailto:${site.hrEmail}`} className={styles.mailLink}>
+                {site.hrEmail}
+              </a>
+              .
+            </p>
+          </section>
+        </AnimatedContent>
 
         <div className={styles.detailAside}>
-          <ApplicationForm role={job.title} />
+          <AnimatedContent
+            key={`form-${categorySlug}-${jobSlug}`}
+            distance={44}
+            duration={0.8}
+            delay={0.12}
+            threshold={0.08}
+            style={{ width: "100%" }}
+          >
+            <ApplicationForm role={job.title} />
+          </AnimatedContent>
         </div>
       </div>
     </article>

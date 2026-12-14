@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import AnimatedContent from "./animated-content";
 import styles from "./legal-page.module.css";
 
 /** Shared layout for the Privacy Policy, Terms and Cookie Policy pages
@@ -7,7 +8,15 @@ import styles from "./legal-page.module.css";
 export function LegalPage({ doc }) {
   return (
     <article>
-      <header className={styles.hero}>
+      <AnimatedContent
+        key={`legal-hero-${doc.title}`}
+        as="header"
+        distance={32}
+        duration={0.75}
+        stagger={0.1}
+        threshold={0.05}
+        className={styles.hero}
+      >
         <nav aria-label="Breadcrumb">
           <ol className={styles.breadcrumb}>
             <li>
@@ -26,22 +35,36 @@ export function LegalPage({ doc }) {
           </ol>
         </nav>
         <h1 className={styles.title}>{doc.title}</h1>
-      </header>
+      </AnimatedContent>
 
       <div className={styles.body}>
         <div className={styles.inner}>
           {doc.intro.length ? (
-            <div className={styles.intro}>
+            <AnimatedContent
+              key={`legal-intro-${doc.title}`}
+              distance={32}
+              duration={0.65}
+              delay={0.12}
+              threshold={0.05}
+              className={styles.intro}
+            >
               {doc.intro.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className={styles.paragraph}>
                   {paragraph}
                 </p>
               ))}
-            </div>
+            </AnimatedContent>
           ) : null}
 
           {doc.sections.map((section) => (
-            <section key={section.heading} className={styles.section}>
+            <AnimatedContent
+              key={`${doc.title}-${section.heading}`}
+              as="section"
+              distance={36}
+              duration={0.65}
+              threshold={0.08}
+              className={styles.section}
+            >
               <h2 className={styles.heading}>{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className={styles.paragraph}>
@@ -55,7 +78,7 @@ export function LegalPage({ doc }) {
                   ))}
                 </ul>
               ) : null}
-            </section>
+            </AnimatedContent>
           ))}
         </div>
       </div>

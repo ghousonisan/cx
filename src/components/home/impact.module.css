@@ -52,6 +52,7 @@
 /* --- Why choose us ------------------------------------------------ */
 
 .whySection {
+  overflow-x: clip;
   padding-top: 52px;
   padding-bottom: 24px;
   background-image:
@@ -89,71 +90,62 @@
   box-shadow: var(--shadow-card);
 }
 
-/* Cards swipe in from the page edge nearest their column the first time
-   the grid scrolls into view. A keyframe animation (not a transition) is
-   used so the "from" position always plays, even if the swipeIn class is
-   added before the browser has painted the hidden starting frame. */
-.swipe {
+/* Same horizontal reveal as the stat cards: left column slides in from the
+   left, right column from the right. Transition lives on .reasonVisible so
+   off-screen resets happen instantly before the next visit. */
+.reasonLeft,
+.reasonRight {
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-.swipeLeft {
-  transform: translateX(-72px);
+.reasonLeft {
+  transform: translateX(-56px);
 }
 
-.swipeRight {
-  transform: translateX(72px);
+.reasonRight {
+  transform: translateX(56px);
 }
 
-.swipeIn.swipeLeft {
-  animation: swipeInLeft 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.reasonVisible.reasonLeft,
+.reasonVisible.reasonRight {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
 }
 
-.swipeIn.swipeRight {
-  animation: swipeInRight 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* Stat cards: the left half slides in from the left, the right half from the
+   right, the outer two a beat later (as on the About page). Transition lives on
+   .metricsVisible so off-screen resets happen instantly before the next visit. */
+.metricLeft,
+.metricRight {
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
-.reasons .swipeIn:nth-child(2) {
-  animation-delay: 0.35s;
+.metricLeft {
+  transform: translateX(-56px);
 }
 
-.reasons .swipeIn:nth-child(3) {
-  animation-delay: 0.7s;
+.metricRight {
+  transform: translateX(56px);
 }
 
-.reasons .swipeIn:nth-child(4) {
-  animation-delay: 1.05s;
-}
-
-@keyframes swipeInLeft {
-  from {
-    transform: translateX(-72px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes swipeInRight {
-  from {
-    transform: translateX(72px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+.metricsVisible .metricLeft,
+.metricsVisible .metricRight {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swipe {
-    animation: none;
-    transform: none;
+  .reasonLeft,
+  .reasonRight,
+  .metricLeft,
+  .metricRight {
     opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -297,8 +289,8 @@
     gap: 16px;
   }
 
-  .whyHeading > a,
-  .whyHeading > button {
+  .whyHeading>a,
+  .whyHeading>button {
     margin-top: 6px;
   }
 

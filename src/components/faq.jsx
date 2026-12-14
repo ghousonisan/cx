@@ -57,16 +57,20 @@ function AnswerArrow() {
  * with. One answer is open at a time: its row turns light grey, the chevron
  * flips and the answer slides open beside the drawn elbow arrow.
  */
-export function Faq({ items }) {
+export function Faq({ items, visible = true }) {
   const [open, setOpen] = useState(null);
 
   return (
-    <ul className={styles.list}>
+    <ul className={cx(styles.list, visible && styles.listVisible)}>
       {items.map((item, index) => {
         const expanded = open === index;
         const panelId = `faq-panel-${index}`;
         return (
-          <li key={item.question} className={cx(styles.item, expanded && styles.itemOpen)}>
+          <li
+            key={item.question}
+            className={cx(styles.item, expanded && styles.itemOpen)}
+            style={{ "--faq-delay": `${index * 80}ms` }}
+          >
             <h3>
               <button
                 type="button"

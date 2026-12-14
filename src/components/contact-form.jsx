@@ -1,3 +1,4 @@
+import { sendForm, reportSendFailure } from "@/lib/submit-form";
 import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -69,13 +70,16 @@ export function ContactForm() {
       {...formProps}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!validateAll(event.currentTarget)) return;
+        const form = event.currentTarget;
+        if (!validateAll(form)) return;
         setPending(true);
-        // No backend is specified in the design; the form resolves locally.
-        window.setTimeout(() => {
-          setPending(false);
-          setSubmitted(true);
-        }, 400);
+        sendForm(form, { kind: "contact", source: "Contact form" })
+          .then(() => {
+            form.reset();
+            setSubmitted(true);
+          })
+          .catch(reportSendFailure)
+          .finally(() => setPending(false));
       }}
     >
       <p className={styles.title}>
@@ -111,7 +115,7 @@ export function ContactForm() {
           <FieldError name="business" errors={errors} />
         </Field>
 
-        <Field label="Work Email Address" htmlFor={`${id}-email`}>
+        <Field label="Email Address" htmlFor={`${id}-email`}>
           <input
             id={`${id}-email`}
             name="email"
@@ -160,6 +164,18 @@ export function ContactForm() {
             <img src={asset.arrowUp01} alt="" className={styles.selectIcon} />
           </div>
           <FieldError name="service" errors={errors} />
+        </Field>
+
+        {/* Optional: no data-rule, so it isn't validated or marked with *. */}
+        <Field label="Message" htmlFor={`${id}-message`}>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            rows={4}
+            maxLength={2000}
+            placeholder="Tell us about your project (optional)"
+            className={`${styles.input} ${styles.textarea}`}
+          />
         </Field>
       </div>
 

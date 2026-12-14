@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { benefitIconSets, benefitIcons } from "@/lib/benefit-icons";
 import { cx } from "@/lib/cx";
@@ -82,84 +82,104 @@ function BenefitIcon({ name }) {
  * top, and restarts if it scrolls away and comes back.
  */
 export function BenefitCards({ title, subtitle, items, slug }) {
+  const wrapRef = useRef(null);
   const headingRef = useRef(null);
   const refs = useRef([]);
   const [active, setActive] = useState(() => new Set());
 
-  // The cards pin just below the pinned heading, so they need its real height.
-  useEffect(() => {
-    const node = headingRef.current;
-    if (!node) return undefined;
-    const measure = () =>
+  // The cards pin just below the pinned heading, so they need its real height,
+  // and --benefits-tail stops the heading track right above the last card so
+  // both scroll up together at the end instead of overlapping.
+  useLayoutEffect(() => {
+    const wrapNode = wrapRef.current;
+    const headingNode = headingRef.current;
+    const lastCardNode = refs.current[items.length - 1];
+    if (!wrapNode || !headingNode || !lastCardNode) return undefined;
+
+    const measure = () => {
+      const headingH = headingNode.offsetHeight;
       document.documentElement.style.setProperty(
         "--benefits-heading-h",
-        `${node.offsetHeight}px`,
+        `${headingH}px`,
       );
+
+      const headingTop =
+        parseFloat(window.getComputedStyle(headingNode).top) || 0;
+      const cardTop =
+        parseFloat(window.getComputedStyle(lastCardNode).top) || 0;
+      const pinnedGap = Math.max(0, cardTop - (headingTop + headingH));
+      const tail = pinnedGap + lastCardNode.offsetHeight;
+
+      wrapNode.style.setProperty("--benefits-tail", `${tail}px`);
+    };
+
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [slug]);
-
-  useEffect(() => {
-    setActive(new Set());
-    const cards = refs.current.slice(0, items.length).filter(Boolean);
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const next = new Set();
-      cards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        // Play whenever the card is on screen, from the moment it starts to
-        // enter, so the icon is already moving as it arrives; leaving the
-        // screen resets it so it plays again on every return.
-        if (rect.top < window.innerHeight - 40 && rect.bottom > 0) {
-          next.add(index);
-        }
-      });
-      setActive((prev) => {
-        if (
-          prev.size === next.size &&
-          [...next].every((index) => prev.has(index))
-        ) {
-          return prev;
-        }
-        return next;
-      });
-    };
-
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    // After a refresh the browser restores the scroll position and the layout
-    // keeps settling (fonts, images, the measured heading). Re-check then, so a
-    // card that is already stacked still starts its animation.
-    window.addEventListener("load", schedule);
-    window.addEventListener("pageshow", schedule);
-    const layoutWatch = new ResizeObserver(schedule);
-    layoutWatch.observe(document.body);
-    const timers = [100, 400, 900, 1800].map((ms) => setTimeout(schedule, ms));
+    observer.observe(headingNode);
+    observer.observe(lastCardNode);
+    window.addEventListener("resize", measure);
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      timers.forEach(clearTimeout);
-      layoutWatch.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("load", schedule);
-      window.removeEventListener("pageshow", schedule);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [slug, items]);
+
+  // Play each benefit card's icon animation when that card reaches 50% of the
+  // viewport, and reset once it completely leaves so it replays on every visit.
+  useEffect(() => {
+    const cards = refs.current.slice(0, items.length).filter(Boolean);
+    if (cards.length === 0) return undefined;
+
+    const triggerObserver = new IntersectionObserver(
+      (entries) => {
+        setActive((prev) => {
+          const next = new Set(prev);
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              next.add(Number(entry.target.dataset.cardIndex));
+            }
+          }
+          return next.size === prev.size ? prev : next;
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -50% 0px" },
+    );
+
+    const resetObserver = new IntersectionObserver(
+      (entries) => {
+        setActive((prev) => {
+          const next = new Set(prev);
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              next.delete(Number(entry.target.dataset.cardIndex));
+            }
+          }
+          return next.size === prev.size ? prev : next;
+        });
+      },
+      { threshold: 0, rootMargin: "0px" },
+    );
+
+    for (const card of cards) {
+      triggerObserver.observe(card);
+      resetObserver.observe(card);
+    }
+
+    return () => {
+      triggerObserver.disconnect();
+      resetObserver.disconnect();
+      setActive(new Set());
     };
   }, [slug, items]);
 
   return (
-    <>
-      <div ref={headingRef} className={styles.heading}>
-        <h2 className={styles.headingTitle}>{title}</h2>
-        <p className={styles.headingSubtitle}>{subtitle}</p>
+    <div ref={wrapRef} className={styles.wrap}>
+      <div aria-hidden className={styles.headingSlot} />
+      <div className={styles.headingTrack}>
+        <div ref={headingRef} className={styles.heading}>
+          <h2 className={styles.headingTitle}>{title}</h2>
+          <p className={styles.headingSubtitle}>{subtitle}</p>
+        </div>
       </div>
       <ul className={styles.cards}>
       {items.map((item, index) => {
@@ -170,6 +190,7 @@ export function BenefitCards({ title, subtitle, items, slug }) {
             ref={(node) => {
               refs.current[index] = node;
             }}
+            data-card-index={index}
             className={cx(styles.card, active.has(index) && motion.active)}
             style={{
               zIndex: index + 1,
@@ -191,6 +212,6 @@ export function BenefitCards({ title, subtitle, items, slug }) {
         );
       })}
       </ul>
-    </>
+    </div>
   );
 }

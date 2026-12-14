@@ -1,8 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 
 import { asset } from "@/lib/assets";
 import { services } from "@/lib/site";
 import styles from "./chatbot.module.css";
+
+/* three.js plus the 2.7 MB mascot is far too much to put in front of a first
+   paint for a button, so it is both code-split and held back until the page
+   has gone idle. The flat CX mark holds the spot until then. */
+const MuxaroStage = lazy(() =>
+  import("./muxaro").then((m) => ({ default: m.MuxaroStage })),
+);
 
 /**
  * Floating assistant from Figma "chatbot" (1533:5280): a white "chatbot float"
@@ -31,19 +38,27 @@ const reply = (text) => {
   return "Thanks for your message! For anything specific, our team will be happy to help on the Contact page.";
 };
 
-function Launcher({ open, onClick }) {
+function Launcher({ onClick, ref, mascot }) {
+  const mark = <img src={asset.logoHead} alt="" className={styles.symbol} />;
+
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
-      aria-label={open ? "Close chat" : "Open chat"}
-      aria-expanded={open}
+      aria-label="Open chat"
+      aria-expanded={false}
       className={styles.float}
     >
-      <span className={`${styles.symbol} ${open ? styles.symbolOpen : ""}`}>
-        <img src="/figma/chat/sym-l.svg" alt="" />
-        <img src="/figma/chat/sym-r.svg" alt="" />
-      </span>
+      {mascot ? (
+        <span className={styles.mascot}>
+          <Suspense fallback={mark}>
+            <MuxaroStage animation="Greeting" />
+          </Suspense>
+        </span>
+      ) : (
+        mark
+      )}
     </button>
   );
 }
@@ -123,6 +138,26 @@ export function Chatbot() {
   const [closing, setClosing] = useState(false);
   const [started, setStarted] = useState(false);
   const closeTimer = useRef(0);
+  const panelRef = useRef(null);
+  const launcherRef = useRef(null);
+  const wasOpen = useRef(false);
+  const [mascotReady, setMascotReady] = useState(false);
+
+  // Hold the mascot back until the page has gone idle, so three.js and the
+  // 2.7 MB model never compete with the first paint. Kept here rather than in
+  // the launcher, which unmounts whenever the overlay is open.
+  useEffect(() => {
+    // bind(): requestIdleCallback throws if called detached from window.
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback.bind(window)
+      : (fn) => window.setTimeout(fn, 1200);
+    const cancel = window.cancelIdleCallback
+      ? window.cancelIdleCallback.bind(window)
+      : window.clearTimeout.bind(window);
+
+    const handle = idle(() => setMascotReady(true), { timeout: 3000 });
+    return () => cancel(handle);
+  }, []);
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
@@ -140,15 +175,6 @@ export function Chatbot() {
     }, 240);
   }, [closing]);
 
-  const toggle = () => {
-    if (open && !closing) close();
-    else if (closing) {
-      // Reopened mid-exit: cancel the pending unmount.
-      window.clearTimeout(closeTimer.current);
-      setClosing(false);
-    } else setOpen(true);
-  };
-
   useEffect(() => {
     if (!open) return undefined;
     const onKeyDown = (event) => {
@@ -158,12 +184,44 @@ export function Chatbot() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, close]);
 
+  // A tap anywhere outside the overlay dismisses it. The listener is only
+  // attached once the panel is up, so the click that opened it cannot close
+  // it again on the way back out.
+  useEffect(() => {
+    if (!open || closing) return undefined;
+    const onPointerDown = (event) => {
+      if (!panelRef.current?.contains(event.target)) close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open, closing, close]);
+
+  // The launcher unmounts while the overlay is up, which would otherwise drop
+  // keyboard focus on the body, so hand it to the panel and take it back.
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      panelRef.current?.focus({ preventScroll: true });
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      launcherRef.current?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
   return (
     <div className={styles.root}>
-      <Launcher open={open && !closing} onClick={toggle} />
+      {open ? null : (
+        <Launcher
+          ref={launcherRef}
+          mascot={mascotReady}
+          onClick={() => setOpen(true)}
+        />
+      )}
 
       {open ? (
         <section
+          ref={panelRef}
+          tabIndex={-1}
           className={`${styles.panel} ${closing ? styles.panelOut : ""}`}
           aria-label="CipherMuteX assistant"
         >

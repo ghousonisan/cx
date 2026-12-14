@@ -1,3 +1,4 @@
+import { sendForm, reportSendFailure } from "@/lib/submit-form";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { asset } from "@/lib/assets";
@@ -104,13 +105,13 @@ function ScheduleCallDialog({ onClose }) {
             {...formProps}
             onSubmit={(event) => {
               event.preventDefault();
-              if (!validateAll(event.currentTarget)) return;
+              const form = event.currentTarget;
+              if (!validateAll(form)) return;
               setPending(true);
-              // No backend is specified in the design; the form resolves locally.
-              window.setTimeout(() => {
-                setPending(false);
-                setSubmitted(true);
-              }, 400);
+              sendForm(form, { kind: "contact", source: "Schedule a call" })
+                .then(() => setSubmitted(true))
+                .catch(reportSendFailure)
+                .finally(() => setPending(false));
             }}
           >
             <div className={projectStyles.header}>

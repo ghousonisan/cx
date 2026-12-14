@@ -19,24 +19,83 @@ const WORKFLOW_SCROLL_RATIO = 1.5;
 const WORKFLOW_PINNED =
   "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
+function useInView(options = 0.2) {
+  const observerOptions =
+    typeof options === "number" ? { threshold: options } : options;
+  const {
+    threshold = 0,
+    rootMargin = "0px",
+    once = true,
+    resetRef,
+  } = observerOptions;
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+
+    const triggerObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          if (once) triggerObserver.disconnect();
+        }
+      },
+      { threshold, rootMargin },
+    );
+    triggerObserver.observe(el);
+
+    if (once) {
+      return () => triggerObserver.disconnect();
+    }
+
+    const resetTarget = resetRef?.current ?? el;
+    const resetObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          setVisible(false);
+        }
+      },
+      { threshold: 0, rootMargin: "0px" },
+    );
+    resetObserver.observe(resetTarget);
+
+    return () => {
+      triggerObserver.disconnect();
+      resetObserver.disconnect();
+    };
+  }, [threshold, rootMargin, once, resetRef]);
+
+  return [ref, visible];
+}
+
 /**
  * "Our ... Work Flow". On desktop the section pins under the header: the
  * heading block stays fixed while page scroll rolls the cards up through a
- * window about two rows tall, until the last card has fully passed out of the
- * top; then the page carries on. Below 1024px, or with reduced motion, it is a
- * plain static layout and none of this runs.
+ * window about two rows tall, stopping once the last row reaches the top edge
+ * beside the heading; then the entire section scrolls away together. Below
+ * 1024px, or with reduced motion, it is a plain static layout.
  */
 function WorkflowSection({ workflow }) {
-  const sectionRef = useRef(null);
+  const [sectionRef, workflowVisible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
+  const pinRef = useRef(null);
+  const copyRef = useRef(null);
   const windowRef = useRef(null);
   const listRef = useRef(null);
   const [edges, setEdges] = useState({ top: false, bottom: false });
 
   useEffect(() => {
     const section = sectionRef.current;
+    const pin = pinRef.current;
+    const copy = copyRef.current;
     const view = windowRef.current;
     const list = listRef.current;
-    if (!section || !view || !list) return undefined;
+    if (!section || !pin || !copy || !view || !list) return undefined;
 
     const query = window.matchMedia(WORKFLOW_PINNED);
     let frame = 0;
@@ -44,6 +103,7 @@ function WorkflowSection({ workflow }) {
     let viewHeight = 0;
     let travel = 0;
     let extra = 0;
+    let tail = 0;
 
     const setEdgesIfChanged = (next) =>
       setEdges((prev) =>
@@ -54,6 +114,7 @@ function WorkflowSection({ workflow }) {
       frame = 0;
       if (!query.matches || extra <= 0) {
         list.style.transform = "";
+        view.style.removeProperty("--wf-fade-top");
         setEdgesIfChanged({ top: false, bottom: false });
         return;
       }
@@ -67,9 +128,15 @@ function WorkflowSection({ workflow }) {
       const progress = Math.min(1, Math.max(0, scrolled / extra));
       const moved = progress * travel;
       list.style.transform = `translate3d(0, ${-moved}px, 0)`;
+      // Ease out the top fade as the previous row exits so the final row sits
+      // crisp beside the heading when the card scroll ends.
+      const topFade = Math.round(
+        Math.min(40, moved, Math.max(0, travel - moved) * 1.5),
+      );
+      view.style.setProperty("--wf-fade-top", `${topFade}px`);
       setEdgesIfChanged({
         // Rows have gone past the top edge / rows are still below the bottom.
-        top: moved > 1,
+        top: topFade > 0,
         bottom: listHeight - moved > viewHeight + 1,
       });
     };
@@ -82,15 +149,35 @@ function WorkflowSection({ workflow }) {
       listHeight = list.offsetHeight;
       viewHeight = view.clientHeight;
       if (query.matches) {
-        // The whole stack rolls through: the last card's bottom ends at the
-        // window's top edge.
-        travel = listHeight;
+        // Stop scrolling when the last row reaches the top of the window,
+        // aligned with the heading, so the whole section moves up together.
+        const items = Array.from(list.children);
+        const colCount = 2;
+        const lastRowStart = Math.max(
+          0,
+          Math.floor((items.length - 1) / colCount) * colCount,
+        );
+        const lastRowItems = items.slice(lastRowStart);
+        const lastRowTop = lastRowItems.length
+          ? Math.min(...lastRowItems.map((item) => item.offsetTop))
+          : 0;
+        travel = lastRowTop;
         extra = travel * WORKFLOW_SCROLL_RATIO;
+
+        const pinHeight = pin.clientHeight;
+        const viewTopInPin = Math.max(
+          0,
+          view.getBoundingClientRect().top - pin.getBoundingClientRect().top,
+        );
+        const contentEnd = Math.max(copy.offsetHeight, listHeight - lastRowTop);
+        tail = Math.max(0, pinHeight - viewTopInPin - contentEnd - 40);
       } else {
         travel = 0;
         extra = 0;
+        tail = 0;
       }
       section.style.setProperty("--wf-extra", `${extra}px`);
+      section.style.setProperty("--wf-tail", `${tail}px`);
       schedule();
     };
 
@@ -101,6 +188,8 @@ function WorkflowSection({ workflow }) {
     const observer = new ResizeObserver(measure);
     observer.observe(list);
     observer.observe(view);
+    observer.observe(pin);
+    observer.observe(copy);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
@@ -109,7 +198,7 @@ function WorkflowSection({ workflow }) {
       query.removeEventListener("change", measure);
       observer.disconnect();
     };
-  }, []);
+  }, [sectionRef]);
 
   return (
     <section
@@ -121,10 +210,10 @@ function WorkflowSection({ workflow }) {
         "--wf-col2": workflow.secondColumnWidth ?? 332,
       }}
     >
-      <div className={styles.workflowPin}>
+      <div ref={pinRef} className={styles.workflowPin}>
         <Container className={styles.workflowContainer}>
           <div className={styles.workflowInner}>
-            <div className={styles.workflowCopy}>
+            <div ref={copyRef} className={styles.workflowCopy}>
               <h2 className={styles.workflowTitle}>{workflow.title}</h2>
               <p className={styles.workflowSubtitle}>{workflow.subtitle}</p>
             </div>
@@ -137,12 +226,21 @@ function WorkflowSection({ workflow }) {
                 edges.bottom && styles.fadeBottom,
               )}
             >
-              <ol ref={listRef} className={styles.workflowSteps}>
-                {workflow.steps.map((step) => (
+              <ol
+                ref={listRef}
+                className={cx(
+                  styles.workflowSteps,
+                  workflowVisible && styles.workflowVisible,
+                )}
+              >
+                {workflow.steps.map((step, index) => (
                   <li
                     key={step.number}
                     className={styles.workflowStep}
-                    style={step.width ? { "--step-w": step.width } : undefined}
+                    style={{
+                      ...(step.width ? { "--step-w": step.width } : undefined),
+                      "--wf-delay": `${index * 90}ms`,
+                    }}
                   >
                     <span className={styles.workflowNumber}>{step.number}</span>
                     <h3 className={styles.workflowStepTitle}>{step.title}</h3>
@@ -202,9 +300,37 @@ function ToolRow({ tools, start, second }) {
   );
 }
 
+function FaqSection({ items }) {
+  const [sectionRef, visible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
+
+  return (
+    <section ref={sectionRef} className={styles.faqSection}>
+      <Container className={styles.faqInner}>
+        <div className={styles.faqHeading}>
+          <h2 className={styles.faqTitle}>Got Questions? We’re Here to Help</h2>
+          <p className={styles.faqSubtitle}>
+            Get the clarity you need about our CX services, solutions, and
+            process.
+          </p>
+        </div>
+        <Faq items={items} visible={visible} />
+      </Container>
+    </section>
+  );
+}
+
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const { openModal } = useStartProject();
+  const [metricsSectionRef, metricsVisible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
   const content = serviceContent[slug];
 
   usePageMeta(content?.eyebrow, content?.intro);
@@ -318,28 +444,49 @@ export default function ServiceDetailPage() {
         </Container>
       </section>
 
-      <section className={styles.section}>
+      <section
+        key={`metrics-${slug}`}
+        ref={metricsSectionRef}
+        className={cx(styles.section, styles.metricsSection)}
+      >
         <Container className={cx(styles.stack, styles.impactStack)}>
           <SectionHeading
             title={content.impact.title}
             subtitle={content.impact.subtitle}
             className={styles.impactHeading}
           />
-          <dl className={styles.metrics}>
-            {content.impact.metrics.map((metric) => (
-              <div key={metric.label} className={styles.metric}>
-                <dt className="srOnly">{metric.label}</dt>
-                <dd className={styles.metric}>
-                  <span className={styles.metricValue}>{metric.value}</span>
-                  <span className={styles.metricLabel}>{metric.label}</span>
-                </dd>
-              </div>
-            ))}
+          <dl
+            className={cx(
+              styles.metrics,
+              metricsVisible && styles.metricsVisible,
+            )}
+          >
+            {content.impact.metrics.map((metric, index) => {
+              const isLeft = index < content.impact.metrics.length / 2;
+              const isOuter =
+                index === 0 || index === content.impact.metrics.length - 1;
+              return (
+                <div
+                  key={metric.label}
+                  className={cx(
+                    styles.metricItem,
+                    isLeft ? styles.metricLeft : styles.metricRight,
+                  )}
+                  style={{ transitionDelay: isOuter ? "250ms" : "0ms" }}
+                >
+                  <dt className="srOnly">{metric.label}</dt>
+                  <dd className={styles.metric}>
+                    <span className={styles.metricValue}>{metric.value}</span>
+                    <span className={styles.metricLabel}>{metric.label}</span>
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </Container>
       </section>
 
-      <WorkflowSection workflow={content.workflow} />
+      <WorkflowSection key={`wf-${slug}`} workflow={content.workflow} />
 
       <section className={styles.techStack}>
         <Container className={styles.techInner}>
@@ -370,18 +517,7 @@ export default function ServiceDetailPage() {
         </Container>
       </section>
 
-      <section className={styles.faqSection}>
-        <Container className={styles.faqInner}>
-          <div className={styles.faqHeading}>
-            <h2 className={styles.faqTitle}>Got Questions? We’re Here to Help</h2>
-            <p className={styles.faqSubtitle}>
-              Get the clarity you need about our CX services, solutions, and
-              process.
-            </p>
-          </div>
-          <Faq items={serviceFaqs} />
-        </Container>
-      </section>
+      <FaqSection key={`faq-${slug}`} items={serviceFaqs} />
 
       <CtaPanel compact title={content.cta.title} body={content.cta.body} />
     </>

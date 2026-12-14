@@ -84,7 +84,9 @@ export function Footer() {
           </div>
 
           <FooterLinkList heading="Company" links={footerNav.company} />
+          {/* TEMPORARILY HIDDEN - remove this comment wrapper to show Case Studies again.
           <FooterLinkList heading="Case Studies" links={footerNav.caseStudies} />
+          */}
           <FooterLinkList heading="Services" links={footerNav.services} />
         </div>
 

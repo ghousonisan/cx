@@ -1,3 +1,4 @@
+import { sendForm, reportSendFailure } from "@/lib/submit-form";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -82,13 +83,13 @@ export function StartProjectModal({ open, onClose }) {
         <>
           <form className={styles.form} {...formProps} onSubmit={(event) => {
             event.preventDefault();
-            if (!validateAll(event.currentTarget)) return;
+            const form = event.currentTarget;
+            if (!validateAll(form)) return;
             setPending(true);
-            // No backend is specified in the design; the form resolves locally.
-            window.setTimeout(() => {
-              setPending(false);
-              setSubmitted(true);
-            }, 400);
+            sendForm(form, { kind: "contact", source: "Start a project" })
+              .then(() => setSubmitted(true))
+              .catch(reportSendFailure)
+              .finally(() => setPending(false));
           }}>
             <div className={styles.header}>
               <h2 id={`${id}-title`} className={styles.title}>

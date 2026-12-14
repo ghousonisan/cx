@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
@@ -99,63 +99,106 @@ const cards = {
 };
 
 export function Services() {
+  const innerRef = useRef(null);
   const headingRef = useRef(null);
   const cardRefs = useRef([]);
   const [drawn, setDrawn] = useState(() => new Set());
 
-  // The cards' sticky offset needs to sit exactly below the sticky
-  // heading's real rendered height, not a guessed gap, so they stack
-  // flush under the title without overlapping it.
-  useEffect(() => {
-    const node = headingRef.current;
-    if (!node) return undefined;
+  // Keep --services-heading-h in sync with the heading's rendered height so
+  // cards pin cleanly beneath it, and size --services-tail so the heading
+  // un-pins and scrolls up together with the last card instead of being covered.
+  useLayoutEffect(() => {
+    const innerNode = innerRef.current;
+    const headingNode = headingRef.current;
+    const lastCardNode = cardRefs.current[services.length - 1];
+    if (!innerNode || !headingNode || !lastCardNode) return undefined;
 
-    const setHeadingHeight = () => {
+    const updateMetrics = () => {
+      const headingH = headingNode.offsetHeight;
       document.documentElement.style.setProperty(
         "--services-heading-h",
-        `${node.offsetHeight}px`,
+        `${headingH}px`,
       );
+
+      const headingTop =
+        parseFloat(window.getComputedStyle(headingNode).top) || 0;
+      const cardTop =
+        parseFloat(window.getComputedStyle(lastCardNode).top) || 0;
+      const pinnedGap = Math.max(0, cardTop - (headingTop + headingH));
+      const tail = pinnedGap + lastCardNode.offsetHeight;
+
+      innerNode.style.setProperty("--services-tail", `${tail}px`);
     };
 
-    setHeadingHeight();
-    const observer = new ResizeObserver(setHeadingHeight);
-    observer.observe(node);
-    return () => observer.disconnect();
+    updateMetrics();
+    const observer = new ResizeObserver(updateMetrics);
+    observer.observe(headingNode);
+    observer.observe(lastCardNode);
+    window.addEventListener("resize", updateMetrics);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateMetrics);
+    };
   }, []);
 
-  // Each card's connector line draws itself when that card scrolls into
-  // view, and resets on the way out so it replays next time.
+  // Each card's connector line draws itself when that card reaches 50% of
+  // the viewport, and resets once it leaves the viewport so it replays next time.
   useEffect(() => {
     const nodes = cardRefs.current.filter(Boolean);
     if (nodes.length === 0) return undefined;
 
-    const observer = new IntersectionObserver(
+    const triggerObserver = new IntersectionObserver(
       (entries) => {
         setDrawn((current) => {
           const next = new Set(current);
           for (const entry of entries) {
-            const index = Number(entry.target.dataset.cardIndex);
-            if (entry.isIntersecting) next.add(index);
-            else next.delete(index);
+            if (entry.isIntersecting) {
+              next.add(Number(entry.target.dataset.cardIndex));
+            }
           }
-          return next;
+          return next.size === current.size ? current : next;
         });
       },
-      { threshold: 0.35 },
+      { threshold: 0, rootMargin: "0px 0px -50% 0px" },
     );
 
-    for (const node of nodes) observer.observe(node);
-    return () => observer.disconnect();
+    const resetObserver = new IntersectionObserver(
+      (entries) => {
+        setDrawn((current) => {
+          const next = new Set(current);
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              next.delete(Number(entry.target.dataset.cardIndex));
+            }
+          }
+          return next.size === current.size ? current : next;
+        });
+      },
+      { threshold: 0, rootMargin: "0px" },
+    );
+
+    for (const node of nodes) {
+      triggerObserver.observe(node);
+      resetObserver.observe(node);
+    }
+
+    return () => {
+      triggerObserver.disconnect();
+      resetObserver.disconnect();
+    };
   }, []);
 
   return (
     <section className={styles.section}>
-      <Container className={styles.inner}>
-        <div ref={headingRef} className={styles.heading}>
-          <SectionHeading
-            title="Our Services"
-            subtitle="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
-          />
+      <Container ref={innerRef} className={styles.inner}>
+        <div aria-hidden className={styles.headingSlot} />
+        <div className={styles.headingTrack}>
+          <div ref={headingRef} className={styles.heading}>
+            <SectionHeading
+              title="Our Services"
+              subtitle="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
+            />
+          </div>
         </div>
 
         <ul className={styles.cards}>

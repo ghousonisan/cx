@@ -2,16 +2,43 @@
    white-to-tint gradient fill and a grey-to-accent gradient border, stacked
    with the same sticky overlap as the home page's services. */
 
+.wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 3.6vw, 52px);
+}
+
+.headingSlot {
+  width: 100%;
+  max-width: 671px;
+  height: var(--benefits-heading-h, 110px);
+  flex-shrink: 0;
+}
+
+/* Stops above the last card so the heading un-pins and scrolls up together
+   with the final card instead of being overlapped by it. */
+.headingTrack {
+  position: absolute;
+  inset: 0 0 var(--benefits-tail, 0px);
+  z-index: 10;
+  pointer-events: none;
+}
+
 /* Pinned under the header as soon as the section reaches it, with the cards
    stacking beneath it. */
 .heading {
   display: flex;
   width: 100%;
   max-width: 671px;
+  margin-inline: auto;
   flex-direction: column;
   gap: 12px;
   padding-bottom: 8px;
   text-align: center;
+  pointer-events: auto;
 }
 
 .headingTitle {
@@ -121,9 +148,6 @@
   .heading {
     position: sticky;
     top: calc(var(--header-h, 72px) + 16px);
-    /* Under the cards: they only ever pass it when the section ends, and
-       then they should slide over the title, not sit beneath a box. */
-    z-index: 0;
   }
 
   .headingTitle {
@@ -211,7 +235,6 @@
   .heading {
     position: sticky;
     top: calc(var(--header-h, 72px) + 16px);
-    z-index: 0;
   }
 
   .card {

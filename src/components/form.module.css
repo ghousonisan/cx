@@ -50,6 +50,13 @@
   color: var(--color-heading);
 }
 
+/* Required fields: any field whose input is validated and not marked
+   optional gets a red asterisk after its label. */
+.field:has([data-rule]:not([data-optional])) > .label::after {
+  content: " *";
+  color: #e5484d;
+}
+
 .input {
   width: 100%;
   padding: 12px 16px;
@@ -58,6 +65,12 @@
   background: var(--color-white);
   font-size: 12px;
   color: var(--color-heading);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+  font-family: inherit;
 }
 
 .input::placeholder {

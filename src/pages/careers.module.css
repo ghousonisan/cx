@@ -513,3 +513,10 @@
     font-size: 16px;
   }
 }
+
+.mailLink {
+  font-weight: 500;
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

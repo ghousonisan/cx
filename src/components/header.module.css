@@ -99,7 +99,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px 16px;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-body);
   border-radius: 16px;
@@ -144,7 +144,7 @@
   padding: 4px 16px;
   border: 0;
   background: none;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-body);
   /* Opens on hover only, so it should not read as a click target. */
@@ -209,12 +209,13 @@
   display: block;
   font-size: 16px;
   white-space: nowrap;
-  color: #353535;
+  color: #606060;
   transition: color 0.15s ease, transform 0.2s ease;
 }
 
-.dropdownList a:hover {
-  color: var(--color-body);
+.dropdownList a:hover,
+.dropdownList a:focus-visible {
+  color: #353535;
 }
 
 /* Services mega panel: two columns x three cards, centred under the bar. */
@@ -239,9 +240,9 @@
 
 .megaList {
   display: grid;
-  grid-template-rows: repeat(3, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: 354px;
+  /* Two columns, filled row by row: 1 2 / 3 4 / 5 6. */
+  grid-template-columns: repeat(2, 354px);
+  grid-auto-flow: row;
   gap: 32px 22px;
   padding: 34px 28px;
 }
@@ -473,6 +474,12 @@
 .mobileSubList a {
   display: block;
   font-size: 16px;
+  color: #606060;
+  transition: color 0.15s ease;
+}
+
+.mobileSubList a:hover,
+.mobileSubList a:focus-visible {
   color: #353535;
 }
 

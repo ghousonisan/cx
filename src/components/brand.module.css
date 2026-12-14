@@ -8,79 +8,58 @@
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 54.5px;
-  height: 24.25px;
+  width: 67px;
+  height: 31px;
 }
 
-.markHeader img:first-child {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 26.69px;
-  height: 24.21px;
-}
-
-.markHeader img:last-child {
-  position: absolute;
-  top: 0;
-  left: 27.52px;
-  width: 27px;
-  height: 24.25px;
+.markHeader img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .markFooter {
   position: relative;
   display: block;
   flex-shrink: 0;
+  /* logo-head.svg is 55:25, so 66 x 30 keeps its proportions. */
   width: 66px;
-  height: 36px;
+  height: 30px;
 }
 
-.markFooter img:first-child {
-  position: absolute;
-  top: 2px;
-  left: 0;
-  width: 32.32px;
-  height: 29.32px;
-}
-
-.markFooter img:last-child {
-  position: absolute;
-  top: 2px;
-  left: 33px;
-  width: 32.73px;
-  height: 29.32px;
+.markFooter img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .words {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  /* gap: 2px; */
 }
 
 .name {
   font-family: var(--font-oxanium);
   font-weight: 600;
-  font-size: 13.86px;
+  font-size: 18px;
   color: var(--color-navy-deep);
+  text-transform: uppercase;
+  
 }
 
 .tagline {
   font-family: var(--font-poppins);
-  font-size: 5.45px;
+  font-size: 8px;
   letter-spacing: 0.109px;
   color: var(--color-sky);
 }
 
+/* The footer logo text is identical to the header: same font, size, colour. */
 .footerName {
   composes: name;
-  font-size: 18px;
-  color: var(--color-navy);
 }
 
 .footerTagline {
-  font-family: var(--font-outfit);
-  font-size: 8px;
-  letter-spacing: 0.16px;
-  color: var(--color-sky);
+  composes: tagline;
 }

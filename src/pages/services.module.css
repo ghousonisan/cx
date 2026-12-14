@@ -166,7 +166,7 @@
   background-position: center;
   background-size: cover;
   color: transparent;
-  font-size: max(10px, calc(12 * var(--u)));
+  font-size: 1rem;
   font-weight: 500;
   text-align: center;
   white-space: nowrap;
@@ -263,11 +263,9 @@
 .frameFade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    #ffffff 1.545%,
-    rgba(255, 255, 255, 0) 52.339%
-  );
+  background: linear-gradient(to top,
+      #ffffff 1.545%,
+      rgba(255, 255, 255, 0) 52.339%);
 }
 
 /* Chat card: every length is design pixels times --u (one design pixel in
@@ -503,6 +501,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .chatTabIcon,
   .chatCard,
   .chatText {
@@ -512,11 +511,48 @@
 
 /* Metrics */
 
+.metricsSection {
+  overflow-x: clip;
+}
+
 .metrics {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
+}
+
+.metricItem {
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.metricLeft {
+  opacity: 0;
+  transform: translateX(-56px);
+}
+
+.metricRight {
+  opacity: 0;
+  transform: translateX(56px);
+}
+
+.metricsVisible .metricLeft,
+.metricsVisible .metricRight {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .metricLeft,
+  .metricRight,
+  .workflowStep {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .metric {
@@ -599,6 +635,14 @@
   border: 1px solid #e7e7e7;
   border-radius: 16px;
   background: #ffffff;
+  opacity: 0;
+  transform: translateY(36px) scale(0.96);
+  will-change: transform, opacity;
+}
+
+.workflowVisible .workflowStep {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .workflowNumber {
@@ -635,6 +679,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .workflowStep {
     transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .workflowVisible .workflowStep {
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--wf-delay, 0ms),
+      opacity 0.55s ease var(--wf-delay, 0ms),
       border-color 0.25s ease,
       box-shadow 0.25s ease;
   }
@@ -700,8 +752,7 @@
     width: auto;
     flex-shrink: 0;
     grid-template-columns:
-      calc(332 * var(--u))
-      calc(var(--wf-col2, 332) * var(--u));
+      calc(332 * var(--u)) calc(var(--wf-col2, 332) * var(--u));
     gap: calc(13 * var(--u)) calc(20 * var(--u));
   }
 
@@ -732,21 +783,21 @@
    script). The screen-high wrapper sticks under the header, so the heading
    stays fixed while the page scroll slides the cards up through a window about
    two rows tall (470 design px, capped to the room under the header). Once the
-   last card has rolled all the way out of the top, the wrapper un-sticks and
-   the page carries on. */
+   last row reaches the top of the window beside the heading, the wrapper
+   un-sticks and the entire section scrolls away together. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .workflow {
     padding-block: 0;
     min-height: calc(100vh - var(--header-h, 0px) + var(--wf-extra, 0px));
     min-height: calc(100svh - var(--header-h, 0px) + var(--wf-extra, 0px));
+    margin-bottom: calc(-1 * var(--wf-tail, 0px));
   }
 
-  /* The next section rises over the emptied window while the last cards leave,
-     instead of waiting for a blank pinned screen to finish. */
-  .workflow + section {
+  /* Keep the next section above the pinned wrapper's lower blank area
+     trimmed by margin-bottom above. */
+  .workflow+section {
     position: relative;
     z-index: 2;
-    margin-top: calc(-1 * min(420px, 48svh));
   }
 
   .workflowPin {
@@ -760,27 +811,21 @@
 
   .workflowWindow {
     flex-shrink: 0;
-    height: min(
-      calc(470 * var(--u)),
-      calc(100svh - var(--header-h, 0px) - 48px)
-    );
+    height: min(calc(470 * var(--u)),
+        calc(100svh - var(--header-h, 0px) - 48px));
     overflow: hidden;
     --fade-top: 0px;
     --fade-bottom: 0px;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 var(--fade-top),
-      #000 calc(100% - var(--fade-bottom)),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 var(--fade-top),
-      #000 calc(100% - var(--fade-bottom)),
-      transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0,
+        #000 var(--fade-top),
+        #000 calc(100% - var(--fade-bottom)),
+        transparent 100%);
+    mask-image: linear-gradient(to bottom,
+        transparent 0,
+        #000 var(--fade-top),
+        #000 calc(100% - var(--fade-bottom)),
+        transparent 100%);
   }
 
   .workflowSteps {
@@ -789,7 +834,7 @@
 
   /* Soft fades show only on an edge that still has rows beyond it. */
   .fadeTop {
-    --fade-top: 40px;
+    --fade-top: var(--wf-fade-top, 40px);
   }
 
   .fadeBottom {
@@ -934,40 +979,115 @@
 }
 
 @keyframes tileHop {
-  0% { transform: translateY(0); animation-timing-function: ease-out; }
-  8% { transform: translateY(-7.405px); animation-timing-function: ease-in; }
-  16% { transform: translateY(0); animation-timing-function: ease-out; }
-  24% { transform: translateY(7.405px); animation-timing-function: ease-in; }
-  32% { transform: translateY(0); animation-timing-function: ease-out; }
-  40% { transform: translateY(-7.405px); animation-timing-function: ease-in; }
-  48% { transform: translateY(0); animation-timing-function: ease-out; }
-  56% { transform: translateY(7.405px); animation-timing-function: ease-in; }
-  64%, 100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  8% {
+    transform: translateY(-7.405px);
+    animation-timing-function: ease-in;
+  }
+
+  16% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  24% {
+    transform: translateY(7.405px);
+    animation-timing-function: ease-in;
+  }
+
+  32% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  40% {
+    transform: translateY(-7.405px);
+    animation-timing-function: ease-in;
+  }
+
+  48% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  56% {
+    transform: translateY(7.405px);
+    animation-timing-function: ease-in;
+  }
+
+  64%,
+  100% {
+    transform: translateY(0);
+  }
 }
 
 /* The Miro mark waggles inside its tile. Figma times it from the tile's own
    start, so the delay is the tile's delay and the pauses are kept. */
 @keyframes miroWiggle {
-  0%, 29.2% { transform: rotate(0); animation-timing-function: ease-in-out; }
-  34% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
-  39.6% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  45.2% { transform: rotate(5deg); animation-timing-function: ease-out; }
-  49.2%, 100% { transform: rotate(0); }
+
+  0%,
+  29.2% {
+    transform: rotate(0);
+    animation-timing-function: ease-in-out;
+  }
+
+  34% {
+    transform: rotate(14deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  39.6% {
+    transform: rotate(-10deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  45.2% {
+    transform: rotate(5deg);
+    animation-timing-function: ease-out;
+  }
+
+  49.2%,
+  100% {
+    transform: rotate(0);
+  }
 }
 
 @keyframes sketchFlip {
-  0%, 42% { transform: scaleX(1); animation-timing-function: ease-in-out; }
-  50% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
-  60%, 100% { transform: scaleX(1); }
+
+  0%,
+  42% {
+    transform: scaleX(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  50% {
+    transform: scaleX(-1);
+    animation-timing-function: ease-in-out;
+  }
+
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
 }
 
 /* Procreate starts tilted and springs upright with a little overshoot. */
 @keyframes procreateSettle {
-  0%, 45.2% {
+
+  0%,
+  45.2% {
     transform: rotate(-35deg);
     animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  67.2%, 100% { transform: rotate(0); }
+
+  67.2%,
+  100% {
+    transform: rotate(0);
+  }
 }
 
 @media (min-width: 768px) {
@@ -1119,7 +1239,7 @@
   }
 
   .detailPillText {
-    font-size: 12px;
+    font-size: 1rem;
   }
 
   .heroCta {

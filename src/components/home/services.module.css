@@ -4,10 +4,28 @@
 }
 
 .inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 56px;
+}
+
+.headingSlot {
+  width: 100%;
+  max-width: 736px;
+  height: var(--services-heading-h, 140px);
+  flex-shrink: 0;
+}
+
+/* Stops above the last card so the heading un-pins and scrolls up alongside
+   the final card instead of staying fixed while the card overlaps it. */
+.headingTrack {
+  position: absolute;
+  inset: 0 0 var(--services-tail, 0px);
+  z-index: 10;
+  padding-inline: var(--page-gutter);
+  pointer-events: none;
 }
 
 /* Pins flush under the header — together with the space above the title —
@@ -15,10 +33,11 @@
 .heading {
   position: sticky;
   top: calc(var(--header-h, 72px) + 16px);
-  z-index: 1;
   width: 100%;
   max-width: 736px;
+  margin-inline: auto;
   background: var(--color-white);
+  pointer-events: auto;
 }
 
 /* The cards stack and pin as you scroll, each one sticking at the same
@@ -139,14 +158,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(var(--photo-h) * 0.0736);
-  margin-right: calc(var(--photo-h) * -0.0502);
+  gap: calc(var(--photo-h) * 0.0373);
+  margin-left: calc(var(--photo-h) * -0.0182);
+  margin-right: calc(var(--photo-h) * -0.0683);
 }
 
 .tool {
   display: flex;
-  width: calc(var(--photo-h) * 0.1237);
-  height: calc(var(--photo-h) * 0.1237);
+  width: calc(var(--photo-h) * 0.16);
+  height: calc(var(--photo-h) * 0.16);
   align-items: center;
   justify-content: center;
   border: 0.385px solid var(--color-neutral-300);
@@ -167,8 +187,8 @@
 }
 
 .tool img {
-  width: calc(var(--photo-h) * 0.0686);
-  height: calc(var(--photo-h) * 0.0686);
+  width: calc(var(--photo-h) * 0.0956);
+  height: calc(var(--photo-h) * 0.0956);
   object-fit: contain;
 }
 

@@ -406,6 +406,7 @@ export const asset = {
   motherTerasaParamedicalFull: "/figma/mother-terasa-paramedical-full.svg",
   motherTerasaPhysiotherapyFull: "/figma/mother-terasa-physiotherapy-full.svg",
   motherTerasaNaturopathyFull: "/figma/mother-terasa-naturopathy-full.svg",
+  logoHead: "/figma/logo-head.svg",
   logo2: "/figma/logo-2.svg",
   logo: "/figma/logo.svg",
   logosNextjsOriginal2: "/figma/logos-nextjs-original-2.svg",

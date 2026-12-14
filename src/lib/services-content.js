@@ -126,17 +126,17 @@ export const serviceContent = {
           body: "Strategic design decisions help guide users toward important actions such as purchases, inquiries, registrations, or subscriptions.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Smoother Journeys",
           title: "Reduce User Frustration",
           body: "Clear navigation, intuitive workflows, and thoughtful design reduce confusion and improve overall usability.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Happier Users",
           title: "Improved User Satisfaction",
           body: "Well-designed interfaces encourage users to spend more time interacting with your platform and exploring its features.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Wider Adoption",
           title: "Increase Product Adoption",
           body: "User-friendly experiences encourage customers and teams to embrace and continue using your digital products.",
         },
@@ -173,8 +173,8 @@ export const serviceContent = {
       metrics: [
         { value: "20+", label: "Websites & Apps Launched" },
         { value: "8+", label: "Industries Served" },
-        { value: "100%", label: "Mobile-Responsive Builds" },
-        { value: "10+", label: "Happy Clients" },
+        { value: "<3s", label: "Average Page Load Time" },
+        { value: "24/7", label: "Support After Launch" },
       ],
     },
     workflow: {
@@ -230,17 +230,17 @@ export const serviceContent = {
           body: "Build credibility and create a professional online presence that helps your business stand out in a competitive market.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Stronger Engagement",
           title: "Improve Customer Engagement",
           body: "Provide seamless digital experiences that encourage users to interact with your brand and stay connected.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Work Smarter",
           title: "Enhance Business Efficiency",
           body: "Automate processes, simplify workflows, and improve productivity through custom digital solutions.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Built to Grow",
           title: "Support Future Scalability",
           body: "Build a flexible foundation that can grow alongside your business and adapt to changing requirements.",
         },
@@ -335,17 +335,17 @@ export const serviceContent = {
           body: "Automate repetitive tasks and simplify complex workflows to improve overall efficiency.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Faster Teams",
           title: "Improve Productivity",
           body: "Enable teams to work faster and more effectively with tools designed specifically for their needs.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Lower Costs",
           title: "Reduce Operational Costs",
           body: "Eliminate unnecessary manual processes and improve resource utilization across departments.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Room to Grow",
           title: "Increase Scalability",
           body: "Adapt and expand your software as your business grows without major disruptions.",
         },
@@ -382,7 +382,7 @@ export const serviceContent = {
       subtitle:
         "Data-driven strategies designed to turn attention into real business growth.",
       metrics: [
-        { value: "25+", label: "Campaigns Launched" },
+        { value: "140+", label: "Campaigns Launched" },
         { value: "10+", label: "Clients Onboarded" },
         { value: "500+", label: "Creatives Delivered" },
         { value: "5+", label: "Platforms Managed" },
@@ -411,7 +411,7 @@ export const serviceContent = {
         {
           number: "04",
           title: "Campaign Launch",
-          body: "We launch campaigns across search, social, email and display, and optimize them continuously.",
+          body: "We create and launch targeted campaigns across Google, Meta, social media and digital platforms, continuously optimizing performance to maximize reach, engagement and conversions.",
         },
         {
           number: "05",
@@ -680,24 +680,24 @@ export const serviceContent = {
 /** Shared across every service page in the design. */
 export const serviceFaqs = [
   {
-    question: "What is Customer Experience (CX)?",
+    question: "Where do we start if we only have an idea?",
     answer:
-      "Customer experience is the sum of every interaction someone has with your business — from the first search result to the support conversation after purchase. We design and build each of those touchpoints so they work together.",
+      "Right there is fine. We begin with a short discovery call to understand your goals, audience and budget, then turn the idea into a clear scope and roadmap — so you know what gets built, in what order, and what it will cost before any work starts.",
   },
   {
-    question: "What CX services do you offer?",
+    question: "Which services can I combine in one project?",
     answer:
-      "UI/UX and product design, web and app development, custom software, SEO and SEM, digital marketing, and branding and creative design — delivered by one team rather than a patchwork of vendors.",
+      "Any of them. Many clients pair UI/UX design with web or app development, or branding with digital marketing and SEO. Working with one team means the design, code and marketing stay consistent instead of being pieced together from different vendors.",
   },
   {
-    question: "How can CX solutions benefit my business?",
+    question: "Will I be able to see progress while you work?",
     answer:
-      "Better experiences reduce friction, so more visitors convert, fewer customers need support, and your team spends less time on manual work. Every engagement is measured against those outcomes.",
+      "Yes. You get a clear plan up front, regular check-ins and working previews at each milestone, so you can give feedback early instead of waiting for one big reveal at the end.",
   },
   {
-    question: "Do you offer customized CX solutions?",
+    question: "What happens after my project goes live?",
     answer:
-      "Yes. Every engagement begins with discovery, so the scope, roadmap and deliverables are shaped around your business goals rather than a fixed package.",
+      "We don't disappear at launch. We run final quality checks, help you go live safely, and offer ongoing support and improvements so your product keeps performing as your business grows.",
   },
   {
     question: "How long does a CX project take?",

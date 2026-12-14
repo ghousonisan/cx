@@ -1,3 +1,4 @@
+import { sendForm, reportSendFailure } from "@/lib/submit-form";
 import { cx } from "@/lib/cx";
 import { useId, useRef, useState } from "react";
 
@@ -19,7 +20,7 @@ function Field({ label, htmlFor, children }) {
 }
 
 /** Figma "Careers development" application card and its submitted state. */
-export function ApplicationForm({ role }) {
+export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) {
   const id = useId();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
@@ -31,6 +32,7 @@ export function ApplicationForm({ role }) {
     setSubmitted(false);
     setFileName(null);
     formRef.current?.reset();
+    onDone?.();
   };
 
   const popup = submitted ? (
@@ -51,17 +53,22 @@ export function ApplicationForm({ role }) {
       {...formProps}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!validateAll(event.currentTarget)) return;
+        const form = event.currentTarget;
+        if (!validateAll(form)) return;
         setPending(true);
-        // No backend is specified in the design; the form resolves locally.
-        window.setTimeout(() => {
-          setPending(false);
-          setSubmitted(true);
-        }, 400);
+        sendForm(form, { kind: "careers" })
+          .then(() => {
+            form.reset();
+            setFileName(null);
+            setSubmitted(true);
+            onSubmitted?.();
+          })
+          .catch(reportSendFailure)
+          .finally(() => setPending(false));
       }}
     >
       <p className={cx(styles.title, styles.titleMedium)}>Submit Form</p>
-      <input type="hidden" name="role" value={role} />
+      {askRole ? null : <input type="hidden" name="role" value={role} />}
 
       <div className={styles.fields}>
         <Field label="Your Name" htmlFor={`${id}-name`}>
@@ -104,20 +111,41 @@ export function ApplicationForm({ role }) {
           <FieldError name="phone" errors={errors} />
         </Field>
 
-        <Field label="Portfolio Website Link" htmlFor={`${id}-portfolio`}>
-          <input
-            id={`${id}-portfolio`}
-            name="portfolio"
-            type="url"
-            data-rule="url"
-            data-optional="true"
-            data-label="Portfolio link"
-            placeholder="Portfolio Link"
-            className={styles.input}
-            {...fieldProps("portfolio")}
-          />
-          <FieldError name="portfolio" errors={errors} />
-        </Field>
+        {askRole ? (
+          <>
+            <Field label="Job Applying For" htmlFor={`${id}-role`}>
+              <input
+                id={`${id}-role`}
+                name="role"
+                data-rule="text"
+                data-label="Job title"
+                placeholder="Job Title"
+                className={styles.input}
+                {...fieldProps("role")}
+              />
+              <FieldError name="role" errors={errors} />
+            </Field>
+
+          </>
+        ) : (
+          <>
+            <Field label="Portfolio Website Link" htmlFor={`${id}-portfolio`}>
+              <input
+                id={`${id}-portfolio`}
+                name="portfolio"
+                type="url"
+                data-rule="url"
+                data-optional="true"
+                data-label="Portfolio link"
+                placeholder="Portfolio Link"
+                className={styles.input}
+                {...fieldProps("portfolio")}
+              />
+              <FieldError name="portfolio" errors={errors} />
+            </Field>
+
+          </>
+        )}
 
         <Field label="Upload Your Resume" htmlFor={`${id}-resume`}>
           <label

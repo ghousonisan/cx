@@ -88,13 +88,14 @@
 
 .link {
   font-size: 16px;
-  /* Hover matches the header dropdown items: #353535 -> body colour. */
-  color: #353535;
+  /* Matches the header case studies dropdown items: #606060 -> #353535. */
+  color: #606060;
   transition: color 0.15s ease, transform 0.2s ease;
 }
 
-.link:hover {
-  color: var(--color-body);
+.link:hover,
+.link:focus-visible {
+  color: #353535;
 }
 
 .badge {
@@ -198,8 +199,18 @@
     font-size: var(--text-h5);
   }
 
+  /* Contact/social block on the left; Company and Services sit at the far
+     right, close together (about half their previous spacing).
+     (With Case Studies shown again, use repeat(4, minmax(0, 1fr)).) */
   .directory {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 40px;
+  }
+
+  .directory > :nth-child(3) {
+    margin-left: 60px;
+    /* Nudges both columns slightly left of the right edge. */
+    margin-right: 48px;
   }
 }
 
