@@ -5,16 +5,17 @@ import { usePageMeta } from "@/lib/use-page-meta";
 import { useStartProject } from "@/lib/start-project";
 import { Container, HeroPill, PrimaryButton, SecondaryButton, SectionHeading,  } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
+import { useScheduleCall } from "@/components/schedule-call";
 import styles from "./work-flow.module.css";
 
 /** The six orbit chips in the hero illustration, at their Figma positions. */
 const orbit = [
-  { icon: asset.squareChartGantt, label: "Plan", left: 56, top: 0, size: 64, at: 0.21 },
-  { icon: asset.search01, label: "Research", left: 228, top: 0.3, size: 64, at: 0.06 },
-  { icon: asset.paintBoard, label: "Design", left: 58.7, top: 123.74, size: 58.47, at: 0.42 },
-  { icon: asset.codeXml, label: "Code", left: 230.8, top: 123.74, size: 58.47, at: 0.57 },
-  { icon: asset.startUp01, label: "Launch", left: 58.7, top: 257.39, size: 58.47, at: 0.93 },
-  { icon: asset.shieldCheck, label: "Test", left: 230.8, top: 257.39, size: 58.47, at: 0.79 },
+  { icon: asset.squareChartGantt, label: "Plan", colors: ["#028adc", "#1dd3f5", "#eaf6ff"], left: 56, top: 0, size: 64, at: 0.21 },
+  { icon: asset.search01, label: "Research", colors: ["#a24bd9", "#e06ad0", "#f7ecff"], left: 228, top: 0.3, size: 64, at: 0.06 },
+  { icon: asset.paintBoard, label: "Design", colors: ["#ff4fa3", "#ff8a5b", "#fff0f7"], left: 58.7, top: 123.74, size: 58.47, at: 0.42 },
+  { icon: asset.codeXml, label: "Code", colors: ["#0fb87f", "#2dd4bf", "#e6fbf4"], left: 230.8, top: 123.74, size: 58.47, at: 0.57 },
+  { icon: asset.startUp01, label: "Launch", colors: ["#f26b21", "#ffb02e", "#fff3e8"], left: 58.7, top: 257.39, size: 58.47, at: 0.93 },
+  { icon: asset.shieldCheck, label: "Test", colors: ["#3aa54a", "#8fda57", "#eefae6"], left: 230.8, top: 257.39, size: 58.47, at: 0.79 },
 ];
 
 const ORBIT_PATH =
@@ -37,9 +38,9 @@ function OrbitDiagram() {
     }
 
     let frame = null;
-    const drawMs = 3400;
-    const holdMs = 1500;
-    const fadeMs = 450;
+    const drawMs = 4600;
+    const holdMs = 1800;
+    const fadeMs = 600;
     const cycleMs = drawMs + holdMs + fadeMs;
     const start = performance.now();
 
@@ -137,9 +138,13 @@ function OrbitDiagram() {
                 top: chip.top,
                 width: chip.size,
                 height: chip.size,
+                "--chip-a": chip.colors[0],
+                "--chip-b": chip.colors[1],
+                "--chip-tint": chip.colors[2],
+                "--chip-icon": `url("${chip.icon}")`,
               }}
             >
-              <img src={chip.icon} alt={chip.label} />
+              <span role="img" aria-label={chip.label} className={styles.orbitGlyph} />
             </span>
           );
         })}
@@ -151,7 +156,7 @@ function OrbitDiagram() {
 const phases = [
   {
     number: "01",
-    title: "Discovery",
+    title: "Research",
     lead: "Understanding your business goals and requirements.",
     body: "This is where every assumption gets tested before anything gets built. We sit down with your team to understand the business behind the brief — not just what you want built, but why, who it’s for, and what success looks like six months after launch.",
     icon: asset.search01,
@@ -244,6 +249,25 @@ const phases = [
   },
   {
     number: "06",
+    title: "Security",
+    lead: "Protecting your product, your data and your users.",
+    body: "Security isn’t a checkbox at the end — it’s checked at every step. Before anything goes live we review access controls, harden the code against common attacks, encrypt sensitive data, and set up backups, so the product you launch is safe for your customers and dependable for your business.",
+    icon: asset.shieldCheck,
+    topIcon: asset.shieldUser,
+    tint: "rgba(0, 111, 247, 0.54)",
+    badge: "linear-gradient(to bottom, #0b3b6f, #0f9aa8)",
+    accent: "#0f766e",
+    iconFilter:
+      "brightness(0) saturate(100%) invert(23%) sepia(70%) saturate(3446%) hue-rotate(163deg) brightness(83%) contrast(88%)",
+    features: [
+      { icon: asset.shieldUser, label: "Access Control" },
+      { icon: asset.encrypt, label: "Data Encryption" },
+      { icon: asset.shieldAlert, label: "Vulnerability Checks" },
+      { icon: asset.database, label: "Secure Backups" },
+    ],
+  },
+  {
+    number: "07",
     title: "Launch & Support",
     lead: "Creating a strategic roadmap for project success.",
     body: "Launch is a milestone, not a finish line. This phase covers getting the product live safely and making sure your team isn’t left holding something they don’t know how to run.",
@@ -518,6 +542,7 @@ function PhaseVisual({ phase }) {
 }
 
 export default function WorkFlowPage() {
+  const { openScheduleCall } = useScheduleCall();
   const { openModal } = useStartProject();
 
   usePageMeta(
@@ -545,7 +570,7 @@ export default function WorkFlowPage() {
               </div>
               <div className={styles.actions}>
                 <PrimaryButton onClick={openModal}>Start a Project</PrimaryButton>
-                <SecondaryButton to="/contact">
+                <SecondaryButton onClick={openScheduleCall}>
                   Get Free Consultation
                 </SecondaryButton>
               </div>

@@ -1,15 +1,17 @@
+import { sendForm, reportSendFailure } from "@/lib/submit-form";
 import { cx } from "@/lib/cx";
-import { useId, useState } from "react";
-import { Link } from "react-router-dom";
+import { useId, useRef, useState } from "react";
 
 import { asset } from "@/lib/assets";
+import { FieldError, phoneInputProps, useFormValidation } from "./form-validation";
 
 import styles from "./form.module.css";
+import { FileCheckIcon, SuccessPopup } from "./success-popup";
 
 function Field({ label, htmlFor, children }) {
   return (
     <div className={styles.field}>
-      <label htmlFor={htmlFor} className={styles.label}>
+      <label htmlFor={htmlFor} className={cx(styles.label, styles.labelSmall)}>
         {label}
       </label>
       {children}
@@ -18,54 +20,69 @@ function Field({ label, htmlFor, children }) {
 }
 
 /** Figma "Careers development" application card and its submitted state. */
-export function ApplicationForm({ role }) {
+export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) {
   const id = useId();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
   const [fileName, setFileName] = useState(null);
+  const { errors, formProps, validateAll, fieldProps } = useFormValidation();
+  const formRef = useRef(null);
 
-  if (submitted) {
-    return (
-      <div className={styles.cardCentered}>
-        <span className={styles.successIcon}>
-          <img src={asset.checkmarkBadge01} alt="" />
-        </span>
-        <h2 className={styles.successTitle}>Application received</h2>
-        <p className={styles.successBody}>
-          Thanks for applying for {role}. Our team will review your application
-          and get back to you.
-        </p>
-      </div>
-    );
-  }
+  const closePopup = () => {
+    setSubmitted(false);
+    setFileName(null);
+    formRef.current?.reset();
+    onDone?.();
+  };
+
+  const popup = submitted ? (
+    <SuccessPopup
+      onDone={closePopup}
+      compact
+      title="Application Received!"
+      text="We'll be in touch if you're shortlisted."
+      icon={<FileCheckIcon />}
+    />
+  ) : null;
 
   return (
+    <>
     <form
+      ref={formRef}
       className={styles.card}
+      {...formProps}
       onSubmit={(event) => {
         event.preventDefault();
+        const form = event.currentTarget;
+        if (!validateAll(form)) return;
         setPending(true);
-        // No backend is specified in the design; the form resolves locally.
-        window.setTimeout(() => {
-          setPending(false);
-          setSubmitted(true);
-        }, 400);
+        sendForm(form, { kind: "careers" })
+          .then(() => {
+            form.reset();
+            setFileName(null);
+            setSubmitted(true);
+            onSubmitted?.();
+          })
+          .catch(reportSendFailure)
+          .finally(() => setPending(false));
       }}
     >
-      <p className={styles.title}>
-        Apply for <span className={styles.titleAccent}>{role}</span>
-      </p>
+      <p className={cx(styles.title, styles.titleMedium)}>Submit Form</p>
+      {askRole ? null : <input type="hidden" name="role" value={role} />}
 
       <div className={styles.fields}>
         <Field label="Your Name" htmlFor={`${id}-name`}>
           <input
             id={`${id}-name`}
             name="name"
-            required
+            data-rule="text"
+            data-label="Name"
             autoComplete="name"
             placeholder="Name"
             className={styles.input}
+            {...fieldProps("name")}
           />
+          <FieldError name="name" errors={errors} />
         </Field>
 
         <Field label="Email Address" htmlFor={`${id}-email`}>
@@ -73,58 +90,90 @@ export function ApplicationForm({ role }) {
             id={`${id}-email`}
             name="email"
             type="email"
-            required
+            data-rule="email"
             autoComplete="email"
             placeholder="Email Address"
             className={styles.input}
+            {...fieldProps("email")}
           />
+          <FieldError name="email" errors={errors} />
         </Field>
 
         <Field label="Mobile Number" htmlFor={`${id}-phone`}>
           <input
             id={`${id}-phone`}
             name="phone"
-            type="tel"
-            autoComplete="tel"
+            {...phoneInputProps}
             placeholder="+91 - "
             className={styles.input}
+            {...fieldProps("phone")}
           />
+          <FieldError name="phone" errors={errors} />
         </Field>
 
-        <Field label="Portfolio Website Link" htmlFor={`${id}-portfolio`}>
-          <input
-            id={`${id}-portfolio`}
-            name="portfolio"
-            type="url"
-            placeholder="Portfolio Link"
-            className={styles.input}
-          />
-        </Field>
+        {askRole ? (
+          <>
+            <Field label="Job Applying For" htmlFor={`${id}-role`}>
+              <input
+                id={`${id}-role`}
+                name="role"
+                data-rule="text"
+                data-label="Job title"
+                placeholder="Job Title"
+                className={styles.input}
+                {...fieldProps("role")}
+              />
+              <FieldError name="role" errors={errors} />
+            </Field>
+
+          </>
+        ) : (
+          <>
+            <Field label="Portfolio Website Link" htmlFor={`${id}-portfolio`}>
+              <input
+                id={`${id}-portfolio`}
+                name="portfolio"
+                type="url"
+                data-rule="url"
+                data-optional="true"
+                data-label="Portfolio link"
+                placeholder="Portfolio Link"
+                className={styles.input}
+                {...fieldProps("portfolio")}
+              />
+              <FieldError name="portfolio" errors={errors} />
+            </Field>
+
+          </>
+        )}
 
         <Field label="Upload Your Resume" htmlFor={`${id}-resume`}>
           <label
             htmlFor={`${id}-resume`}
             className={cx(styles.fileLabel, fileName && styles.fileChosen)}
           >
-            <span>{fileName ?? "Upload Your Resume"}</span>
             <img src={asset.upload01} alt="" className={styles.fileIcon} />
+            <span>{fileName ?? "Upload Your Resume"}</span>
             <input
               id={`${id}-resume`}
               name="resume"
               type="file"
               accept=".pdf,.doc,.docx"
+              data-rule="file"
+              data-label="Resume"
               className="srOnly"
+              {...fieldProps("resume")}
               onChange={(event) =>
                 setFileName(event.target.files?.[0]?.name ?? null)
               }
             />
           </label>
+          <FieldError name="resume" errors={errors} />
         </Field>
       </div>
 
       <p className={styles.consent}>
-        “I agree to be contacted by the CX team regarding my inquiry.” See our{" "}
-        <Link to="/privacy-policy">Privacy Policy</Link>.
+        “I agree to be contacted by the CX team regarding my inquiry.”
       </p>
 
       <button type="submit" disabled={pending} className={styles.submit}>
@@ -132,5 +181,7 @@ export function ApplicationForm({ role }) {
         <img src={asset.arrowRight02} alt="" className={styles.submitIcon} />
       </button>
     </form>
+    {popup}
+    </>
   );
 }

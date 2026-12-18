@@ -7,7 +7,9 @@ const designTools = [
   { icon: asset.illustrator, label: "Illustrator" },
   { icon: asset.photoshop, label: "Photoshop" },
   { icon: asset.sketchLogomark, label: "Sketch" },
-  { icon: asset.procreateLogomark, label: "Procreate" },
+  { icon: asset.procreateTool, label: "Procreate" },
+  // Exported from Figma as a whole tile (it carries its own shadow).
+  { icon: asset.frame2284, label: "InVision", bare: true },
 ];
 
 const engineeringTools = [
@@ -18,6 +20,7 @@ const engineeringTools = [
   { icon: asset.logosNextjsOriginal, label: "Next.js" },
   { icon: asset.codePenLogomark, label: "CodePen" },
   { icon: asset.dockerLogomark, label: "Docker" },
+  { icon: asset.gitTool, label: "Git" },
 ];
 
 const marketingTools = [
@@ -28,6 +31,7 @@ const marketingTools = [
   { icon: asset.googleAnalyticsLogomark, label: "Google Analytics" },
   { icon: asset.bufferLogomark, label: "Buffer" },
   { icon: asset.mailchimpLogomark, label: "Mailchimp" },
+  { icon: asset.metaAds, label: "Meta Ads" },
 ];
 
 export const serviceContent = {
@@ -40,6 +44,12 @@ export const serviceContent = {
       "From first impression to final conversion, we build digital experiences that attract attention, create engagement, and move your business forward.",
     hero: {
       photo: asset.circleFrame,
+      copyWidth: 565,
+      accent: {
+        border: "#ffe7c7",
+        text: "linear-gradient(to right, #e97735, #ffbc64)",
+      },
+      mirror: true,
       quoteTitle: "I Ordered this Product with few clicks",
       quoteBody:
         "“Smooth flow from product page to payment. Loved how fast it was.”",
@@ -59,6 +69,10 @@ export const serviceContent = {
       title: "Our UI/UX Work Flow",
       subtitle:
         "A clear, step-by-step process that takes your idea from planning to a fast, secure and scalable product.",
+      // Layout details this design draws differently from the others.
+      copyWidth: 480,
+      background: "linear-gradient(to bottom, #fbfbfb, #ffffff)",
+      secondColumnWidth: 339,
       // The design numbers these 01, 03–07; that sequence is kept as drawn.
       steps: [
         {
@@ -70,11 +84,15 @@ export const serviceContent = {
           number: "03",
           title: "IA & User Flow Planning",
           body: "We structure content and navigation into a clear, intuitive journey that’s easy to follow.",
+          // Drawn 339px wide in the design (every other card is 332px).
+          width: 339,
         },
         {
           number: "04",
           title: "Wireframing",
           body: "Early wireframes shape layout and content, so you can review ideas before visual design.",
+          // This body is set in the medium weight in the design.
+          bodyWeight: 500,
         },
         {
           number: "05",
@@ -108,17 +126,17 @@ export const serviceContent = {
           body: "Strategic design decisions help guide users toward important actions such as purchases, inquiries, registrations, or subscriptions.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Smoother Journeys",
           title: "Reduce User Frustration",
           body: "Clear navigation, intuitive workflows, and thoughtful design reduce confusion and improve overall usability.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Happier Users",
           title: "Improved User Satisfaction",
           body: "Well-designed interfaces encourage users to spend more time interacting with your platform and exploring its features.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Wider Adoption",
           title: "Increase Product Adoption",
           body: "User-friendly experiences encourage customers and teams to embrace and continue using your digital products.",
         },
@@ -139,6 +157,12 @@ export const serviceContent = {
       "We create secure, scalable, and high-performing websites and mobile applications that elevate user experiences, streamline business operations, and support your long-term growth.",
     hero: {
       photo: asset.circleFrame2,
+      copyWidth: 512,
+      accent: {
+        border: "#daf6ff",
+        text: "linear-gradient(to right, #02a6dc, #1dd399)",
+      },
+      mirror: true,
       quoteTitle: "Faster Pages and More Enquiries",
       quoteBody: "Our new website and app went live last month.",
     },
@@ -149,8 +173,8 @@ export const serviceContent = {
       metrics: [
         { value: "20+", label: "Websites & Apps Launched" },
         { value: "8+", label: "Industries Served" },
-        { value: "100%", label: "Mobile-Responsive Builds" },
-        { value: "10+", label: "Happy Clients" },
+        { value: "<3s", label: "Average Page Load Time" },
+        { value: "24/7", label: "Support After Launch" },
       ],
     },
     workflow: {
@@ -206,17 +230,17 @@ export const serviceContent = {
           body: "Build credibility and create a professional online presence that helps your business stand out in a competitive market.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Stronger Engagement",
           title: "Improve Customer Engagement",
           body: "Provide seamless digital experiences that encourage users to interact with your brand and stay connected.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Work Smarter",
           title: "Enhance Business Efficiency",
           body: "Automate processes, simplify workflows, and improve productivity through custom digital solutions.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Built to Grow",
           title: "Support Future Scalability",
           body: "Build a flexible foundation that can grow alongside your business and adapt to changing requirements.",
         },
@@ -231,12 +255,19 @@ export const serviceContent = {
   "custom-software-solutions": {
     slug: "custom-software-solutions",
     eyebrow: "Custom Software Solutions",
-    headline: "Custom Software,",
-    headlineAccent: "Built for Your Business",
+    // The design sets the whole Custom Software headline in one navy run.
+    headline: "Custom Software, Built for Your Business",
+    headlineAccent: "",
     intro:
       "Successful businesses need more than generic tools. Custom software streamlines workflows, improves operational efficiency, and provides the flexibility to adapt as your business grows.",
     hero: {
       photo: asset.circleFrame3,
+      copyWidth: 512,
+      accent: {
+        border: "#d2e3c6",
+        text: "linear-gradient(to right, #137f5d, #8fda57)",
+      },
+      mirror: true,
       quoteTitle: "Faster Pages and More Enquiries",
       quoteBody: "Our new website and app went live last month.",
     },
@@ -304,17 +335,17 @@ export const serviceContent = {
           body: "Automate repetitive tasks and simplify complex workflows to improve overall efficiency.",
         },
         {
-          eyebrow: "Effortless Use",
+          eyebrow: "Faster Teams",
           title: "Improve Productivity",
           body: "Enable teams to work faster and more effectively with tools designed specifically for their needs.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Lower Costs",
           title: "Reduce Operational Costs",
           body: "Eliminate unnecessary manual processes and improve resource utilization across departments.",
         },
         {
-          eyebrow: "Higher Conversions",
+          eyebrow: "Room to Grow",
           title: "Increase Scalability",
           body: "Adapt and expand your software as your business grows without major disruptions.",
         },
@@ -335,6 +366,13 @@ export const serviceContent = {
       "We combine creativity, data and strategy to help your business stand out online, attract the right customers and achieve measurable growth.",
     hero: {
       photo: asset.circleFrame4,
+      copyWidth: 512,
+      accent: {
+        border: "#ffd8cd",
+        text: "linear-gradient(to right, #d88e0f, #c30065)",
+      },
+      mirror: true,
+      crop: { width: "161.81%", height: "132.74%", left: "-26.38%", top: "-12.41%" },
       quoteTitle: "Our New campaigns went live",
       quoteBody:
         "The Google Ads and Instagram campaigns are bringing in the most leads",
@@ -344,7 +382,7 @@ export const serviceContent = {
       subtitle:
         "Data-driven strategies designed to turn attention into real business growth.",
       metrics: [
-        { value: "25+", label: "Campaigns Launched" },
+        { value: "140+", label: "Campaigns Launched" },
         { value: "10+", label: "Clients Onboarded" },
         { value: "500+", label: "Creatives Delivered" },
         { value: "5+", label: "Platforms Managed" },
@@ -373,7 +411,7 @@ export const serviceContent = {
         {
           number: "04",
           title: "Campaign Launch",
-          body: "We launch campaigns across search, social, email and display, and optimize them continuously.",
+          body: "We create and launch targeted campaigns across Google, Meta, social media and digital platforms, continuously optimizing performance to maximize reach, engagement and conversions.",
         },
         {
           number: "05",
@@ -434,6 +472,14 @@ export const serviceContent = {
       "We combine organic SEO and targeted paid ads, so your business gets found faster, attracts quality traffic and keeps growing.",
     hero: {
       photo: asset.circleFrame5,
+      copyWidth: 512,
+      accent: {
+        border: "#d1f3ff",
+        text: "linear-gradient(to right, #006ff7, #16b3e8)",
+      },
+      mirror: false,
+      chatTop: 245,
+      crop: { width: "177.68%", height: "145.76%", left: "-57.15%", top: "-22.71%" },
       quoteTitle: "Organic traffic keeps climbing.",
       quoteBody:
         "We're now on the first page of Google for our main keywords",
@@ -533,6 +579,16 @@ export const serviceContent = {
       "Our Branding & Creative Design services help businesses establish a unique identity that stands out in competitive markets.",
     hero: {
       photo: asset.circleFrame6,
+      // Branding's accent gradient has different stops in the design.
+      headlineGradient: "linear-gradient(-90deg, #006ff7 0%, #16b3e8 57.617%)",
+      copyWidth: 512,
+      accent: {
+        border: "#f3e3ff",
+        textImage: asset.brandingAndCreativeDesign2,
+      },
+      mirror: false,
+      chatTop: 245,
+      crop: { width: "148.75%", height: "122.03%", left: "-22.18%", top: "-5.25%" },
       quoteTitle: "We launched the new brand identity,",
       quoteBody: "Customers keep complimenting our logo and the new look.",
     },
@@ -624,24 +680,24 @@ export const serviceContent = {
 /** Shared across every service page in the design. */
 export const serviceFaqs = [
   {
-    question: "What is Customer Experience (CX)?",
+    question: "Where do we start if we only have an idea?",
     answer:
-      "Customer experience is the sum of every interaction someone has with your business — from the first search result to the support conversation after purchase. We design and build each of those touchpoints so they work together.",
+      "Right there is fine. We begin with a short discovery call to understand your goals, audience and budget, then turn the idea into a clear scope and roadmap — so you know what gets built, in what order, and what it will cost before any work starts.",
   },
   {
-    question: "What CX services do you offer?",
+    question: "Which services can I combine in one project?",
     answer:
-      "UI/UX and product design, web and app development, custom software, SEO and SEM, digital marketing, and branding and creative design — delivered by one team rather than a patchwork of vendors.",
+      "Any of them. Many clients pair UI/UX design with web or app development, or branding with digital marketing and SEO. Working with one team means the design, code and marketing stay consistent instead of being pieced together from different vendors.",
   },
   {
-    question: "How can CX solutions benefit my business?",
+    question: "Will I be able to see progress while you work?",
     answer:
-      "Better experiences reduce friction, so more visitors convert, fewer customers need support, and your team spends less time on manual work. Every engagement is measured against those outcomes.",
+      "Yes. You get a clear plan up front, regular check-ins and working previews at each milestone, so you can give feedback early instead of waiting for one big reveal at the end.",
   },
   {
-    question: "Do you offer customized CX solutions?",
+    question: "What happens after my project goes live?",
     answer:
-      "Yes. Every engagement begins with discovery, so the scope, roadmap and deliverables are shaped around your business goals rather than a fixed package.",
+      "We don't disappear at launch. We run final quality checks, help you go live safely, and offer ongoing support and improvements so your product keeps performing as your business grows.",
   },
   {
     question: "How long does a CX project take?",

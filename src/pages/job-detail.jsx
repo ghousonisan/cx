@@ -1,8 +1,9 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 
 import { findJob } from "@/lib/careers-content";
+import { site } from "@/lib/site";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Container } from "@/components/ui";
+import AnimatedContent from "@/components/animated-content";
 import { ApplicationForm } from "@/components/application-form";
 import styles from "./careers.module.css";
 
@@ -17,9 +18,16 @@ export default function JobDetailPage() {
   const { category, job } = found;
 
   return (
-    <article className={styles.article}>
-      <Container className={styles.detailInner}>
-        <div className={styles.detailMain}>
+    <article>
+      <section className={styles.detailHero}>
+        <AnimatedContent
+          key={`hero-${categorySlug}-${jobSlug}`}
+          distance={40}
+          duration={0.8}
+          stagger={0.12}
+          threshold={0.05}
+          className={styles.detailHeroInner}
+        >
           <nav aria-label="Breadcrumb">
             <ol className={styles.breadcrumb}>
               <li>
@@ -30,7 +38,9 @@ export default function JobDetailPage() {
                 <Link to="/careers">Careers</Link>
               </li>
               <li aria-hidden>/</li>
-              <li className={styles.current}>{category.name}</li>
+              <li className={styles.current} aria-current="page">
+                {category.name}
+              </li>
             </ol>
           </nav>
 
@@ -45,12 +55,23 @@ export default function JobDetailPage() {
                 <dt>Work Mode</dt>
                 <dd>- {job.workMode}</dd>
               </div>
-              <div className={styles.fact}>
-                <dt>Type</dt>
-                <dd>- {job.type}</dd>
-              </div>
             </dl>
           </div>
+        </AnimatedContent>
+      </section>
+
+      <div className={styles.detailBody}>
+        <AnimatedContent
+          key={`main-${categorySlug}-${jobSlug}`}
+          distance={44}
+          duration={0.75}
+          stagger={0.1}
+          threshold={0.08}
+          className={styles.detailMain}
+        >
+          <p className={styles.typeLine}>
+            <strong>Type:</strong> {job.type}
+          </p>
 
           <section className={styles.block}>
             <h2 className={styles.blockTitle}>Job overview</h2>
@@ -74,12 +95,32 @@ export default function JobDetailPage() {
               ))}
             </ul>
           </section>
-        </div>
+
+          <section className={styles.block}>
+            <h2 className={styles.blockTitle}>How to apply</h2>
+            <p className={styles.blockBody}>
+              Fill in the application form, or email your resume to{" "}
+              <a href={`mailto:${site.hrEmail}`} className={styles.mailLink}>
+                {site.hrEmail}
+              </a>
+              .
+            </p>
+          </section>
+        </AnimatedContent>
 
         <div className={styles.detailAside}>
-          <ApplicationForm role={job.title} />
+          <AnimatedContent
+            key={`form-${categorySlug}-${jobSlug}`}
+            distance={44}
+            duration={0.8}
+            delay={0.12}
+            threshold={0.08}
+            style={{ width: "100%" }}
+          >
+            <ApplicationForm role={job.title} />
+          </AnimatedContent>
         </div>
-      </Container>
+      </div>
     </article>
   );
 }

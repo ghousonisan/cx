@@ -1,20 +1,50 @@
 .section {
   composes: section from "../../styles/shared.module.css";
+  padding-top: 0;
 }
 
 .inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 56px;
 }
 
-.heading {
+.headingSlot {
+  width: 100%;
   max-width: 736px;
+  height: var(--services-heading-h, 140px);
+  flex-shrink: 0;
 }
 
-/* The cards stack and pin as you scroll, as in the prototype. */
+/* Stops above the last card so the heading un-pins and scrolls up alongside
+   the final card instead of staying fixed while the card overlaps it. */
+.headingTrack {
+  position: absolute;
+  inset: 0 0 var(--services-tail, 0px);
+  z-index: 10;
+  padding-inline: var(--page-gutter);
+  pointer-events: none;
+}
+
+/* Pins flush under the header — together with the space above the title —
+   as soon as the section scrolls up to meet it. */
+.heading {
+  position: sticky;
+  top: calc(var(--header-h, 72px) + 16px);
+  width: 100%;
+  max-width: 736px;
+  margin-inline: auto;
+  background: var(--color-white);
+  pointer-events: auto;
+}
+
+/* The cards stack and pin as you scroll, each one sticking at the same
+   offset (flush below the sticky heading) and covering the previous one
+   in document order. */
 .cards {
+  position: relative;
   display: flex;
   width: 100%;
   max-width: 1015px;
@@ -24,19 +54,66 @@
 
 .card {
   position: sticky;
-  top: 96px;
+  top: calc(
+    var(--header-h, 72px) + var(--services-heading-h, 220px) + 80px
+  );
+  /* Never taller than the room actually left below it, so the full card
+     — photo included — stays on screen instead of running past the fold
+     on shorter laptop resolutions. */
+  max-height: calc(
+    100vh - var(--header-h, 72px) - var(--services-heading-h, 220px) -
+      80px - 32px
+  );
   overflow: hidden;
-  padding: 40px 28px;
-  border: 2px solid #f8f8f8;
+  /* Scales with the viewport's actual height so the card reads
+     comfortably on short laptop screens and tall monitors alike. */
+  padding: clamp(20px, 4vh, 40px) clamp(20px, 4vw, 28px);
+  /* The border is a gradient (last background layer, painted into the
+     border box), so the border itself stays transparent. The pattern layer
+     is sized to Figma's 1.96x tile scale: 1923.23px across a 1015px card. */
+  border: 2px solid transparent;
   border-radius: 24px;
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
+  /* Both axes are proportional to the card (1923.23/1015 and 691.018/429 in
+     the design), so the pattern's curves stay where the design puts them
+     however tall the card ends up rendering. */
+  background-size: 189.48% 161.08%, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-position: 0 0;
+}
+
+.cards .card:nth-child(1) {
+  z-index: 1;
+}
+
+.cards .card:nth-child(2) {
+  z-index: 2;
+}
+
+.cards .card:nth-child(3) {
+  z-index: 3;
+}
+
+.cards .card:nth-child(4) {
+  z-index: 4;
+}
+
+.cards .card:nth-child(5) {
+  z-index: 5;
+}
+
+.cards .card:nth-child(6) {
+  z-index: 6;
 }
 
 .cardInner {
   display: flex;
+  height: 100%;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
+  gap: clamp(16px, 4vh, 40px);
 }
 
 .copy {
@@ -44,13 +121,13 @@
   width: 100%;
   max-width: 336px;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(12px, 2vh, 24px);
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: clamp(6px, 1.5vh, 12px);
 }
 
 .title {
@@ -66,7 +143,12 @@
   color: var(--color-body);
 }
 
+/* One shared scale for the whole visual — icons, portrait and the connector
+   line all derive their size and position from --photo-h, so they stay
+   locked together (and the line keeps meeting the icons) at any height. */
 .visual {
+  --photo-h: clamp(160px, 32vh, 299px);
+  position: relative;
   display: flex;
   align-items: center;
 }
@@ -76,53 +158,200 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 22px;
-  margin-right: -16px;
+  gap: calc(var(--photo-h) * 0.0373);
+  margin-left: calc(var(--photo-h) * -0.0182);
+  margin-right: calc(var(--photo-h) * -0.0683);
 }
 
 .tool {
   display: flex;
-  width: 37px;
-  height: 37px;
+  width: calc(var(--photo-h) * 0.16);
+  height: calc(var(--photo-h) * 0.16);
   align-items: center;
   justify-content: center;
   border: 0.385px solid var(--color-neutral-300);
   border-radius: 999px;
   background: var(--color-white);
   filter: drop-shadow(0 0.51px 1.656px rgba(0, 0, 0, 0.11));
+  /* Figma: each badge drifts in a short flutter once per 8s loop, staggered
+     so the three icons don't move in lockstep. */
+  animation: toolBob 8s linear infinite;
+}
+
+.tool:nth-child(2) {
+  animation-delay: -0.1s;
+}
+
+.tool:nth-child(3) {
+  animation-delay: -0.5s;
 }
 
 .tool img {
-  width: 20.5px;
-  height: 20.5px;
+  width: calc(var(--photo-h) * 0.0956);
+  height: calc(var(--photo-h) * 0.0956);
   object-fit: contain;
+}
+
+/* Figma: the middle icon's inner mark gives an extra little wiggle... */
+.tool:nth-child(2) img {
+  animation: toolWiggle 8s linear infinite;
+  animation-delay: -0.1s;
+}
+
+/* ...and the third icon's mark does a quick horizontal flip instead. */
+.tool:nth-child(3) img {
+  animation: toolFlip 8s linear infinite;
+  animation-delay: -0.5s;
+}
+
+@keyframes toolBob {
+  0%,
+  2.5%,
+  22.5%,
+  100% {
+    transform: translateY(0);
+  }
+
+  5%,
+  15% {
+    transform: translateY(-5.1px);
+  }
+  7.5%,
+  17.5% {
+    transform: translateY(0);
+  }
+
+  10%,
+  20% {
+    transform: translateY(5.1px);
+  }
+
+  12.5% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes toolWiggle {
+  0%,
+  9.13%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  10.63% {
+    transform: rotate(14deg);
+  }
+
+  12.38% {
+    transform: rotate(-10deg);
+  }
+
+  14.12% {
+    transform: rotate(5deg);
+  }
+
+  15.38% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes toolFlip {
+  0%,
+  13.13%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  15.63% {
+    transform: scaleX(-1);
+  }
+
+  18.75% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool,
+  .tool img {
+    animation: none;
+  }
 }
 
 .photo {
   position: relative;
   z-index: 1;
   display: none;
-  width: 329px;
-  height: 299px;
+  width: calc(var(--photo-h) * 1.1003);
+  height: var(--photo-h);
   flex-shrink: 0;
 }
 
-.photo > img:first-child {
-  width: 100%;
-  height: 100%;
-  border-radius: 123px;
-  object-fit: cover;
+/* Each card crops its portrait differently in Figma (its image fill carries
+   its own scale and offset), so the crop is painted as a background whose
+   size/position come from that fill rather than a blanket object-fit. */
+.media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: calc(var(--photo-h) * 0.4114);
+  background-repeat: no-repeat;
 }
 
-.ring {
+/* Figma flips most of these with scaleY(-1) + rotate(180deg), which composes
+   to a plain horizontal mirror. */
+.mediaMirrored {
+  transform: scaleX(-1);
+}
+
+/* Figma nests the connector line as a landscape 283×149 artwork rotated
+   90.23° inside a portrait 150×284 slot, so the wrapper holds the slot and
+   the image keeps its own (landscape) aspect before being turned. */
+.ringWrap {
   position: absolute;
-  top: 16.5px;
-  left: -3px;
-  width: 150px;
-  height: 283.87px;
-  transform: rotate(90.23deg);
-  object-fit: contain;
+  top: calc(var(--photo-h) * 0.05204);
+  left: calc(var(--photo-h) * -0.01334);
+  display: flex;
+  width: calc(var(--photo-h) * 0.50163);
+  height: calc(var(--photo-h) * 0.9494);
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+}
+
+/* Starts undrawn; each card's own line draws itself in when that card
+   scrolls into view (see .ringIn), matching Figma's 1.5s reveal. */
+.ring {
+  width: calc(var(--photo-h) * 0.99668);
+  /* The artwork is wider than the slot it is rotated into, so the global
+     `img { max-width: 100% }` reset has to be opted out of here. */
+  max-width: none;
+  height: calc(var(--photo-h) * 0.55139);
+  flex: none;
+  transform: rotate(90.23deg);
+  clip-path: inset(0 100% 0 0);
+}
+
+.ringIn {
+  animation: ringReveal 1.5s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+
+@keyframes ringReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .ringIn {
+    animation: none;
+    clip-path: none;
+  }
 }
 
 @media (min-width: 640px) {
@@ -133,11 +362,87 @@
 
 @media (min-width: 1024px) {
   .card {
-    padding: 63px 60px;
+    padding: clamp(32px, 8vh, 63px) clamp(32px, 5vw, 60px);
   }
 
   .cardInner {
     flex-direction: row;
     align-items: center;
+  }
+}
+
+/* Figma "Home Page – Mobile (412)": static 24/18 heading, 20px between the
+   stacked cards, each with the portrait + tool icons under the copy. */
+@media (max-width: 767px) {
+  section.section {
+    padding: 0;
+    margin-top: 52px;
+  }
+
+  .inner {
+    gap: 32px;
+  }
+
+  /* Stays pinned under the header while the cards stack beneath it. */
+  .heading {
+    max-width: none;
+  }
+
+  .heading h2 {
+    font-size: 24px;
+    line-height: normal;
+    color: #353535;
+  }
+
+  .heading p {
+    max-width: none;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .cards {
+    gap: 20px;
+  }
+
+  .card {
+    top: calc(var(--header-h, 72px) + var(--services-heading-h, 110px) + 28px);
+    max-height: none;
+    padding: 28px 20px;
+  }
+
+  .cardInner {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .copy {
+    max-width: none;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .text {
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: normal;
+  }
+
+  .body {
+    line-height: normal;
+  }
+
+  .visual {
+    --photo-h: min(282.8px, calc((90vw - 44px) / 1.1738));
+    align-self: center;
+  }
+
+  .photo {
+    display: block;
   }
 }

@@ -34,4 +34,11 @@ export default [
       ],
     },
   },
+  {
+    /* react-three-fiber renders three.js objects, not DOM nodes, so the
+       DOM-oriented property check cannot recognise <primitive>, <ambientLight>
+       and friends. */
+    files: ["src/components/muxaro.jsx"],
+    rules: { "react/no-unknown-property": "off" },
+  },
 ];

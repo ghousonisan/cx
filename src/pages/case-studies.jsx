@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { asset } from "@/lib/assets";
 import { caseStudiesContent } from "@/lib/case-studies-content";
 import { usePageMeta } from "@/lib/use-page-meta";
+import AnimatedContent from "@/components/animated-content";
 import { Container, HeroPill, SectionHeading } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
 import styles from "./case-studies.module.css";
@@ -17,23 +18,32 @@ export default function CaseStudiesPage() {
     <>
       <section className={styles.hero}>
         <Container>
-          <SectionHeading
-            eyebrow={<HeroPill>Case Studies</HeroPill>}
-            title={
-              <>
-                Client Stories,{" "}
-                <span className={styles.accent}>Real Impact.</span>
-              </>
-            }
-            subtitle="Real experiences from clients who partnered with CipherMuteX to transform their digital presence, streamline their operations, and accelerate growth."
-            className={styles.centeredHeading}
-          />
+          <AnimatedContent distance={44} duration={0.8} threshold={0.05}>
+            <SectionHeading
+              eyebrow={<HeroPill>Case Studies</HeroPill>}
+              title={
+                <>
+                  Client Stories,{" "}
+                  <span className={styles.accent}>Real Impact.</span>
+                </>
+              }
+              subtitle="Real experiences from clients who partnered with CipherMuteX to transform their digital presence, streamline their operations, and accelerate growth."
+              className={styles.centeredHeading}
+            />
+          </AnimatedContent>
         </Container>
       </section>
 
       <section className={styles.section}>
         <Container>
-          <ul className={styles.grid}>
+          <AnimatedContent
+            as="ul"
+            className={styles.grid}
+            distance={56}
+            duration={0.75}
+            stagger={0.08}
+            threshold={0.12}
+          >
             {caseStudiesContent.map((study) => (
               <li key={study.slug}>
                 <Link
@@ -58,7 +68,7 @@ export default function CaseStudiesPage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </AnimatedContent>
         </Container>
       </section>
 

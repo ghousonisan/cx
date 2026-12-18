@@ -5,6 +5,27 @@
   width: 100%;
 }
 
+/* Black scrim behind the header content (the header is its own stacking
+   context, so z-index -1 sits above the page but below the bar/dropdowns). */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrim {
+    animation: scrimIn 0.25s ease;
+  }
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Announcement strip — Figma "Header tab" top row. */
 .announcement {
   display: none;
@@ -12,7 +33,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 10px 16px;
+  padding: 10px 20px;
 }
 
 @media (min-width: 640px) {
@@ -31,29 +52,37 @@
 
 .announcementText {
   position: relative;
-  font-size: 14px;
+  font-size: 12px;
   text-align: center;
   color: var(--color-white);
 }
 
 .announcementText a {
   text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
 }
 
+/* Figma "Header tab" / "Header – Mobile": white bar, soft drop shadow; on
+   mobile the bar has 24px rounded bottom corners. */
 .bar {
+  position: relative;
   width: 100%;
+  border-end-start-radius: 24px;
+  border-end-end-radius: 24px;
   background: var(--color-white);
-  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 8px 12px rgba(15, 23, 41, 0.06),
+    0 1px 1.5px rgba(15, 23, 41, 0.04),
+    0 2px 4.7px rgba(0, 0, 0, 0.08);
 }
 
 .barInner {
   display: flex;
   width: 100%;
-  max-width: var(--page-max);
   align-items: center;
   justify-content: space-between;
-  margin-inline: auto;
-  padding: 16px var(--page-gutter);
+  padding: 16px max(20px, var(--page-gutter));
 }
 
 /* --- Desktop navigation ------------------------------------------- */
@@ -70,15 +99,21 @@
   align-items: center;
   justify-content: center;
   padding: 4px 16px;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-body);
-  transition: color 0.15s ease;
+  border-radius: 16px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.navLink:hover,
+/* Figma "Header Navigations": Hovered = #f7f7f7 pill (text unchanged);
+   Active = #353535 text with a 21px blue-to-cyan underline. */
+.navLink:hover {
+  background: #f7f7f7;
+}
+
 .navLinkActive {
-  color: var(--color-navy);
+  color: #353535;
 }
 
 .navUnderline {
@@ -87,13 +122,15 @@
   height: 1px;
   margin-top: 2px;
   border-radius: 999px;
-  background: var(--color-blue);
+  background: linear-gradient(90deg, #006ff7, #16b3e8);
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transform: scaleX(0.3);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navUnderlineActive {
   opacity: 1;
+  transform: scaleX(1);
 }
 
 .dropdownWrap {
@@ -107,65 +144,232 @@
   padding: 4px 16px;
   border: 0;
   background: none;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-body);
+  /* Opens on hover only, so it should not read as a click target. */
+  cursor: default;
   transition: color 0.15s ease;
 }
 
-.dropdownTrigger:hover,
 .dropdownTriggerActive {
-  color: var(--color-navy);
+  color: #353535;
 }
 
 .chevron {
   width: 16px;
   height: 16px;
-  transition: transform 0.15s ease;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .chevronOpen {
   transform: rotate(180deg);
 }
 
+/* Open trigger: Figma "Variant2" - #f7f7f7 pill, 16px radius, flipped chevron. */
+.dropdownWrap:hover .dropdownTrigger,
+.dropdownTrigger[aria-expanded="true"] {
+  background: #f7f7f7;
+  border-radius: 16px;
+}
+
+.dropdownTrigger {
+  transition: color 0.15s ease, background-color 0.2s ease;
+}
+
+/* Panels (Figma "Header tab" Frame 673 / Variant3): white, 8px translucent
+   white border, 32px radius, 28/34 padding, 21px below the bar. */
 .dropdown {
   position: absolute;
   top: 100%;
   left: 50%;
   z-index: 50;
-  width: 272px;
   transform: translateX(-50%);
-  padding-top: 12px;
+  /* transparent bridge so the pointer can travel from trigger to panel */
+  padding-top: 37px;
+}
+
+.dropdownList,
+.megaList {
+  border: 8px solid rgba(255, 255, 255, 0.87);
+  border-radius: 32px;
+  background: var(--color-white);
+  background-clip: padding-box;
+  box-shadow: 0 12px 40px rgba(15, 23, 41, 0.08);
 }
 
 .dropdownList {
-  padding: 8px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: 16px;
-  background: var(--color-white);
-  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 34px 28px;
 }
 
 .dropdownList a {
   display: block;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  color: var(--color-body);
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 16px;
+  white-space: nowrap;
+  color: #606060;
+  transition: color 0.15s ease, transform 0.2s ease;
 }
 
-.dropdownList a:hover {
-  background: var(--color-ice);
-  color: var(--color-navy);
+.dropdownList a:hover,
+.dropdownList a:focus-visible {
+  color: #353535;
+}
+
+/* Services mega panel: two columns x three cards, centred under the bar. */
+.megaWrap {
+  position: static;
+}
+
+.megaDropdown {
+  top: 100%;
+  padding-top: 21px;
+  max-width: calc(100vw - 2 * var(--page-gutter));
+}
+
+.megaDropdown::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: 0;
+  left: 0;
+  height: 40px;
+}
+
+.megaList {
+  display: grid;
+  /* Two columns, filled row by row: 1 2 / 3 4 / 5 6. */
+  grid-template-columns: repeat(2, 354px);
+  grid-auto-flow: row;
+  gap: 32px 22px;
+  padding: 34px 28px;
+}
+
+/* Figma card "Variant2" (hover): a soft 3.35px drop shadow, and the two tech
+   logos tucked behind the icon tile slide out to opposite corners. */
+.megaCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-white);
+  transition: filter 0.3s ease;
+}
+
+.megaCard:hover,
+.megaCard:focus-visible {
+  filter: drop-shadow(0 0 3.35px rgba(0, 0, 0, 0.09));
+}
+
+.megaIcon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.megaTile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f7f7f7;
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.megaTile img {
+  width: 24px;
+  height: 24px;
+}
+
+.megaBadge {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-white);
+  box-shadow: 0 0 1.2px rgba(0, 0, 0, 0.07);
+}
+
+.megaBadgeInner {
+  position: absolute;
+}
+
+.megaBadgeInner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.megaCard:hover .megaBadge,
+.megaCard:focus-visible .megaBadge {
+  transform: translate(var(--bx), var(--by));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .megaBadge {
+    transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  /* the second logo follows a beat later */
+  .megaBadge + .megaBadge {
+    transition-delay: 0.05s;
+  }
+}
+
+.megaText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.megaTitle {
+  font-size: 16px;
+  color: #000;
+}
+
+.megaDesc {
+  font-size: 12px;
+  color: var(--color-body);
+}
+
+.megaArrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .desktopCta {
   display: none;
 }
 
+/* Figma "Primary CTA Button" (header): dark gradient; on hover the content
+   gap widens 4 -> 8px, a blue 1px ring and a cyan drop shadow appear. */
+.desktopCta .contactBtn {
+  gap: 4px;
+  border: 1px solid transparent;
+  transition: gap 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s ease, filter 0.25s ease;
+}
+
+.desktopCta .contactBtn:hover,
+.desktopCta .contactBtn:focus-visible {
+  gap: 8px;
+  border-color: #006ff7;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 5.35px rgba(2, 166, 220, 0.33));
+}
+
 /* --- Mobile ------------------------------------------------------- */
 
+/* Figma "Menu button": 8px padding, 24px menu icon, #f8f8f8, 8px radius. */
 .burger {
   display: flex;
   width: 40px;
@@ -173,22 +377,24 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border: 1px solid var(--color-grey-1);
-  border-radius: 10px;
-  background: none;
+  gap: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: #f8f8f8;
+  cursor: pointer;
 }
 
 .burger span {
   display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--color-navy);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: #353535;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
 }
 
 .burgerOpen span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 .burgerOpen span:nth-child(2) {
@@ -196,11 +402,23 @@
 }
 
 .burgerOpen span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
+/* Figma "Header – Mobile" menu: plain rows with chevrons; an opened row
+   becomes a grey pill followed by its links (or white service cards). */
 .mobileNav {
-  padding: 0 var(--page-gutter) 24px;
+  position: fixed;
+  top: var(--header-h, 100px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px max(20px, var(--page-gutter)) 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-top: 1px solid var(--color-grey-1);
   background: var(--color-white);
 }
@@ -208,45 +426,150 @@
 .mobileList {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 12px;
+  gap: 17px;
+  padding-top: 16px;
+  padding-bottom: 24px;
 }
 
 .mobileLink {
-  display: block;
-  padding: 8px 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
   font-size: 16px;
-  font-weight: 500;
-  color: var(--color-navy);
+  font-weight: 400;
+  color: #606060;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+}
+
+.mobileToggleOpen {
+  padding-inline: 16px;
+  background: #f8f8f8;
+}
+
+.mobileChevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobileChevronOpen {
+  transform: scaleY(-1);
 }
 
 .mobileSubList {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
-  padding-left: 16px;
-  border-left: 1px solid var(--color-grey-1);
+  gap: 16px;
+  padding: 17px 20px 4px;
 }
 
 .mobileSubList a {
   display: block;
-  padding: 6px 0;
-  font-size: 14px;
-  color: var(--color-body);
+  font-size: 16px;
+  color: #606060;
+  transition: color 0.15s ease;
+}
+
+.mobileSubList a:hover,
+.mobileSubList a:focus-visible {
+  color: #353535;
+}
+
+.mobileCards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 0 4px;
+}
+
+.mobileCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.mobileCardIcon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0.84px solid #f7f7f7;
+  border-radius: 10px;
+  background: var(--color-white);
+}
+
+.mobileCardIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+.mobileCardTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: #000;
+}
+
+.mobileCardArrow {
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
 
 .mobileCta {
-  margin-top: 12px;
+  display: flex;
+  width: 100%;
+  flex: none;
+  margin-top: auto;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown {
+    animation: dropdownIn 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobileNav {
+    animation: mobileNavIn 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@keyframes mobileNavIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 @media (min-width: 1024px) {
-  .announcementText {
-    font-size: 16px;
+  .bar {
+    border-radius: 0;
+    box-shadow: 0 2px 4.7px rgba(0, 0, 0, 0.08);
   }
 
-  .barInner {
-    padding-inline: 0;
+  .announcementText {
+    font-size: 16px;
   }
 
   .nav,

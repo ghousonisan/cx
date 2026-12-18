@@ -500,14 +500,14 @@ export const caseStudiesContent = [
   },
 
   {
-    slug: "v-study",
-    navLabel: "V Study",
-    title: "Building a Trusted Brand Identity for Vyess FMS",
+    slug: "samudra-herbs",
+    navLabel: "Samudra Herbs",
+    title: "Building a Trusted Brand Identity for Samudra Herbs",
     intro:
-      "A modern logo and complete visual identity that reflects reliability, professionalism and care in facility management.",
+      "A fresh logo and complete visual identity that reflects purity, heritage and trust in natural herbal wellness.",
     meta: {
-      client: "Vyess FMS",
-      industry: "Facility Management",
+      client: "Samudra Herbs",
+      industry: "Herbal & Natural Wellness",
       services: "Branding – Logo, Colour Palette, Typography & Brand Guidelines",
     },
     impact: {
@@ -522,9 +522,9 @@ export const caseStudiesContent = [
       ],
     },
     about: {
-      title: "About Vyess FMS",
+      title: "About Samudra Herbs",
       paragraphs: [
-        "Vyess FMS is a facility management company that helps businesses keep their workplaces clean, safe and running smoothly. As the company grew, it needed a professional identity that could build trust with clients and present a consistent image across every touchpoint.",
+        "Samudra Herbs is a herbal wellness brand offering natural, plant-based remedies and botanical products crafted for everyday health. As the brand prepared to expand its reach, it needed an authentic identity that could build trust with customers and present a consistent look across packaging and digital touchpoints.",
         "The brand partnered with Cipher MuteX to create a new logo, colour palette, typography system and brand guidelines.",
       ],
     },
@@ -536,22 +536,22 @@ export const caseStudiesContent = [
         {
           number: "01",
           title: "No Distinct Brand Identity",
-          body: "The business lacked a logo and visual identity that clearly represented who they are.",
+          body: "The business lacked a logo and visual identity that clearly reflected its natural, herbal roots.",
         },
         {
           number: "02",
-          title: "Building Trust in a Service Industry",
-          body: "Facility management clients look for reliability, so the brand needed to look professional and dependable.",
+          title: "Building Trust in Herbal Wellness",
+          body: "Health-conscious buyers look for purity and authenticity, so the brand needed to look credible and trustworthy.",
         },
         {
           number: "03",
           title: "Standing Out from Competitors",
-          body: "Many facility management brands look alike, making it hard to be noticed and remembered.",
+          body: "Many herbal and Ayurvedic brands rely on similar visual cues, making it hard to be noticed and remembered.",
         },
         {
           number: "04",
           title: "Inconsistent Visual Communication",
-          body: "Without defined colours and fonts, materials looked different across documents, uniforms and digital channels.",
+          body: "Without defined colours and fonts, materials looked different across product packaging, labels and digital channels.",
         },
         {
           number: "05",
@@ -568,12 +568,12 @@ export const caseStudiesContent = [
         {
           icon: asset.copy01,
           title: "Generic Appearance",
-          body: "The business looked similar to other facility management providers.",
+          body: "The business looked similar to other herbal and wellness brands.",
         },
         {
           icon: asset.viewOff,
           title: "Low Brand Recall",
-          body: "Clients found it hard to remember and recognise the brand.",
+          body: "Customers found it hard to remember and recognise the brand.",
         },
         {
           icon: asset.colors,
@@ -590,12 +590,12 @@ export const caseStudiesContent = [
         {
           icon: asset.penTool02,
           title: "Distinctive Logo Mark",
-          body: "A unique, modern logo that sets Vyess FMS apart at first glance.",
+          body: "A unique, organic logo that sets Samudra Herbs apart at first glance.",
         },
         {
           icon: asset.star,
           title: "Memorable Visual Identity",
-          body: "A clean, recognisable identity that stays with clients after every interaction.",
+          body: "A clean, recognisable identity that stays with customers from shelf to screen.",
         },
         {
           icon: asset.textFont,
@@ -605,24 +605,24 @@ export const caseStudiesContent = [
         {
           icon: asset.bookOpen01,
           title: "Complete Brand Guidelines",
-          body: "Clear guidelines that keep the brand consistent across print and digital.",
+          body: "Clear guidelines that keep the brand consistent across packaging, print and digital.",
         },
       ],
     },
     approach: {
       title: "How We Approached the Challenges",
       subtitle:
-        "A focused, collaborative process that took Vyess FMS from first idea to a complete brand identity in one week.",
+        "A focused, collaborative process that took Samudra Herbs from first idea to a complete brand identity in one week.",
       steps: [
         {
           number: "1",
           title: "Brand Discovery",
-          body: "Understanding the business, its services, target clients and brand personality.",
+          body: "Understanding the business, its herbal product range, target customers and brand personality.",
         },
         {
           number: "2",
           title: "Industry & Competitor Research",
-          body: "Studying the facility management market to find ways for the brand to stand out.",
+          body: "Studying the herbal and natural wellness market to find ways for the brand to stand out.",
         },
         {
           number: "3",
@@ -637,19 +637,19 @@ export const caseStudiesContent = [
         {
           number: "5",
           title: "Colour Palette & Typography",
-          body: "Defining brand colours and fonts that communicate trust, clarity and professionalism.",
+          body: "Defining natural brand colours and fonts that communicate purity, warmth and trust.",
         },
         {
           number: "6",
           title: "Brand Guidelines & Handover",
-          body: "Delivering final logo files and brand guidelines for consistent use across all platforms.",
+          body: "Delivering final logo files and brand guidelines for consistent use across packaging and all digital platforms.",
         },
       ],
     },
     outcomes: {
       title: "What the Brand Delivers",
       subtitle:
-        "A complete, ready-to-use identity that helps Vyess FMS look professional and consistent wherever clients see it.",
+        "A complete, ready-to-use identity that helps Samudra Herbs look authentic and consistent wherever customers see it.",
       metrics: [
         { value: "100%", label: "Scalable Vector Logo" },
         { value: "1", label: "Complete Brand Guide" },

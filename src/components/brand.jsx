@@ -21,13 +21,11 @@ export function BrandLockup({ variant = "header", className }) {
     >
       {isFooter ? (
         <span className={styles.markFooter}>
-          <img src={asset.symbolLeft} alt="" />
-          <img src={asset.symbolRight} alt="" />
+          <img src={asset.logoHead} alt="" />
         </span>
       ) : (
         <span className={styles.markHeader}>
-          <img src={asset.group34} alt="" />
-          <img src={asset.group37} alt="" />
+          <img src={asset.logoHead} alt="" />
         </span>
       )}
 

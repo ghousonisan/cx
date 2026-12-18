@@ -1,0 +1,170 @@
+/* "Get free Consultation" overlay (Figma 1141:3837, 734 x 455). */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 734px;
+  max-height: calc(100svh - 48px);
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--color-white);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+}
+
+/* Left panel: radial blue-to-cyan gradient with the white pitch copy. */
+.aside {
+  display: none;
+  width: 321px;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 10px 21px;
+  border-radius: 24px 0 0 24px;
+  color: var(--color-white);
+  background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 321 455' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-73.35 71.101 -41.017 -67.831 -107.5 549.64)'><stop stop-color='rgb(0,111,247)' offset='0'/><stop stop-color='rgb(13,119,248)' offset='0.034073'/><stop stop-color='rgb(26,127,248)' offset='0.068146'/><stop stop-color='rgb(53,143,249)' offset='0.13629'/><stop stop-color='rgb(79,158,250)' offset='0.20444'/><stop stop-color='rgb(106,174,251)' offset='0.27259'/><stop stop-color='rgb(159,206,253)' offset='0.40888'/><stop stop-color='rgb(212,237,255)' offset='0.54517'/><stop stop-color='rgb(164,223,249)' offset='0.65888'/><stop stop-color='rgb(117,208,243)' offset='0.77259'/><stop stop-color='rgb(69,194,238)' offset='0.88629'/><stop stop-color='rgb(46,187,235)' offset='0.94315'/><stop stop-color='rgb(22,179,232)' offset='1'/></radialGradient></defs></svg>") center / 100% 100% no-repeat;
+}
+
+.asideCopy {
+  display: flex;
+  max-width: 234px;
+  margin-inline: auto;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asideTitle {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.asideTitle strong {
+  font-weight: 700;
+}
+
+.asideText {
+  font-size: 12px;
+}
+
+.formSide {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: 33px 27px 33px 27px;
+}
+
+.formSide > form {
+  max-width: 263px;
+}
+
+.close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 0;
+  border-radius: 26.667px;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.close:hover {
+  background: #f7f7f7;
+}
+
+.close img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 720px) {
+  .aside {
+    display: flex;
+  }
+
+  .formSide {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: scBackdropIn 0.3s ease;
+    will-change: opacity;
+  }
+
+  .panel {
+    animation: scPanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+
+  .closing {
+    animation: scBackdropOut 0.22s ease forwards;
+  }
+
+  .closing .panel {
+    animation: scPanelOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+@keyframes scBackdropIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scBackdropOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scPanelOut {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes scPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+/* Figma "Primary CTA Button" Variant2 (hover): the label and arrow spread
+   4 -> 8px, a 1px #006ff7 ring and a soft cyan drop shadow appear. */
+.book {
+  border: 1px solid transparent;
+  transition: gap 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s ease, filter 0.25s ease;
+}
+
+.book:hover:not(:disabled),
+.book:focus-visible {
+  gap: 0.5rem;
+  border-color: #006ff7;
+  opacity: 1;
+  filter: drop-shadow(0 4px 5.35px rgba(2, 166, 220, 0.33));
+}

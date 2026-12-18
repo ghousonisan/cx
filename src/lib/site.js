@@ -6,7 +6,8 @@
 export const site = {
   name: "CipherMuteX",
   tagline: "Your Gateway to Digital Realm",
-  email: "ciphermutex@Outlook.com",
+  email: "info@ciphermutex.com",
+  hrEmail: "hr@ciphermutex.com",
   phone: "+91 95001 28989",
   announcement: {
     lead: "“New ideas. New possibilities. ",
@@ -22,28 +23,10 @@ export const site = {
 
 export const services = [
   {
-    slug: "ui-ux-and-product-design",
-    title: "UI/UX and Product Design",
-    description:
-      "Turn complex tasks into clear screens and journeys for websites, apps and dashboards.",
-  },
-  {
     slug: "custom-software-solutions",
     title: "Custom Software Solutions",
     description:
       "Build internal tools, integrations and automation around the way your team works.",
-  },
-  {
-    slug: "seo-and-sem",
-    title: "SEO & SEM",
-    description:
-      "Improve how people find you in search and reach relevant customers with paid search ads.",
-  },
-  {
-    slug: "branding-and-creative-design",
-    title: "Branding and Creative Design",
-    description:
-      "Create a recognisable visual identity and apply it across print, digital and social media.",
   },
   {
     slug: "web-and-app-development",
@@ -57,13 +40,31 @@ export const services = [
     description:
       "Plan, run and measure campaigns across the channels your audience uses.",
   },
+  {
+    slug: "seo-and-sem",
+    title: "SEO & SEM",
+    description:
+      "Search optimization and marketing strategies designed to increase rankings, traffic, and conversions.",
+  },
+  {
+    slug: "ui-ux-and-product-design",
+    title: "UI/UX and Product Design",
+    description:
+      "We combine research, creativity, and usability principles to design interfaces that enhance customer satisfaction and improve interaction.",
+  },
+  {
+    slug: "branding-and-creative-design",
+    title: "Branding and Creative Design",
+    description:
+      "Data-driven digital marketing solutions designed to increase visibility, engagement, and business growth.",
+  },
 ];
 
 export const caseStudies = [
   { slug: "mukkani", title: "Mukkani" },
   { slug: "inilaxa", title: "Inilaxa" },
   { slug: "mother-terasa-groups", title: "Mother Terasa Groups" },
-  { slug: "v-study", title: "V Study" },
+  { slug: "samudra-herbs", title: "Samudra Herbs" },
   { slug: "ak-mens-wear", title: "Ak Mens Wear" },
 ];
 
@@ -79,14 +80,16 @@ export const primaryNav = [
     })),
   },
   { label: "Our Work Flow", href: "/work-flow" },
-  {
-    label: "Case Studies",
-    href: "/case-studies",
-    children: caseStudies.map((c) => ({
-      label: c.title,
-      href: `/case-studies/${c.slug}`,
-    })),
-  },
+  { label: "Careers", href: "/careers" },
+  // TEMPORARILY HIDDEN - remove the comment markers to show Case Studies again.
+  // {
+  //   label: "Case Studies",
+  //   href: "/case-studies",
+  //   children: caseStudies.map((c) => ({
+  //     label: c.title,
+  //     href: `/case-studies/${c.slug}`,
+  //   })),
+  // },
 ] ;
 
 export const footerNav = {
@@ -123,7 +126,6 @@ export const footerNav = {
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms and Conditions", href: "/terms-and-conditions" },
-    { label: "Cookie Policy", href: "/cookie-policy" },
   ],
 } ;
 

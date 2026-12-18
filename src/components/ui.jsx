@@ -6,11 +6,19 @@ import { cx } from "@/lib/cx";
 import styles from "./ui.module.css";
 
 /** Page gutter + max width used by every section of the design. */
-export function Container({ className, children }) {
-  return <div className={cx(styles.container, className)}>{children}</div>;
+export function Container({ className, children, ref }) {
+  return (
+    <div ref={ref} className={cx(styles.container, className)}>
+      {children}
+    </div>
+  );
 }
 
-/** Figma: "Primary CTA Button" — solid blue, arrow suffix. */
+/**
+ * Figma: "Primary CTA Button" — solid blue, arrow suffix.
+ * Pass `onClick` (e.g. to open the "Start a Project" overlay) instead of
+ * `to` to render it as a button rather than a navigation link.
+ */
 export function PrimaryButton({
   children,
   to = "/contact",
@@ -19,24 +27,33 @@ export function PrimaryButton({
   block = false,
   className,
 }) {
-  const classes = cx(styles.primary, block && styles.block, className);
-  const arrow = withArrow ? (
-    <img src={asset.arrowRight02} alt="" className={styles.buttonIcon} />
-  ) : null;
+  const content = (
+    <>
+      {children}
+      {withArrow ? (
+        <img src={asset.arrowRight02} alt="" className={styles.buttonIcon} />
+      ) : null}
+    </>
+  );
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={classes}>
-        {children}
-        {arrow}
+      <button
+        type="button"
+        onClick={onClick}
+        className={cx(styles.primary, block && styles.block, className)}
+      >
+        {content}
       </button>
     );
   }
 
   return (
-    <Link to={to} className={classes}>
-      {children}
-      {arrow}
+    <Link
+      to={to}
+      className={cx(styles.primary, block && styles.block, className)}
+    >
+      {content}
     </Link>
   );
 }
@@ -58,20 +75,41 @@ export function DarkButton({
   );
 }
 
-/** Figma: "Secondary CTA Button" — outlined, call icon. */
-export function SecondaryButton({ children, to = "/contact", className }) {
+/**
+ * Figma: "Secondary CTA Button" — outlined, call icon. On hover the phone
+ * icon turns smoothly in place (a CSS rotation), not a crossfade.
+ */
+export function SecondaryButton({ children, to = "/contact", onClick, className }) {
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={cx(styles.secondary, className)}
+      >
+        {children}
+        <img src={asset.call02} alt="" className={styles.callIcon} />
+      </button>
+    );
+  }
+
   return (
     <Link to={to} className={cx(styles.secondary, className)}>
       {children}
-      <img src={asset.call02} alt="" className={styles.buttonIcon} />
+      <img src={asset.call02} alt="" className={styles.callIcon} />
     </Link>
   );
 }
 
 /** Small pill above a section heading ("Tech Stack", "AI Stack", …). */
-export function EyebrowPill({ children, tone = "ice" }) {
+export function EyebrowPill({ children, tone = "ice", className }) {
   return (
-    <span className={tone === "ice" ? styles.pillIce : styles.pillWhite}>
+    <span
+      className={cx(
+        tone === "ice" ? styles.pillIce : styles.pillWhite,
+        className,
+      )}
+    >
       {children}
     </span>
   );

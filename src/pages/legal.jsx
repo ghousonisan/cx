@@ -1,4 +1,4 @@
-import { cookiePolicy, privacyPolicy, termsAndConditions } from "@/lib/legal-content";
+import { privacyPolicy, termsAndConditions } from "@/lib/legal-content";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { LegalPage } from "@/components/legal-page";
 
@@ -16,12 +16,4 @@ export function TermsPage() {
     "The terms that govern access to and use of Cipher MuteX services and products.",
   );
   return <LegalPage doc={termsAndConditions} />;
-}
-
-export function CookiePolicyPage() {
-  usePageMeta(
-    cookiePolicy.title,
-    "How Cipher MuteX uses cookies and similar technologies on this website.",
-  );
-  return <LegalPage doc={cookiePolicy} />;
 }

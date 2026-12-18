@@ -1,5 +1,17 @@
+/* Figma "Frame 634": the white-to-grey panel with the faint tile pattern (a
+   341x226 tile scaled up to 29% of the width) under a white fade on the left. */
 .hero {
-  composes: pageHero from "../styles/shared.module.css";
+  width: 100%;
+  padding: 56px var(--page-gutter);
+  border-end-start-radius: 72px;
+  border-end-end-radius: 72px;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    url("/figma/service-hero-pattern.svg"),
+    linear-gradient(180deg, #ffffff 44.128%, #f8f8f8 100%);
+  background-size: auto, 29% auto, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-position: 0 0;
 }
 
 .inner {
@@ -38,7 +50,7 @@
 .details {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 46px;
 }
 
 .detail {
@@ -48,6 +60,7 @@
 }
 
 .detailIcon {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -70,11 +83,12 @@
 
 .detailLabel {
   font-size: 16px;
+  font-weight: 600;
   color: var(--color-heading);
 }
 
 .detailValue {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--color-body);
   transition: color 0.15s ease;
 }
@@ -94,8 +108,73 @@ a.detailValue:hover {
 }
 
 @media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    min-height: 699px;
+    align-items: center;
+    padding-block: 56px;
+  }
+
   .inner {
+    width: 100%;
     flex-direction: row;
     align-items: center;
+  }
+
+  .copy {
+    gap: 64px;
+  }
+}
+
+@media (hover: hover) {
+  .detail:hover .detailIcon {
+    border-color: rgba(0, 111, 247, 0.18);
+  }
+}
+
+/* Figma "Contact us page – Mobile (412)": one centred column — heading, then
+   the form card, then the Mail / Call / Address rows, 40px apart. */
+@media (max-width: 767px) {
+  .hero {
+    padding-block: clamp(32px, 6svh, 56px);
+  }
+
+  .inner {
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .copy {
+    display: contents;
+  }
+
+  .headings {
+    order: -1;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: normal;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .details {
+    order: 1;
+    gap: 24px;
+  }
+
+  .detailLabel {
+    font-weight: 400;
+    color: #353535;
+  }
+
+  .detailValue {
+    font-size: 12px;
   }
 }
