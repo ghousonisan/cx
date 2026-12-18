@@ -1,5 +1,17 @@
+import { createContext, useContext } from "react";
 import { cx } from "@/lib/cx";
 import styles from "./marquee.module.css";
+
+const MarqueeCopyContext = createContext(false);
+
+/**
+ * True inside the duplicated (decorative) copy of a marquee's children.
+ * Links there stay clickable but should use tabIndex={-1} so keyboard users
+ * don't tab through every item twice.
+ */
+export function useIsMarqueeCopy() {
+  return useContext(MarqueeCopyContext);
+}
 
 /**
  * Infinite horizontal strip used by the client logo row, the tech-stack row
@@ -25,7 +37,7 @@ export function Marquee({
       <div className={styles.track}>
         <div className={styles.group}>{children}</div>
         <div className={styles.group} aria-hidden>
-          {children}
+          <MarqueeCopyContext.Provider value>{children}</MarqueeCopyContext.Provider>
         </div>
       </div>
 

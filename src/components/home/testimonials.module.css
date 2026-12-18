@@ -12,6 +12,20 @@
   margin-bottom: 48px;
 }
 
+.eyebrowPill {
+  composes: pill from "../ui.module.css";
+  border: 2px solid #fffefe;
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.36) 0%, rgba(153, 153, 153, 0) 100%);
+  padding: 0.25rem 1.5rem;
+}
+
+.eyebrowText {
+  background: linear-gradient(270deg, #d88e0f 0%, #c30065 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 .card {
   display: flex;
   width: 400px;
@@ -20,9 +34,20 @@
   justify-content: space-between;
   gap: 24px;
   padding: 20px;
-  border: 2px solid #1c21ac;
+  /* Gradient border: border-image would square off the 32px corners, so the
+     gradient is painted as a border-box layer beneath an opaque padding-box
+     fill instead. */
+  border: 2px solid transparent;
   border-radius: 32px;
-  background: #f9f9f9;
+  background:
+    linear-gradient(#f9f9f9, #f9f9f9) padding-box,
+    linear-gradient(
+        180deg,
+        rgba(28, 33, 172, 0.13) 0%,
+        rgba(203, 85, 221, 0.13) 100%
+      )
+      border-box;
+  background-origin: border-box;
 }
 
 .cardTop {
@@ -81,4 +106,48 @@
 
 .personRole {
   color: var(--color-body);
+}
+
+/* Figma "Home Page – Mobile (412)": 24/18 heading, one full-width card. */
+@media (max-width: 767px) {
+  section.section {
+    padding: 0;
+    margin-top: 52px;
+  }
+
+  .headingWrap {
+    margin-bottom: 32px;
+  }
+
+  .heading {
+    max-width: none;
+    gap: 11px;
+  }
+
+  .heading h2 {
+    font-size: 24px;
+    line-height: normal;
+    color: #353535;
+  }
+
+  .heading p {
+    max-width: none;
+    margin-top: 5px;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .card {
+    width: calc(100vw - 2 * var(--page-gutter));
+    min-height: 300px;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .marquee > span {
+    display: none;
+  }
 }

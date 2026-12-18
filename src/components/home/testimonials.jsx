@@ -1,5 +1,5 @@
 import { asset } from "@/lib/assets";
-import { Container, EyebrowPill, SectionHeading } from "../ui";
+import { Container, SectionHeading } from "../ui";
 import { Marquee } from "../marquee";
 import styles from "./testimonials.module.css";
 
@@ -59,36 +59,42 @@ export function Testimonials() {
     <section className={styles.section}>
       <Container className={styles.headingWrap}>
         <SectionHeading
-          eyebrow={<EyebrowPill>Real Experiences</EyebrowPill>}
+          eyebrow={
+            <span className={styles.eyebrowPill}>
+              <span className={styles.eyebrowText}>Real Experiences</span>
+            </span>
+          }
           title="Client Stories, Real Impact."
           subtitle="Real experiences from clients who partnered with CipherMuteX to transform their digital presence, streamline their operations, and accelerate growth."
           className={styles.heading}
         />
       </Container>
 
-      <Marquee duration={60} gap={20} fadeColor="#ffffff">
-        {testimonials.map((item, index) => (
-          <figure key={`${item.name}-${index}`} className={styles.card}>
-            <div className={styles.cardTop}>
-              <div className={styles.cardTitleGroup}>
-                <span aria-hidden className={styles.quoteMark}>
-                  “
-                </span>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
+      <Container>
+        <Marquee duration={60} gap={20} fadeColor="#ffffff" className={styles.marquee}>
+          {testimonials.map((item, index) => (
+            <figure key={`${item.name}-${index}`} className={styles.card}>
+              <div className={styles.cardTop}>
+                <div className={styles.cardTitleGroup}>
+                  <span aria-hidden className={styles.quoteMark}>
+                    “
+                  </span>
+                  <h3 className={styles.cardTitle}>{item.title}</h3>
+                </div>
+                <blockquote className={styles.quote}>{item.quote}</blockquote>
               </div>
-              <blockquote className={styles.quote}>{item.quote}</blockquote>
-            </div>
 
-            <figcaption className={styles.person}>
-              <img src={item.avatar} alt="" className={styles.avatar} />
-              <span className={styles.personText}>
-                <span className={styles.personName}>{item.name}</span>
-                <span className={styles.personRole}>{item.role}</span>
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </Marquee>
+              <figcaption className={styles.person}>
+                <img src={item.avatar} alt="" className={styles.avatar} />
+                <span className={styles.personText}>
+                  <span className={styles.personName}>{item.name}</span>
+                  <span className={styles.personRole}>{item.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </Marquee>
+      </Container>
     </section>
   );
 }

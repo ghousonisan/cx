@@ -1,145 +1,129 @@
 import { asset } from "@/lib/assets";
 import { Container } from "../ui";
-import { Marquee } from "../marquee";
+import { Marquee, useIsMarqueeCopy } from "../marquee";
 import styles from "./clients.module.css";
 
 /**
- * Figma "Component 48" — the client logo strip. Each brand is exported as a
- * monochrome mask plus its colour artwork; the design tints both to #747474,
- * which is reproduced here with the same mask-image technique.
+ * Figma "logo scroll" — each client ships as one self-contained logo graphic
+ * (mark + name baked together), exported straight from the design file.
  */
-function MonochromeLogo({ mask, art, width, height, label }) {
+function Badge({ art, width, height, label, href }) {
+  const isCopy = useIsMarqueeCopy();
+  const img = (
+    <img
+      src={art}
+      alt={label}
+      className={styles.badge}
+      style={{ width, height }}
+    />
+  );
+
+  if (!href) return img;
+
   return (
-    <span
-      role="img"
-      aria-label={label}
-      className={styles.mono}
-      style={{
-        width,
-        height,
-        maskImage: `url("${mask}")`,
-        WebkitMaskImage: `url("${mask}")`,
-        maskSize: `${width}px ${height}px`,
-        WebkitMaskSize: `${width}px ${height}px`,
-      }}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={styles.badgeLink}
+      tabIndex={isCopy ? -1 : undefined}
     >
-      <img src={art} alt="" />
-      <span className={styles.monoTint} />
-    </span>
+      {img}
+    </a>
   );
 }
 
+/* Add `href` to a client to make its logo clickable; logos without one stay plain images. */
 const clients = [
   {
-    label: "Mother Terasa Group of Institutions",
-    mask: asset.logoColor747474,
-    art: asset.logoColor747475,
-    width: 152.58,
-    height: 44,
+    label: "Zaikhaa Restaurant",
+    art: asset.zaikhaaFull,
+    width: 132,
+    height: 52,
+    href: "https://zaikhaarestaurants.com/",
   },
+  {
+    label: "Nesswa",
+    art: asset.nesswaLogo,
+    width: 113,
+    height: 56,
+    href: "https://nesswaelitestore.com/",
+  },
+  { label: "Inilaxa", art: asset.inilaxaFull, width: 267, height: 52 },
+  {
+    label: "AK57",
+    art: asset.ak57Full,
+    width: 214,
+    height: 56,
+    href: "https://ak57.shop/",
+  },
+  {
+    label: "Sakura Massage",
+    art: asset.sakuraFull,
+    width: 186,
+    height: 52,
+    href: "https://outcallmassagebysakura.com/",
+  },
+  { label: "Mukkani", art: asset.mukkaniFull, width: 131, height: 42 },
   {
     label: "Mother Terasa Group of Institutions",
-    mask: asset.logoColor747476,
-    art: asset.logoColor747477,
-    width: 44,
+    art: asset.motherTerasaGroupFull,
+    width: 206,
+    height: 52,
+    href: "https://www.motherterasakalvi.com/",
+  },
+  {
+    label: "Mother Terasa College of Physical Education",
+    art: asset.motherTerasaPhysicalEducationFull,
+    width: 173,
+    height: 43,
+    href: "https://physical.motherterasakalvi.com/",
+  },
+  { label: "AIR Trichy FM Rainbow 102.1", art: asset.fmRainbowFull, width: 41, height: 42 },
+  {
+    label: "Mother Terasa Matric Hr Sec School",
+    art: asset.motherTerasaMatricFull,
+    width: 185,
     height: 44,
-    name: "Mother Terasa",
-    sub: "Group of Institutions",
-    note: "Run by Mother Terasa Educational and Charitable Trust",
+    href: "https://school.motherterasakalvi.com/",
   },
+  { label: "V Study Global", art: asset.vStudyGlobalFull, width: 67, height: 42 },
   {
-    label: "Mother Terasa Naturopathy and Yoga Medical College",
-    mask: asset.logoColor747478,
-    art: asset.logoColor747479,
-    width: 40.62,
-    height: 39.65,
-    name: "Mother Terasa Naturopathy",
-    sub: "and Yoga Medical College",
-    note: "Affiliated to The Tamilnadu Dr. M. G. R Medical University",
-  },
-  {
-    label: "Mother Terasa College of Physiotherapy",
-    mask: asset.logoColor747480,
-    art: asset.logoColor747481,
-    width: 41.16,
-    height: 41.71,
-    name: "Mother Terasa",
-    sub: "College of Physiotherapy",
-    note: "Affiliated to The Tamilnadu Dr. M. G. R Medical University",
-  },
-  {
-    label: "SK Cabs",
-    mask: asset.logoColor747482,
-    art: asset.logoColor747483,
-    width: 46.71,
-    height: 44,
-    name: "SK Cabs",
-    sub: "Trusted Travelling Partner",
-  },
-  {
-    label: "AK57 Mens World",
-    mask: asset.logoColor747484,
-    art: asset.logoColor747485,
-    width: 38.5,
-    height: 44,
-    name: "AK57",
-    sub: "Mens World · Dindigul",
-  },
-  {
-    label: "Mother Terasa College of Nursing",
-    mask: asset.logoColor747486,
-    art: asset.logoColor747487,
-    width: 40.42,
-    height: 40.42,
-    name: "Mother Terasa",
-    sub: "College of Nursing",
-    note: "Affiliated to The Tamilnadu Dr. M.G.R Medical University",
-  },
-  {
-    label: "Mother Terasa College of Pharmacy",
-    mask: asset.logoColor747488,
-    art: asset.logoColor747489,
-    width: 40.7,
-    height: 41.2,
-    name: "Mother Terasa",
-    sub: "College of Pharmacy",
-    note: "Affiliated to The Tamilnadu Dr. M.G.R Medical University",
+    label: "Mother Terasa College of Agriculture & Horticulture",
+    art: asset.motherTerasaAgricultureFull,
+    width: 229,
+    height: 40,
+    href: "https://www.motherterasaagricollege.com/",
   },
   {
     label: "Mother Terasa College of Engineering and Technology",
-    mask: asset.logoColor747490,
-    art: asset.logoColor747491,
-    width: 44,
-    height: 44,
-    name: "Mother Terasa",
-    sub: "College of Engineering and Technology",
+    art: asset.motherTerasaEngineeringFull,
+    width: 167,
+    height: 42,
+    href: "https://mtcet.in/",
+  },
+  { label: "SK Cabs", art: asset.skCabsFull, width: 159, height: 36 },
+  {
+    label: "Mother Terasa Institute of Paramedical Science",
+    art: asset.motherTerasaParamedicalFull,
+    width: 147,
+    height: 42,
+    href: "https://www.paramedical.motherterasakalvi.com/",
+  },
+  { label: "JK Homebakers", art: asset.jkHomebakersLogo, width: 42, height: 42 },
+  {
+    label: "Mother Terasa College of Physiotherapy",
+    art: asset.motherTerasaPhysiotherapyFull,
+    width: 149,
+    height: 34,
+    href: "https://physiotherapy.motherterasakalvi.com/",
   },
   {
-    label: "Mother Terasa Institutions",
-    mask: asset.logoColor747492,
-    art: asset.logoColor747493,
-    width: 45.45,
-    height: 44,
-    name: "Mother Terasa",
-  },
-  {
-    label: "Mother Teresa College of Education",
-    mask: asset.logoColor747494,
-    art: asset.logoColor747495,
-    width: 44,
-    height: 44,
-    name: "Mother Teresa",
-    sub: "College of Education",
-  },
-  {
-    label: "Mother Terasa College of Agriculture & Horticulture",
-    mask: asset.logoColor747496,
-    art: asset.logoColor747497,
-    width: 48.19,
-    height: 44,
-    name: "Mother Terasa",
-    sub: "College of Agriculture & Horticulture",
-    note: "Affiliated to the Tamil Nadu Agricultural University, Coimbatore",
+    label: "Mother Terasa Naturopathy and Yoga Medical College",
+    art: asset.motherTerasaNaturopathyFull,
+    width: 169,
+    height: 33,
+    href: "https://yoga.motherterasakalvi.com/",
   },
 ];
 
@@ -156,31 +140,12 @@ export function Clients() {
 
         <Marquee
           duration={55}
-          gap={79}
+          gap={67}
           className={styles.marquee}
           fadeColor="#ffffff"
         >
-          {/* Vyess FMS ships as a vector mark plus a DM Sans wordmark. */}
-          <span className={styles.vyess}>
-            <img src={asset.group30} alt="" className={styles.vyessMark} />
-            <span className={styles.vyessName}>Vyess FMS</span>
-          </span>
-
-          {clients.map((client, index) => (
-            <span key={`${client.label}-${index}`} className={styles.entry}>
-              <MonochromeLogo {...client} />
-              {client.name ? (
-                <span className={styles.words}>
-                  <span className={styles.wordsName}>{client.name}</span>
-                  {client.sub ? (
-                    <span className={styles.wordsSub}>{client.sub}</span>
-                  ) : null}
-                  {client.note ? (
-                    <span className={styles.wordsNote}>{client.note}</span>
-                  ) : null}
-                </span>
-              ) : null}
-            </span>
+          {clients.map((client) => (
+            <Badge key={client.label} {...client} />
           ))}
         </Marquee>
       </Container>

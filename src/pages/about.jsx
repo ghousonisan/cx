@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -104,22 +104,22 @@ function Orbits() {
 
 const metrics = [
   {
-    value: "15+",
+    value: "25+",
     label: "Projects Delivered",
     body: "From websites to Products, each project delivered with precision and purpose.",
   },
   {
-    value: "98%",
+    value: "100%",
     label: "Client Satisfaction",
     body: "Built on trust, communication, and solutions that truly meet business goals.",
   },
   {
-    value: "8+",
+    value: "10+",
     label: "Industries Served",
     body: "Partnering with businesses across diverse sectors to drive digital growth.",
   },
   {
-    value: "3+",
+    value: "1.5",
     label: "Years of Experience",
     body: "Years spent helping businesses build, scale, and succeed through technology.",
   },
@@ -127,9 +127,9 @@ const metrics = [
 
 const differentiators = [
   {
-    icon: aboutLogo("1/checkmark-badge-01.svg"),
-    title: "Affordable, Without Cutting Corners",
-    body: "High-quality technology made accessible to startups and growing businesses, not just enterprises with big budgets.",
+    icon: aboutLogo("1/layers-01.svg"),
+    title: "One Team, Every Solution",
+    body: "Websites, apps, CRM, ERP and automation — one partner across your entire digital stack, not a patchwork of vendors.",
   },
   {
     icon: aboutLogo("1/tic-tac-toe.svg"),
@@ -142,9 +142,9 @@ const differentiators = [
     body: "Every solution and service is engineered for future growth and development, so you won’t outgrow what we build.",
   },
   {
-    icon: aboutLogo("1/layers-01.svg"),
-    title: "One Team, Every Solution",
-    body: "Websites, apps, CRM, ERP and automation — one partner across your entire digital stack, not a patchwork of vendors.",
+    icon: aboutLogo("1/checkmark-badge-01.svg"),
+    title: "Affordable, Without Cutting Corners",
+    body: "High-quality technology made accessible to startups and growing businesses, not just enterprises with big budgets.",
   },
 ];
 
@@ -451,13 +451,17 @@ const growthCards = [
 ];
 
 /* Cards stack and pin as you scroll, matching the Home page Services section. */
-function GrowthStack({ items }) {
+function GrowthStack({ items, lastCardRef }) {
   return (
     <div className={styles.growthStack}>
-      {items.map((item) => {
+      {items.map((item, index) => {
         const Diagram = item.diagram;
         return (
-          <div key={item.title} className={styles.growthCard}>
+          <div
+            key={item.title}
+            ref={index === items.length - 1 ? lastCardRef : undefined}
+            className={styles.growthCard}
+          >
             <Diagram />
 
             <div className={styles.growthText}>
@@ -516,37 +520,60 @@ const builds = [
   },
 ];
 
-function useInView(threshold = 0.2) {
+function useInView(options = 0.2) {
+  const observerOptions =
+    typeof options === "number" ? { threshold: options } : options;
+  const {
+    threshold = 0,
+    rootMargin = "0px",
+    once = true,
+    resetRef,
+  } = observerOptions;
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
+    if (!el) return undefined;
+
+    const triggerObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+          if (once) triggerObserver.disconnect();
         }
       },
-      { threshold },
+      { threshold, rootMargin },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
+    triggerObserver.observe(el);
+
+    if (once) {
+      return () => triggerObserver.disconnect();
+    }
+
+    const resetTarget = resetRef?.current ?? el;
+    const resetObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          setVisible(false);
+        }
+      },
+      { threshold: 0, rootMargin: "0px" },
+    );
+    resetObserver.observe(resetTarget);
+
+    return () => {
+      triggerObserver.disconnect();
+      resetObserver.disconnect();
+    };
+  }, [threshold, rootMargin, once, resetRef]);
 
   return [ref, visible];
 }
 
-function MetricsGrid({ items }) {
-  const [ref, visible] = useInView();
-
+function MetricsGrid({ items, visible }) {
   return (
-    <dl
-      ref={ref}
-      className={cx(styles.metrics, visible && styles.metricsVisible)}
-    >
+    <dl className={cx(styles.metrics, visible && styles.metricsVisible)}>
       {items.map((metric, index) => {
         const isLeft = index < items.length / 2;
         const isOuter = index === 0 || index === items.length - 1;
@@ -557,7 +584,7 @@ function MetricsGrid({ items }) {
               styles.metric,
               isLeft ? styles.metricLeft : styles.metricRight,
             )}
-            style={{ transitionDelay: isOuter ? "120ms" : "0ms" }}
+            style={{ transitionDelay: isOuter ? "250ms" : "0ms" }}
           >
             <dt className={styles.metricValue}>{metric.value}</dt>
             <dd className={styles.metricBody}>
@@ -571,25 +598,22 @@ function MetricsGrid({ items }) {
   );
 }
 
-function DifferentiatorsGrid({ items }) {
-  const [ref, visible] = useInView(0.15);
-
+function DifferentiatorsGrid({ items, row1Visible, row2Visible, row1Ref }) {
   return (
-    <ul
-      ref={ref}
-      className={cx(styles.cards, visible && styles.diffVisible)}
-    >
+    <ul className={styles.cards}>
       {items.map((item, index) => {
-        const isTop = index < items.length / 2;
-        const colDelay = (index % 2) * 100;
+        const isRow2 = index >= items.length / 2;
+        const cardVisible = isRow2 ? row2Visible : row1Visible;
+
         return (
           <li
             key={item.title}
+            ref={index === 0 ? row1Ref : undefined}
             className={cx(
               styles.diffCard,
-              isTop ? styles.diffCardTop : styles.diffCardBottom,
+              index % 2 === 0 ? styles.diffCardLeft : styles.diffCardRight,
+              cardVisible && styles.diffCardVisible,
             )}
-            style={{ transitionDelay: `${colDelay}ms` }}
           >
             <span className={styles.diffIcon}>
               <img src={item.icon} alt="" />
@@ -605,12 +629,9 @@ function DifferentiatorsGrid({ items }) {
   );
 }
 
-function BuildsGrid({ items }) {
-  const [ref, visible] = useInView(0.15);
-
+function BuildsGrid({ items, visible }) {
   return (
     <ul
-      ref={ref}
       className={cx(
         styles.cards,
         styles.buildGrid,
@@ -644,7 +665,63 @@ function BuildsGrid({ items }) {
 
 export default function AboutPage() {
   const { openModal } = useStartProject();
+  const [metricsSectionRef, metricsVisible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
+  const [diffSectionRef, diffRow1Visible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
+  const [diffRow1Ref, diffRow2Visible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+    resetRef: diffSectionRef,
+  });
+  const [buildSectionRef, buildVisible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
   const [introRef, introVisible] = useInView(0.2);
+  const growthWrapRef = useRef(null);
+  const growthHeadingRef = useRef(null);
+  const growthLastCardRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const wrapNode = growthWrapRef.current;
+    const headingNode = growthHeadingRef.current;
+    const lastCardNode = growthLastCardRef.current;
+    if (!wrapNode || !headingNode || !lastCardNode) return undefined;
+
+    const updateMetrics = () => {
+      const headingH = headingNode.offsetHeight;
+      wrapNode.style.setProperty("--growth-heading-h", `${headingH}px`);
+
+      const headingTop =
+        parseFloat(window.getComputedStyle(headingNode).top) || 0;
+      const cardTop =
+        parseFloat(window.getComputedStyle(lastCardNode).top) || 0;
+      const pinnedGap = Math.max(0, cardTop - (headingTop + headingH));
+      const tail = pinnedGap + lastCardNode.offsetHeight;
+
+      wrapNode.style.setProperty("--growth-tail", `${tail}px`);
+    };
+
+    updateMetrics();
+    const observer = new ResizeObserver(updateMetrics);
+    observer.observe(headingNode);
+    observer.observe(lastCardNode);
+    window.addEventListener("resize", updateMetrics);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateMetrics);
+    };
+  }, []);
+
   usePageMeta(
     "About Us",
     "From websites to automation, we combine strategy and innovation to help you establish a stronger digital presence and run a smarter business.",
@@ -676,7 +753,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className={styles.section}>
+      <section ref={metricsSectionRef} className={styles.section}>
         <Container className={styles.stack}>
           <SectionHeading
             title="Driving measurable growth for our clients"
@@ -684,20 +761,37 @@ export default function AboutPage() {
             className={styles.leftHeading}
           />
 
-          <MetricsGrid items={metrics} />
+          <MetricsGrid items={metrics} visible={metricsVisible} />
         </Container>
       </section>
 
-      <section className={styles.section}>
+      <section ref={buildSectionRef} className={styles.buildSection}>
+        <Container className={styles.stack}>
+          <SectionHeading
+            title="What We Build"
+            subtitle="Solutions that help businesses grow and succeed — every one designed with performance, scalability, and user experience in mind."
+            className={styles.centeredHeading}
+          />
+
+          <BuildsGrid items={builds} visible={buildVisible} />
+        </Container>
+      </section>
+
+      <section ref={diffSectionRef} className={styles.section}>
         <Container>
           <div className={styles.diffPanel}>
             <SectionHeading
-              title="Built Different, Built for You"
+              title="Design. Build. Grow."
               subtitle="From first idea to final launch and beyond, we stay with you at every step."
               className={styles.centeredHeading}
             />
 
-            <DifferentiatorsGrid items={differentiators} />
+            <DifferentiatorsGrid
+              items={differentiators}
+              row1Visible={diffRow1Visible}
+              row2Visible={diffRow2Visible}
+              row1Ref={diffRow1Ref}
+            />
           </div>
         </Container>
       </section>
@@ -737,35 +831,29 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className={styles.growthSection}>
+      {/* <section className={styles.growthSection}>
         <Container className={cx(styles.stack, styles.growthInner)}>
-          <div className={styles.growthHeading}>
-            <SectionHeading
-              title={
-                <span className={styles.growthTitleGradient}>
-                  We Focus on Your Digital Growth
-                </span>
-              }
-              subtitle="we don't just build digital products—we build foundations for growth, innovation, and success."
-              className={styles.centeredHeading}
-            />
+          <div ref={growthWrapRef} className={styles.growthWrap}>
+            <div aria-hidden className={styles.growthHeadingSlot} />
+            <div className={styles.growthHeadingTrack}>
+              <div ref={growthHeadingRef} className={styles.growthHeading}>
+                <SectionHeading
+                  title={
+                    <span className={styles.growthTitleGradient}>
+                      We Focus on Your Digital Growth
+                    </span>
+                  }
+                  subtitle="we don't just build digital products—we build foundations for growth, innovation, and success."
+                  className={styles.centeredHeading}
+                />
+              </div>
+            </div>
+
+            <GrowthStack items={growthCards} lastCardRef={growthLastCardRef} />
           </div>
-
-          <GrowthStack items={growthCards} />
         </Container>
-      </section>
+      </section> */}
 
-      <section className={styles.buildSection}>
-        <Container className={styles.stack}>
-          <SectionHeading
-            title="What We Build"
-            subtitle="Solutions that help businesses grow and succeed — every one designed with performance, scalability, and user experience in mind."
-            className={styles.centeredHeading}
-          />
-
-          <BuildsGrid items={builds} />
-        </Container>
-      </section>
 
       <CtaPanel
         title="Your Next Digital Move Starts Here."

@@ -1,21 +1,35 @@
-.article {
-  padding-block: 64px;
-}
+/* Legal pages (Figma 1273:24908 Privacy, 1307:11585 Terms, mobile 1326:5543). */
 
-.inner {
+/* Hero: the design's compact centred banner (264px tall at 1440 wide). The
+   padding scales with the viewport so it adapts to any size or zoom level. */
+.hero {
   display: flex;
-  max-width: 900px;
   flex-direction: column;
-  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: clamp(160px, 28svh, 264px);
+  padding: clamp(32px, 8svh, 85px) var(--page-gutter);
+  border-end-start-radius: 72px;
+  border-end-end-radius: 72px;
+  text-align: center;
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, #ffffff 44.128%, #f8f8f8 100%);
 }
 
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 16px;
   color: var(--color-body);
+}
+
+.sep {
+  font-weight: 600;
 }
 
 .breadcrumb a {
@@ -27,47 +41,107 @@
 }
 
 .current {
-  color: var(--color-navy);
+  font-weight: 600;
 }
 
 .title {
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 500;
+  line-height: 1.2;
   color: var(--color-navy);
 }
 
-.paragraph {
-  font-size: 17px;
-  line-height: 1.6;
+/* Body: aligned to the global side padding, using the design's own sizes:
+   16px text / 24px headings on mobile, 24px text / 36px headings from tablet. */
+.body {
+  padding: 52px var(--page-gutter) 80px;
+}
+
+.inner {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 24px;
   color: var(--color-body);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  margin-top: 8px;
 }
 
 .heading {
-  font-size: var(--text-h5);
+  margin-bottom: 25px;
+  font-size: 24px;
   font-weight: 500;
-  color: var(--color-navy);
+  line-height: 1.323;
+  color: #353535;
+}
+
+.paragraph,
+.bullets li {
+  font-size: 16px;
+  line-height: 1.323;
+  color: var(--color-body);
+  overflow-wrap: anywhere;
+}
+
+.paragraph + .paragraph {
+  margin-top: 17px;
 }
 
 .bullets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-left: 24px;
+  padding-left: 1.5em;
   list-style: disc;
 }
 
 @media (min-width: 768px) {
   .title {
-    font-size: var(--text-h3);
+    font-size: 36px;
+  }
+
+  .breadcrumb {
+    font-size: 20px;
+  }
+
+  .body {
+    padding-top: 94px;
+  }
+
+  .section {
+    margin-top: 25px;
   }
 
   .heading {
-    font-size: 28px;
+    font-size: 36px;
+  }
+
+  .paragraph,
+  .bullets li {
+    font-size: 24px;
+  }
+
+  .paragraph + .paragraph {
+    margin-top: 25px;
+  }
+}
+
+/* Figma mobile (1326:5543 / 1325:5511): the banner is content-sized, 48px
+   above and below the breadcrumb + title. */
+@media (max-width: 767px) {
+  .hero {
+    min-height: clamp(140px, 24svh, 220px);
+    padding-block: clamp(32px, 6svh, 56px);
+  }
+
+  .intro {
+    gap: 20px;
   }
 }

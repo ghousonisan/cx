@@ -46,8 +46,15 @@
 
 .label {
   padding-inline: 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--color-heading);
+}
+
+/* Required fields: any field whose input is validated and not marked
+   optional gets a red asterisk after its label. */
+.field:has([data-rule]:not([data-optional])) > .label::after {
+  content: " *";
+  color: #e5484d;
 }
 
 .input {
@@ -60,13 +67,28 @@
   color: var(--color-heading);
 }
 
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+  font-family: inherit;
+}
+
 .input::placeholder {
   color: #a0a0a0;
+}
+
+.input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:hover {
+  border-color: #c9c9c9;
 }
 
 .input:focus {
   border-color: var(--color-blue);
   outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 111, 247, 0.12);
 }
 
 .selectWrap {
@@ -90,19 +112,32 @@
   pointer-events: none;
 }
 
+.labelSmall {
+  font-size: 12px;
+}
+
+.titleMedium {
+  font-weight: 500;
+}
+
 .fileLabel {
   display: flex;
   width: 100%;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
   padding: 12px 16px;
   border: 1px solid var(--color-grey-1);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--color-white);
   font-size: 12px;
   color: #a0a0a0;
   cursor: pointer;
+}
+
+.fileLabel:hover {
+  border-color: #c9c9c9;
 }
 
 .fileChosen {
@@ -110,8 +145,8 @@
 }
 
 .fileIcon {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -128,23 +163,11 @@
   text-decoration: underline;
 }
 
+/* The design's Primary CTA Button; its Variant2 hover (spread gap, white ring,
+   soft shadow) comes with it. */
 .submit {
-  display: flex;
+  composes: primary from "./ui.module.css";
   width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--color-blue);
-  font-size: 16px;
-  color: var(--color-white);
-  transition: opacity 0.15s ease;
-}
-
-.submit:hover {
-  opacity: 0.9;
 }
 
 .submit:disabled {
@@ -191,4 +214,218 @@
   font-size: 14px;
   color: var(--color-blue);
   text-decoration: underline;
+}
+
+/* "contact form submitted" confirmation (Figma 1232:20225). The mail icon
+   pops in, the envelope flap draws in and the arrow nudges, on a 2s loop. */
+
+.sent {
+  display: flex;
+  width: 100%;
+  max-width: 414px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 24px;
+  border: 7px solid #ececec;
+  border-radius: 30px;
+  background: var(--color-white);
+}
+
+.sentPlate {
+  display: flex;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f7f7f7;
+}
+
+.sentIcon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.sentLayerA,
+.sentLayerB,
+.sentLayerC {
+  position: absolute;
+}
+
+.sentArt {
+  position: absolute;
+}
+
+.sentArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.sentLayerA {
+  inset: 14.58% 8.33% 14.59% 8.33%;
+}
+
+.sentLayerB {
+  inset: 25% 8.33% 54.17% 8.33%;
+}
+
+.sentLayerC {
+  inset: 62.5% 8.33% 16.67% 58.33%;
+}
+
+.sentCopy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.sentTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.sentBody {
+  font-size: 12px;
+  color: var(--color-body);
+}
+
+.sentDone {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-image: var(--gradient-dark);
+  font-size: 12px;
+  color: var(--color-white);
+  transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sentDone:hover {
+  box-shadow:
+    0 4px 8.7px 0 #2e2e2e inset,
+    0 21px 6.3px -17px #00000045;
+}
+
+@property --sent-scale { syntax: "<number>"; initial-value: 1; inherits: false; }
+@property --sent-x { syntax: "<length>"; initial-value: 0px; inherits: false; }
+@property --sent-flap { syntax: "<number>"; initial-value: 1; inherits: false; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sentPlate {
+    --sent-scale: 0.6;
+    transform: scale(var(--sent-scale));
+    transform-origin: 50% 50%;
+    animation: sentPlateOpacity 2s linear infinite, sentPlateScale 2s linear infinite;
+  }
+
+  .sentIcon {
+    --sent-x: -8px;
+    transform: translateX(var(--sent-x));
+    animation: sentIconX 2s linear infinite;
+  }
+
+  .sentLayerB {
+    --sent-flap: 0;
+    transform: scaleY(var(--sent-flap));
+    transform-origin: 50% 50%;
+    animation: sentFlap 2s linear infinite;
+  }
+
+  .sentLayerC {
+    --sent-x: -5px;
+    transform: translateX(var(--sent-x));
+    animation: sentArrowOpacity 2s linear infinite, sentArrowX 2s linear infinite;
+  }
+}
+
+@keyframes sentPlateOpacity {
+  0% { animation-timing-function: ease-out; opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes sentPlateScale {
+  0% { animation-timing-function: ease-out; --sent-scale: 0.6; }
+  17.5% { animation-timing-function: ease-in-out; --sent-scale: 1.1; }
+  27.5% { --sent-scale: 1; }
+  65% { animation-timing-function: ease-in-out; --sent-scale: 1; }
+  72.5% { animation-timing-function: ease-in-out; --sent-scale: 1.06; }
+  85% { --sent-scale: 1; }
+  100% { --sent-scale: 1; }
+}
+
+@keyframes sentIconX {
+  0% { --sent-x: -8px; }
+  7.5% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --sent-x: -8px; }
+  27.5% { --sent-x: 0px; }
+  100% { --sent-x: 0px; }
+}
+
+@keyframes sentFlap {
+  0% { --sent-flap: 0; }
+  22.5% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --sent-flap: 0; }
+  40% { --sent-flap: 1; }
+  100% { --sent-flap: 1; }
+}
+
+@keyframes sentArrowOpacity {
+  0% { opacity: 0; }
+  37.5% { animation-timing-function: ease-out; opacity: 0; }
+  47.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes sentArrowX {
+  0% { --sent-x: -5px; }
+  37.5% { animation-timing-function: ease-out; --sent-x: -5px; }
+  50% { animation-timing-function: ease-in-out; --sent-x: 0px; }
+  60% { animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); --sent-x: 4px; }
+  70% { --sent-x: 0px; }
+  100% { --sent-x: 0px; }
+}
+
+/* --- Validation -------------------------------------------------------- */
+
+.error {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #d92d20;
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.fileLabel:has(input[aria-invalid="true"]) {
+  border-color: #d92d20;
+}
+
+.input[aria-invalid="true"]:focus,
+.select[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .error {
+    animation: formErrorIn 0.2s ease;
+  }
+}
+
+@keyframes formErrorIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/* Figma mobile form cards: 16px side padding inside the 7px frame. */
+@media (max-width: 767px) {
+  .card {
+    padding-inline: 16px;
+  }
 }

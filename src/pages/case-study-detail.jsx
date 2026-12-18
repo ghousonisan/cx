@@ -6,6 +6,7 @@ import { asset } from "@/lib/assets";
 import { caseStudyBySlug, metaIcons } from "@/lib/case-studies-content";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { Container, SectionHeading } from "@/components/ui";
+import AnimatedContent from "@/components/animated-content";
 import { CtaPanel } from "@/components/cta-panel";
 import styles from "./case-studies.module.css";
 
@@ -213,9 +214,15 @@ function MetricGrid({ metrics, size = "lg" }) {
   );
 }
 
-function ShiftCard({ item, tone }) {
+function ShiftCard({ item, tone, index = 0, highlighted = false }) {
   return (
-    <li className={tone === "after" ? styles.shiftCardAfter : styles.shiftCard}>
+    <li
+      className={cx(
+        tone === "after" ? styles.shiftCardAfter : styles.shiftCard,
+        highlighted && styles.shiftCardHit,
+      )}
+      style={{ "--shift-i": index }}
+    >
       <span
         className={
           tone === "after" ? styles.shiftIconAfter : styles.shiftIconBefore
@@ -252,12 +259,43 @@ function orthogonalPath(x1, y1, x2, y2, bendX) {
   return `M ${x1} ${y1} H ${bendX - r} Q ${bendX} ${y1} ${bendX} ${y1 + dir * r} V ${y2 - dir * r} Q ${bendX} ${y2} ${bendX + r} ${y2} H ${x2}`;
 }
 
-function useDrawLoop(ref, drawMs = 3400, holdMs = 1500, fadeMs = 450, threshold = 0.2) {
+function boxRelativeTo(el, container) {
+  let x = 0;
+  let y = 0;
+  let cur = el;
+  while (cur && cur !== container) {
+    x += cur.offsetLeft;
+    y += cur.offsetTop;
+    cur = cur.offsetParent;
+  }
+  return {
+    left: x,
+    right: x + el.offsetWidth,
+    top: y,
+    cy: y + el.offsetHeight / 2,
+  };
+}
+
+function useDrawLoop(
+  ref,
+  drawMs = 3400,
+  holdMs = 1500,
+  fadeMs = 450,
+  observerArg = 0.2,
+  delayMs = 0,
+) {
+  const observerThreshold =
+    typeof observerArg === "number" ? observerArg : (observerArg.threshold ?? 0);
+  const observerRootMargin =
+    typeof observerArg === "number" ? "0px" : (observerArg.rootMargin ?? "0px");
+  const resetOffscreen =
+    typeof observerArg === "number" ? false : Boolean(observerArg.resetOffscreen);
+
   const [anim, setAnim] = useState(() => {
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return { p: reduced ? 1 : 0, fading: false };
+    return { p: reduced ? 1 : 0, fading: false, active: reduced };
   });
 
   useEffect(() => {
@@ -276,34 +314,82 @@ function useDrawLoop(ref, drawMs = 3400, holdMs = 1500, fadeMs = 450, threshold 
         frame = null;
         return;
       }
-      const elapsed = (now - start) % cycleMs;
-      if (elapsed <= drawMs) {
-        setAnim({ p: elapsed / drawMs, fading: false });
-      } else if (elapsed <= drawMs + holdMs) {
-        setAnim({ p: 1, fading: false });
+      const sinceStart = now - start;
+      if (sinceStart < delayMs) {
+        setAnim((prev) =>
+          prev.p === 0 && !prev.fading && prev.active
+            ? prev
+            : { p: 0, fading: false, active: true },
+        );
       } else {
-        setAnim({ p: 1, fading: true });
+        const elapsed = (sinceStart - delayMs) % cycleMs;
+        if (elapsed <= drawMs) {
+          setAnim({ p: elapsed / drawMs, fading: false, active: true });
+        } else if (elapsed <= drawMs + holdMs) {
+          setAnim({ p: 1, fading: false, active: true });
+        } else {
+          setAnim({ p: 1, fading: true, active: true });
+        }
       }
       frame = requestAnimationFrame(tick);
     };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (resetOffscreen) {
+          if (entry.isIntersecting) {
+            inView = true;
+            if (frame === null) {
+              start = performance.now();
+              frame = requestAnimationFrame(tick);
+            }
+          }
+          return;
+        }
         inView = entry.isIntersecting;
         if (inView && frame === null) {
           start = performance.now();
           frame = requestAnimationFrame(tick);
         }
       },
-      { threshold },
+      { threshold: observerThreshold, rootMargin: observerRootMargin },
     );
 
     observer.observe(el);
+
+    let resetObserver = null;
+    if (resetOffscreen) {
+      resetObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) {
+            inView = false;
+            if (frame !== null) {
+              cancelAnimationFrame(frame);
+              frame = null;
+            }
+            setAnim({ p: 0, fading: false, active: false });
+          }
+        },
+        { threshold: 0, rootMargin: "0px" },
+      );
+      resetObserver.observe(el);
+    }
+
     return () => {
       observer.disconnect();
+      if (resetObserver) resetObserver.disconnect();
       if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [ref, drawMs, holdMs, fadeMs, threshold]);
+  }, [
+    ref,
+    drawMs,
+    holdMs,
+    fadeMs,
+    observerThreshold,
+    observerRootMargin,
+    resetOffscreen,
+    delayMs,
+  ]);
 
   return anim;
 }
@@ -314,7 +400,14 @@ function ShiftDiagram({ before, after }) {
   const rightRef = useRef(null);
   const badgeRef = useRef(null);
   const [geom, setGeom] = useState(null);
-  const anim = useDrawLoop(gridRef, 3400, 1500, 450, 0.2);
+  const anim = useDrawLoop(
+    gridRef,
+    5800,
+    1800,
+    850,
+    { threshold: 0, rootMargin: "0px 0px -35% 0px", resetOffscreen: true },
+    2200,
+  );
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -329,23 +422,22 @@ function ShiftDiagram({ before, after }) {
         return;
       }
 
-      const gr = grid.getBoundingClientRect();
-      const br = badge.getBoundingClientRect();
+      const b = boxRelativeTo(badge, grid);
       const leftCards = Array.from(leftList.children).map((el) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.right - gr.left, y: r.top - gr.top + r.height / 2 };
+        const box = boxRelativeTo(el, grid);
+        return { x: box.right, y: box.cy };
       });
       const rightCards = Array.from(rightList.children).map((el) => {
-        const r = el.getBoundingClientRect();
-        return { x: r.left - gr.left, y: r.top - gr.top + r.height / 2 };
+        const box = boxRelativeTo(el, grid);
+        return { x: box.left, y: box.cy };
       });
 
       setGeom({
-        width: gr.width,
-        height: gr.height,
-        hubLeft: br.left - gr.left,
-        hubRight: br.right - gr.left,
-        cy: br.top - gr.top + br.height / 2,
+        width: grid.clientWidth,
+        height: grid.clientHeight,
+        hubLeft: b.left,
+        hubRight: b.right,
+        cy: b.cy,
         leftCards,
         rightCards,
       });
@@ -365,10 +457,13 @@ function ShiftDiagram({ before, after }) {
     Math.min(1, Math.max(0, (anim.p - from) / (to - from)));
 
   return (
-    <div ref={gridRef} className={styles.shift}>
-      <ul ref={leftRef} className={styles.shiftList}>
-        {before.map((item) => (
-          <ShiftCard key={item.title} item={item} tone="before" />
+    <div
+      ref={gridRef}
+      className={cx(styles.shift, anim.active && styles.shiftVisible)}
+    >
+      <ul ref={leftRef} className={cx(styles.shiftList, styles.shiftListBefore)}>
+        {before.map((item, i) => (
+          <ShiftCard key={item.title} item={item} tone="before" index={i} />
         ))}
       </ul>
 
@@ -378,10 +473,22 @@ function ShiftDiagram({ before, after }) {
         </span>
       </div>
 
-      <ul ref={rightRef} className={styles.shiftList}>
-        {after.map((item) => (
-          <ShiftCard key={item.title} item={item} tone="after" />
-        ))}
+      <ul ref={rightRef} className={cx(styles.shiftList, styles.shiftListAfter)}>
+        {after.map((item, i) => {
+          const count = after.length;
+          const slot = 1 / count;
+          const pRight = seg(i * slot + slot * 0.45, (i + 1) * slot);
+          const highlighted = Boolean(geom) && !anim.fading && pRight >= 0.88;
+          return (
+            <ShiftCard
+              key={item.title}
+              item={item}
+              tone="after"
+              index={i}
+              highlighted={highlighted}
+            />
+          );
+        })}
       </ul>
 
       {geom && (
@@ -464,7 +571,14 @@ function ShiftDiagram({ before, after }) {
 function ApproachDiagram({ steps }) {
   const listRef = useRef(null);
   const [connectors, setConnectors] = useState(null);
-  const anim = useDrawLoop(listRef, 3600, 1500, 450, 0.12);
+  const anim = useDrawLoop(
+    listRef,
+    4800,
+    1500,
+    550,
+    { threshold: 0, rootMargin: "0px 0px -30% 0px", resetOffscreen: true },
+    380,
+  );
 
   useEffect(() => {
     const list = listRef.current;
@@ -476,10 +590,19 @@ function ApproachDiagram({ steps }) {
         return;
       }
 
-      const lr = list.getBoundingClientRect();
       const cards = Array.from(list.children)
         .filter((el) => el.tagName === "LI")
-        .map((el) => el.getBoundingClientRect());
+        .map((el) => {
+          const box = boxRelativeTo(el, list);
+          return {
+            left: box.left,
+            right: box.right,
+            top: box.top,
+            bottom: box.top + el.offsetHeight,
+            width: el.offsetWidth,
+            height: el.offsetHeight,
+          };
+        });
 
       const paths = [];
       for (let i = 0; i < cards.length - 1; i += 1) {
@@ -487,13 +610,11 @@ function ApproachDiagram({ steps }) {
         const next = cards[i + 1];
         const fromLeft = i % 2 === 0;
         const startX = fromLeft
-          ? cur.left - lr.left + cur.width * 0.84
-          : cur.left - lr.left + cur.width * 0.16;
-        const startY = cur.bottom - lr.top + 16;
-        const endY = next.top - lr.top + next.height / 2;
-        const endX = fromLeft
-          ? next.left - lr.left - 24
-          : next.right - lr.left + 24;
+          ? cur.left + cur.width * 0.84
+          : cur.left + cur.width * 0.16;
+        const startY = cur.bottom + 16;
+        const endY = next.top + next.height / 2;
+        const endX = fromLeft ? next.left - 24 : next.right + 24;
         const r = 18;
         const dirX = endX > startX ? 1 : -1;
         const d = `M ${startX} ${startY} V ${endY - r} Q ${startX} ${endY} ${startX + dirX * r} ${endY} H ${endX}`;
@@ -501,8 +622,8 @@ function ApproachDiagram({ steps }) {
       }
 
       setConnectors({
-        width: lr.width,
-        height: lr.height,
+        width: list.clientWidth,
+        height: list.clientHeight,
         paths,
       });
     };
@@ -520,17 +641,34 @@ function ApproachDiagram({ steps }) {
   const seg = (from, to) =>
     Math.min(1, Math.max(0, (anim.p - from) / (to - from)));
 
+  const slot = steps.length > 1 ? 1 / (steps.length - 1) : 1;
+
   return (
     <div className={styles.approachWrap}>
       <ol ref={listRef} className={styles.approach}>
-        {steps.map((step, index) => (
-          <li
-            key={step.number}
-            className={cx(
-              styles.approachStep,
-              index % 2 === 1 && styles.approachStepRight,
-            )}
-          >
+        {steps.map((step, index) => {
+          const prevArrow =
+            index > 0 ? seg((index - 1) * slot, index * slot) : 0;
+          const shown = connectors
+            ? anim.active && !anim.fading && (index === 0 || prevArrow >= 0.72)
+            : anim.active;
+          const highlighted =
+            Boolean(connectors) && !anim.fading && prevArrow >= 0.88;
+          return (
+            <li
+              key={step.number}
+              className={cx(
+                styles.approachStep,
+                index % 2 === 1 && styles.approachStepRight,
+                shown && styles.approachStepShown,
+                highlighted && styles.approachStepHit,
+              )}
+              style={
+                !connectors
+                  ? { "--approach-delay": `${index * 110}ms` }
+                  : undefined
+              }
+            >
             <span className={styles.approachIcon}>
               <img
                 src={
@@ -546,7 +684,8 @@ function ApproachDiagram({ steps }) {
               <p className={styles.approachBody}>{step.body}</p>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       {connectors && (
@@ -626,12 +765,28 @@ export default function CaseStudyDetailPage() {
     <>
       <section className={styles.detailHero}>
         <Container className={styles.detailHeroInner}>
-          <div className={styles.detailHead}>
+          <AnimatedContent
+            key={`hero-head-${slug}`}
+            distance={44}
+            duration={0.8}
+            stagger={0.1}
+            threshold={0.05}
+            className={styles.detailHead}
+          >
             <h1 className={styles.detailTitle}>{study.title}</h1>
             <p className={styles.detailIntro}>{study.intro}</p>
-          </div>
+          </AnimatedContent>
 
-          <dl className={styles.meta}>
+          <AnimatedContent
+            key={`hero-meta-${slug}`}
+            as="dl"
+            distance={36}
+            duration={0.75}
+            delay={0.16}
+            stagger={0.1}
+            threshold={0.05}
+            className={styles.meta}
+          >
             {meta.map((item) => (
               <div key={item.label} className={styles.metaItem}>
                 <span className={styles.metaIcon}>
@@ -643,7 +798,7 @@ export default function CaseStudyDetailPage() {
                 </div>
               </div>
             ))}
-          </dl>
+          </AnimatedContent>
         </Container>
       </section>
 
@@ -691,7 +846,7 @@ export default function CaseStudyDetailPage() {
         </Container>
       </section>
 
-      <section className={styles.section}>
+      <section className={cx(styles.section, styles.approachSection)}>
         <Container className={styles.stack}>
           <SectionHeading
             title={study.approach.title}

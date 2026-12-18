@@ -5,7 +5,7 @@
 }
 
 .hero.hero {
-  padding-block: 16px 20px;
+  padding: 16px 0 20px;
   border-end-start-radius: 36px;
   border-end-end-radius: 36px;
   box-shadow: 0 8px 28px rgba(13, 36, 75, 0.04);
@@ -22,7 +22,6 @@
     flex: 1;
     justify-content: center;
     gap: 32px;
-    padding-inline: 20px;
   }
 
   .actions > :nth-child(2) {
@@ -219,10 +218,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(229, 231, 235, 0.75);
+  border: 1px solid color-mix(in srgb, var(--chip-a) 22%, white);
   border-radius: 16px;
-  background: var(--color-white);
-  box-shadow: 0 6px 20px rgba(13, 36, 75, 0.05);
+  background: var(--chip-tint, var(--color-white));
+  /* box-shadow: 0 6px 20px color-mix(in srgb, var(--chip-a) 18%, transparent); */
   opacity: 0;
   transform: scale(0.84);
   pointer-events: none;
@@ -233,17 +232,21 @@
   transform: scale(1);
   pointer-events: auto;
   transition:
-    opacity 0.32s ease,
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 0.42s ease,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.orbitChip img {
+.orbitGlyph {
+  display: block;
   width: 28px;
   height: 28px;
+  background: linear-gradient(135deg, var(--chip-a), var(--chip-b));
+  -webkit-mask: var(--chip-icon) center / contain no-repeat;
+  mask: var(--chip-icon) center / contain no-repeat;
 }
 
-.orbitChipActive img {
-  animation: orbitIconRotate 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.orbitChipActive .orbitGlyph {
+  animation: orbitIconRotate 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes orbitIconRotate {
@@ -264,7 +267,7 @@
 @media (prefers-reduced-motion: reduce) {
   .orbitStage,
   .orbitChip,
-  .orbitChip img {
+  .orbitGlyph {
     animation: none;
     transition: none;
     opacity: 1;
@@ -411,6 +414,15 @@
   line-height: 1.3;
   color: var(--color-heading);
   white-space: nowrap;
+}
+
+/* Same highlight as before (scale + shadow). Only the text rendering is
+   tuned so the label stays crisp while it scales. */
+.flowPill {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  backface-visibility: hidden;
+  transform-origin: center;
 }
 
 .flowPill.flowNodeActive {

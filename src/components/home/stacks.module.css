@@ -19,6 +19,7 @@
 .aiDiagram {
   position: relative;
   display: flex;
+  width: 322px;
   flex-direction: column;
   align-items: center;
   gap: 23.6px;
@@ -28,7 +29,8 @@
   position: absolute;
   top: 0;
   left: 50%;
-  display: none;
+  z-index: 0;
+  display: block;
   width: 322px;
   height: 362.94px;
   transform: translateX(-50%);
@@ -40,11 +42,58 @@
   display: block;
 }
 
-.aiLine img {
+.aiLineBase {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0.18;
+}
+
+.aiFlowSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Each row draws over 0.7s (35%) and drains over 0.7s (35%) in a 2.0s
+   loop, staggered by 0.5s per row so the next row — and the next wave from
+   the first icon at 2.0s — starts before the previous flow finishes. */
+.aiFlowPath {
+  fill: none;
+  stroke-width: 1.35;
+  stroke-linecap: butt;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: aiStringFlow 2s linear infinite;
+}
+
+@keyframes aiStringFlow {
+  0% {
+    stroke-dashoffset: 1;
+    animation-timing-function: linear;
+  }
+
+  35% {
+    stroke-dashoffset: 0;
+    animation-timing-function: linear;
+  }
+
+  70%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiFlowPath {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 .aiLineFlip {
@@ -53,7 +102,9 @@
 
 .aiRoot {
   position: relative;
+  z-index: 1;
   display: flex;
+  width: 43.3px;
   height: 43.3px;
   flex-direction: column;
   align-items: center;
@@ -71,6 +122,7 @@
 
 .aiRow {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 58px;
@@ -81,18 +133,33 @@
   gap: 63px;
 }
 
-.aiNodePlain {
-  position: relative;
-  display: block;
+.aiRowThird {
+  composes: aiRow;
+  gap: 58px;
 }
 
-.aiNodePlain img {
-  width: 100%;
-  height: 100%;
+.aiRowFourth {
+  composes: aiRow;
+  gap: 78px;
+}
+
+.aiNodeBaked {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aiNodeBaked img {
+  max-width: none;
+  flex: none;
   object-fit: contain;
 }
 
 .aiNodeFramed {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -120,12 +187,10 @@
   overflow: hidden;
   padding: 64px 28px;
   border-radius: 32px;
-  background-image: linear-gradient(
-    113.95deg,
-    rgb(233, 119, 53) 1.08%,
-    rgb(244, 158, 101) 24.7%,
-    rgb(255, 188, 100) 102.06%
-  );
+  background-image: linear-gradient(113.95deg,
+      rgb(233, 119, 53) 1.08%,
+      rgb(244, 158, 101) 24.7%,
+      rgb(255, 188, 100) 102.06%);
 }
 
 .techHeading {
@@ -157,14 +222,88 @@
   object-fit: contain;
 }
 
-@media (min-width: 640px) {
-  .aiLines {
-    display: block;
+@media (max-width: 359px) {
+  .aiDiagram {
+    transform: scale(0.88);
+    transform-origin: top center;
   }
 }
 
 @media (min-width: 1024px) {
   .techPanel {
     padding-inline: 52px;
+  }
+}
+/* Figma "Home Page – Mobile (412)": 24/18 headings, 32px stack gaps and a
+   32px-radius tech panel with a 40.87px logo strip. */
+@media (max-width: 767px) {
+  section.aiSection {
+    padding: 0;
+    margin-top: 52px;
+  }
+
+  .aiInner {
+    gap: 32px;
+  }
+
+  .aiHeading {
+    max-width: none;
+    gap: 20px;
+  }
+
+  .aiHeading h2 {
+    font-size: 24px;
+    line-height: normal;
+    color: #353535;
+  }
+
+  .aiHeading p {
+    max-width: none;
+    margin-top: -4px;
+    font-size: 18px;
+    line-height: normal;
+  }
+
+  .techSection {
+    padding-block: 0;
+    margin-top: 52px;
+  }
+
+  .techPanel {
+    gap: 32px;
+    padding: 40px 20px;
+    border-radius: 32px;
+  }
+
+  .techHeading {
+    max-width: none;
+  }
+
+  .techHeading h2 {
+    font-size: 20px;
+    line-height: normal;
+  }
+
+  .techHeading p {
+    max-width: none;
+    font-size: 16px;
+    line-height: normal;
+    color: #f7f7f7;
+  }
+
+  .techMarquee {
+    --marquee-gap: 21px !important;
+  }
+
+  .techLogo {
+    width: 40.87px;
+    height: 40.87px;
+    padding: 7.66px;
+    border-radius: 6.81px;
+  }
+
+  .techLogo img {
+    width: 25.55px;
+    height: 25.55px;
   }
 }
