@@ -38,23 +38,23 @@ export function Impact() {
 
 const reasons = [
   {
-    title: "Clear & Structured Project Roadmap",
-    body: "Every project starts with a clear plan. We make sure that you stay informed from the first step to final delivery.",
+    title: "Know what happens next",
+    body: "Get a defined project scope, clear milestones and regular updates from kickoff to delivery.",
     corner: "cornerBr",
   },
   {
-    title: "User Centered Business Solutions",
-    body: "We design around your users and their needs. Every experience is made simple, intuitive, clear and engaging.",
+    title: "Design for the people who use it",
+    body: "Make it easier for customers to find information, send an enquiry or complete a purchase.",
     corner: "cornerBl",
   },
   {
-    title: "Performance Focussed Solutions",
-    body: "We build for performance and real results. Every solution is optimized to create lasting business value.",
+    title: "Build around your goals",
+    body: "Tell us where customers or staff get stuck. We’ll use that to decide what to design, build or improve first.",
     corner: "cornerTr",
   },
   {
-    title: "Flexible Customer Engagement",
-    body: "High-quality technology made accessible to startups and growing businesses, not just enterprises with big budgets.",
+    title: "Start with the scope you need",
+    body: "Begin with a single service or bring design, development and marketing into one project.",
     corner: "cornerTl",
   },
 ];

@@ -112,7 +112,7 @@ export function Services() {
                       <p className={styles.body}>{service.description}</p>
                     </div>
                     <DarkButton to={`/services/${service.slug}`}>
-                      Know More
+                       Explore service
                     </DarkButton>
                   </div>
 

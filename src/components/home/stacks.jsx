@@ -52,7 +52,7 @@ export function AiStack() {
       <Container className={styles.aiInner}>
         <SectionHeading
           eyebrow={<EyebrowPill>AI Stack</EyebrowPill>}
-          title="AI Tools That Makes our Work flow Easier"
+          title="How we use AI in our work"
           subtitle="Powered by modern technologies, creative tools, and development frameworks that turn ambitious ideas into reality."
           className={styles.aiHeading}
         />

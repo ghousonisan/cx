@@ -52,13 +52,12 @@ export function Hero() {
         <div className={styles.copy}>
           <div className={styles.headings}>
             <h1 className={styles.title}>
-              Building Digital Solutions That Move{" "}
-              <span className={styles.accent}>Business Forward</span>
+              Websites, apps and marketing built around{" "}
+              <span className={styles.accent}>your business</span>
             </h1>
             <p className={styles.subtitle}>
-              From first impression to final conversion, we build digital
-              experiences that attract attention, create engagement, and move
-              your business forward.
+             We’re Cipher MuteX, a digital team based in Tiruchirappalli. We design and build websites, apps and custom software, and help customers find you through search and digital marketing.
+
             </p>
           </div>
 

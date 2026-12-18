@@ -25,37 +25,37 @@ export const services = [
     slug: "ui-ux-and-product-design",
     title: "UI/UX and Product Design",
     description:
-      "We combine research, creativity, and usability principles to design interfaces that enhance customer satisfaction and improve interaction.",
+      "Turn complex tasks into clear screens and journeys for websites, apps and dashboards.",
   },
   {
     slug: "custom-software-solutions",
     title: "Custom Software Solutions",
     description:
-      "Custom software solutions designed to improve productivity, automate workflows, and support business growth.",
+      "Build internal tools, integrations and automation around the way your team works.",
   },
   {
     slug: "seo-and-sem",
     title: "SEO & SEM",
     description:
-      "Search optimization and marketing strategies designed to increase rankings, traffic, and conversions.",
+      "Improve how people find you in search and reach relevant customers with paid search ads.",
   },
   {
     slug: "branding-and-creative-design",
     title: "Branding and Creative Design",
     description:
-      "Data-driven digital marketing solutions designed to increase visibility, engagement, and business growth.",
+      "Create a recognisable visual identity and apply it across print, digital and social media.",
   },
   {
     slug: "web-and-app-development",
     title: "Web and App Development",
     description:
-      "Data-driven digital marketing solutions designed to increase visibility, engagement, and business growth.",
+      "Build a responsive business website, an online store, a web application or a mobile app.",
   },
   {
     slug: "digital-marketing",
     title: "Digital Marketing",
     description:
-      "Data-driven digital marketing solutions designed to increase visibility, engagement, and business growth.",
+      "Plan, run and measure campaigns across the channels your audience uses.",
   },
 ];
 

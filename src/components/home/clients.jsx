@@ -149,9 +149,13 @@ export function Clients() {
       <Container className={styles.inner}>
         <div className={styles.heading}>
           <h2 id="clients-heading" className={styles.title}>
-            Clients we Worked with
+            Selected clients and projects
           </h2>
-          <p className={styles.subtitle}>Enhancing User Experience</p>
+          <p className={styles.subtitle}>
+            Explore our work in education, retail
+            <br />
+            and local services.
+          </p>
         </div>
 
         <Marquee
