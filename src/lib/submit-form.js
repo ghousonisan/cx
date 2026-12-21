@@ -1,5 +1,3 @@
-import { site } from "./site";
-
 /**
  * Posts a form (files included) to our PHP mail handler (public/send-mail.php),
  * which the web host emails out. `kind` picks the recipient:
@@ -16,7 +14,5 @@ export async function sendForm(form, { kind = "contact", source } = {}) {
 }
 
 export function reportSendFailure() {
-  window.alert(
-    `Sorry, we couldn't send your message. Please try again, or email us at ${site.email}.`,
-  );
+  window.alert("We couldn’t submit your form. Please try again.");
 }

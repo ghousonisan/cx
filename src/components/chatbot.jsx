@@ -35,8 +35,12 @@ const reply = (text) => {
   if (/(hi|hello|hey)\b/.test(q)) {
     return "Hello! Ask me anything about CipherMuteX: our services, process or how to get started.";
   }
-  return "Thanks for your message! For anything specific, our team will be happy to help on the Contact page.";
+  return "I couldn’t find an answer. You can contact our team for help with your question.";
 };
+
+const GREETING =
+  "Hi! Ask about our services, how we work or how to get in touch.";
+const STARTER_QUESTION = "What services do you offer?";
 
 function Launcher({ onClick, ref, mascot }) {
   const mark = <img src={asset.logoHead} alt="" className={styles.symbol} />;
@@ -64,9 +68,7 @@ function Launcher({ onClick, ref, mascot }) {
 }
 
 function Chat() {
-  const [messages, setMessages] = useState([
-    { from: "bot", text: "Hi, Ask Anything About Cx" },
-  ]);
+  const [messages, setMessages] = useState([{ from: "bot", text: GREETING }]);
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
   const listRef = useRef(null);
@@ -79,9 +81,8 @@ function Chat() {
     if (node) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
   }, [messages, typing]);
 
-  const send = (event) => {
-    event.preventDefault();
-    const text = draft.trim();
+  const ask = (question) => {
+    const text = question.trim();
     if (!text || typing) return;
     setMessages((m) => [...m, { from: "user", text }]);
     setDraft("");
@@ -91,6 +92,13 @@ function Chat() {
       setMessages((m) => [...m, { from: "bot", text: reply(text) }]);
     }, 900);
   };
+
+  const send = (event) => {
+    event.preventDefault();
+    ask(draft);
+  };
+
+  const showStarter = messages.length === 1;
 
   return (
     <div key="chat" className={styles.chat}>
@@ -107,6 +115,15 @@ function Chat() {
             </div>
           ),
         )}
+        {showStarter ? (
+          <button
+            type="button"
+            onClick={() => ask(STARTER_QUESTION)}
+            className={styles.starter}
+          >
+            {STARTER_QUESTION}
+          </button>
+        ) : null}
         {typing ? (
           <div className={styles.botRow}>
             <img src="/figma/chat/avatar.png" alt="" className={styles.avatar} />
@@ -121,7 +138,7 @@ function Chat() {
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Enter Your Message"
+          placeholder="Type your message"
           aria-label="Your message"
           className={styles.input}
         />
@@ -223,15 +240,15 @@ export function Chatbot() {
           ref={panelRef}
           tabIndex={-1}
           className={`${styles.panel} ${closing ? styles.panelOut : ""}`}
-          aria-label="CipherMuteX assistant"
+          aria-label="Cipher MuteX assistant"
         >
           {started ? (
             <Chat />
           ) : (
             <div key="welcome" className={styles.welcome}>
               <div className={styles.greeting}>
-                <p className={styles.name}>CipherMutex</p>
-                <p className={styles.sub}>Welcome, How Can I help you with ?</p>
+                <p className={styles.name}>Cipher MuteX assistant</p>
+                <p className={styles.sub}>{GREETING}</p>
               </div>
               <div className={styles.botWrap}>
                 <img src="/figma/chat/shadow.svg" alt="" className={styles.botShadow} />
@@ -242,7 +259,7 @@ export function Chatbot() {
                 onClick={() => setStarted(true)}
                 className={styles.start}
               >
-                Start Asking
+                Start chat
                 <img src={asset.arrowRight02} alt="" />
               </button>
             </div>

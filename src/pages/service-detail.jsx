@@ -6,6 +6,7 @@ import { cx } from "@/lib/cx";
 import { serviceContent, serviceFaqs } from "@/lib/services-content";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { useStartProject } from "@/lib/start-project";
+import { useInView } from "@/lib/use-in-view";
 import { Container, PrimaryButton, SectionHeading } from "@/components/ui";
 import { BenefitCards } from "@/components/benefit-cards";
 import { CtaPanel } from "@/components/cta-panel";
@@ -18,57 +19,6 @@ const WORKFLOW_SCROLL_RATIO = 1.5;
 
 const WORKFLOW_PINNED =
   "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
-
-function useInView(options = 0.2) {
-  const observerOptions =
-    typeof options === "number" ? { threshold: options } : options;
-  const {
-    threshold = 0,
-    rootMargin = "0px",
-    once = true,
-    resetRef,
-  } = observerOptions;
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    const triggerObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          if (once) triggerObserver.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    triggerObserver.observe(el);
-
-    if (once) {
-      return () => triggerObserver.disconnect();
-    }
-
-    const resetTarget = resetRef?.current ?? el;
-    const resetObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          setVisible(false);
-        }
-      },
-      { threshold: 0, rootMargin: "0px" },
-    );
-    resetObserver.observe(resetTarget);
-
-    return () => {
-      triggerObserver.disconnect();
-      resetObserver.disconnect();
-    };
-  }, [threshold, rootMargin, once, resetRef]);
-
-  return [ref, visible];
-}
 
 /**
  * "Our ... Work Flow". On desktop the section pins under the header: the
@@ -300,6 +250,57 @@ function ToolRow({ tools, start, second }) {
   );
 }
 
+function MetricsSection({ impact }) {
+  const [sectionRef, visible] = useInView({
+    threshold: 0,
+    rootMargin: "0px 0px -50% 0px",
+    once: false,
+  });
+
+  return (
+    <section
+      ref={sectionRef}
+      className={cx(styles.section, styles.metricsSection)}
+    >
+      <Container className={cx(styles.stack, styles.impactStack)}>
+        <SectionHeading
+          title={impact.title}
+          subtitle={impact.subtitle}
+          className={styles.impactHeading}
+        />
+        <dl
+          className={cx(
+            styles.metrics,
+            visible && styles.metricsVisible,
+          )}
+        >
+          {impact.metrics.map((metric, index) => {
+            const isLeft = index < impact.metrics.length / 2;
+            const isOuter =
+              index === 0 || index === impact.metrics.length - 1;
+            return (
+              <div
+                key={metric.label}
+                className={cx(
+                  styles.metricItem,
+                  isLeft ? styles.metricLeft : styles.metricRight,
+                )}
+                style={{ transitionDelay: isOuter ? "250ms" : "0ms" }}
+              >
+                <dt className="srOnly">{metric.label}</dt>
+                <dd className={styles.metric}>
+                  <span className={styles.metricValue}>{metric.value}</span>
+                  <span className={styles.metricLabel}>{metric.label}</span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
 function FaqSection({ items }) {
   const [sectionRef, visible] = useInView({
     threshold: 0,
@@ -326,11 +327,6 @@ function FaqSection({ items }) {
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const { openModal } = useStartProject();
-  const [metricsSectionRef, metricsVisible] = useInView({
-    threshold: 0,
-    rootMargin: "0px 0px -50% 0px",
-    once: false,
-  });
   const content = serviceContent[slug];
 
   usePageMeta(content?.eyebrow, content?.intro);
@@ -373,7 +369,7 @@ export default function ServiceDetailPage() {
                     {content.headline}
                     {content.headlineAccent ? (
                       <>
-                        {" "}
+                        {content.headlineBreak ? <br /> : " "}
                         <span
                           className={styles.detailAccent}
                           style={
@@ -444,47 +440,7 @@ export default function ServiceDetailPage() {
         </Container>
       </section>
 
-      <section
-        key={`metrics-${slug}`}
-        ref={metricsSectionRef}
-        className={cx(styles.section, styles.metricsSection)}
-      >
-        <Container className={cx(styles.stack, styles.impactStack)}>
-          <SectionHeading
-            title={content.impact.title}
-            subtitle={content.impact.subtitle}
-            className={styles.impactHeading}
-          />
-          <dl
-            className={cx(
-              styles.metrics,
-              metricsVisible && styles.metricsVisible,
-            )}
-          >
-            {content.impact.metrics.map((metric, index) => {
-              const isLeft = index < content.impact.metrics.length / 2;
-              const isOuter =
-                index === 0 || index === content.impact.metrics.length - 1;
-              return (
-                <div
-                  key={metric.label}
-                  className={cx(
-                    styles.metricItem,
-                    isLeft ? styles.metricLeft : styles.metricRight,
-                  )}
-                  style={{ transitionDelay: isOuter ? "250ms" : "0ms" }}
-                >
-                  <dt className="srOnly">{metric.label}</dt>
-                  <dd className={styles.metric}>
-                    <span className={styles.metricValue}>{metric.value}</span>
-                    <span className={styles.metricLabel}>{metric.label}</span>
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-        </Container>
-      </section>
+      <MetricsSection key={`metrics-${slug}`} impact={content.impact} />
 
       <WorkflowSection key={`wf-${slug}`} workflow={content.workflow} />
 
@@ -517,9 +473,15 @@ export default function ServiceDetailPage() {
         </Container>
       </section>
 
-      <FaqSection key={`faq-${slug}`} items={serviceFaqs} />
+      <FaqSection key={`faq-${slug}`} items={content.faqs ?? serviceFaqs} />
 
-      <CtaPanel compact title={content.cta.title} body={content.cta.body} />
+      <CtaPanel
+        compact
+        title={content.cta.title}
+        body={content.cta.body}
+        action={content.cta.action}
+        onAction={openModal}
+      />
     </>
   );
 }

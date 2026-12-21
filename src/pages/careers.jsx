@@ -12,6 +12,9 @@ import styles from "./careers.module.css";
 
 export default function CareersPage() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const openCategories = jobCategories.filter(
+    (category) => category.jobs.length > 0,
+  );
 
   usePageMeta(
     "Careers",
@@ -30,23 +33,30 @@ export default function CareersPage() {
         >
           <div className={styles.heroCopy}>
             <h1 className={styles.title}>
-              Ready to Build{" "}
-              <span className={styles.accent}>Something Great?</span>
+              Work with us at{" "}
+              <span className={styles.accent}>Cipher MuteX</span>
             </h1>
             <p className={styles.subtitle}>
-              Find a role that fits your skills and take the next step in your
-              career.
+              Explore opportunities in design, development and digital
+              marketing. We’re based in Tiruchirappalli and work on websites,
+              apps, software and campaigns for businesses.
             </p>
           </div>
           <PrimaryButton to="/careers#open-positions">
-            See Open Positions
+            View open roles
           </PrimaryButton>
         </AnimatedContent>
       </section>
 
       <section id="open-positions" className={styles.section}>
         <div className={styles.categories}>
-          {jobCategories.map((category) => (
+          {openCategories.length === 0 ? (
+            <p className={styles.emptyState}>
+              There are no open roles at the moment. You can still share your
+              résumé for future opportunities.
+            </p>
+          ) : null}
+          {openCategories.map((category) => (
             <div key={category.slug} className={styles.category}>
               <AnimatedContent
                 distance={40}
@@ -83,7 +93,7 @@ export default function CareersPage() {
                         <span className={styles.jobType}>{job.type}</span>
                       </span>
                       <span className={styles.applyLink}>
-                        Apply Now
+                        View role
                         <img src={asset.arrowRight3} alt="" />
                       </span>
                     </Link>
@@ -96,9 +106,9 @@ export default function CareersPage() {
       </section>
 
       <CtaPanel
-        title="Can't Find the Role You're Looking For ?"
-        body="We're always looking for talented people. Send us your resume and we'll reach out when the right opportunity opens up."
-        action="Send us your Resume"
+        title="Interested in working with us?"
+        body="Share your résumé and tell us what kind of work you’re looking for. Add a portfolio or work sample if it helps show what you do."
+        action="Send your resume"
         onAction={() => setResumeOpen(true)}
       />
 

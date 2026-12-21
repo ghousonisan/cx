@@ -39,8 +39,8 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
     <SuccessPopup
       onDone={closePopup}
       compact
-      title="Application Received!"
-      text="We'll be in touch if you're shortlisted."
+      title="Application received"
+      text="Thank you for applying. We’ll contact you if you’re shortlisted."
       icon={<FileCheckIcon />}
     />
   ) : null;
@@ -67,39 +67,41 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
           .finally(() => setPending(false));
       }}
     >
-      <p className={cx(styles.title, styles.titleMedium)}>Submit Form</p>
+      <p className={cx(styles.title, styles.titleMedium)}>
+        {askRole ? "Send your résumé" : "Apply for this role"}
+      </p>
       {askRole ? null : <input type="hidden" name="role" value={role} />}
 
       <div className={styles.fields}>
-        <Field label="Your Name" htmlFor={`${id}-name`}>
+        <Field label="Full name" htmlFor={`${id}-name`}>
           <input
             id={`${id}-name`}
             name="name"
             data-rule="text"
             data-label="Name"
             autoComplete="name"
-            placeholder="Name"
+            placeholder="Full name"
             className={styles.input}
             {...fieldProps("name")}
           />
           <FieldError name="name" errors={errors} />
         </Field>
 
-        <Field label="Email Address" htmlFor={`${id}-email`}>
+        <Field label="Email address" htmlFor={`${id}-email`}>
           <input
             id={`${id}-email`}
             name="email"
             type="email"
             data-rule="email"
             autoComplete="email"
-            placeholder="Email Address"
+            placeholder="Email address"
             className={styles.input}
             {...fieldProps("email")}
           />
           <FieldError name="email" errors={errors} />
         </Field>
 
-        <Field label="Mobile Number" htmlFor={`${id}-phone`}>
+        <Field label="Mobile number" htmlFor={`${id}-phone`}>
           <input
             id={`${id}-phone`}
             name="phone"
@@ -113,13 +115,13 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
 
         {askRole ? (
           <>
-            <Field label="Job Applying For" htmlFor={`${id}-role`}>
+            <Field label="Role you’re interested in" htmlFor={`${id}-role`}>
               <input
                 id={`${id}-role`}
                 name="role"
                 data-rule="text"
-                data-label="Job title"
-                placeholder="Job Title"
+                data-label="role"
+                placeholder="Role"
                 className={styles.input}
                 {...fieldProps("role")}
               />
@@ -129,7 +131,7 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
           </>
         ) : (
           <>
-            <Field label="Portfolio Website Link" htmlFor={`${id}-portfolio`}>
+            <Field label="Portfolio URL (optional)" htmlFor={`${id}-portfolio`}>
               <input
                 id={`${id}-portfolio`}
                 name="portfolio"
@@ -137,7 +139,7 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
                 data-rule="url"
                 data-optional="true"
                 data-label="Portfolio link"
-                placeholder="Portfolio Link"
+                placeholder="Portfolio URL"
                 className={styles.input}
                 {...fieldProps("portfolio")}
               />
@@ -147,13 +149,13 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
           </>
         )}
 
-        <Field label="Upload Your Resume" htmlFor={`${id}-resume`}>
+        <Field label="Résumé" htmlFor={`${id}-resume`}>
           <label
             htmlFor={`${id}-resume`}
             className={cx(styles.fileLabel, fileName && styles.fileChosen)}
           >
             <img src={asset.upload01} alt="" className={styles.fileIcon} />
-            <span>{fileName ?? "Upload Your Resume"}</span>
+            <span>{fileName ?? "Choose file"}</span>
             <input
               id={`${id}-resume`}
               name="resume"
@@ -172,12 +174,26 @@ export function ApplicationForm({ role, askRole = false, onDone, onSubmitted }) 
         </Field>
       </div>
 
-      <p className={styles.consent}>
-        “I agree to be contacted by the CX team regarding my inquiry.”
-      </p>
+      <div className={styles.consent}>
+        <label className={styles.consentCheck} htmlFor={`${id}-consent`}>
+          <input
+            id={`${id}-consent`}
+            type="checkbox"
+            name="consent"
+            data-rule="checkbox"
+            data-label="the consent"
+            className={styles.checkbox}
+            {...fieldProps("consent")}
+          />
+          <span>
+            I agree that Cipher MuteX may contact me about this application.
+          </span>
+        </label>
+        <FieldError name="consent" errors={errors} />
+      </div>
 
       <button type="submit" disabled={pending} className={styles.submit}>
-        {pending ? "Sending…" : "Submit Form"}
+        {pending ? "Sending…" : "Submit application"}
         <img src={asset.arrowRight02} alt="" className={styles.submitIcon} />
       </button>
     </form>

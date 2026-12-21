@@ -5,6 +5,7 @@ import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
 import { caseStudyBySlug, metaIcons } from "@/lib/case-studies-content";
 import { usePageMeta } from "@/lib/use-page-meta";
+import { useStartProject } from "@/lib/start-project";
 import { Container, SectionHeading } from "@/components/ui";
 import AnimatedContent from "@/components/animated-content";
 import { CtaPanel } from "@/components/cta-panel";
@@ -749,6 +750,7 @@ function ApproachDiagram({ steps }) {
 
 export default function CaseStudyDetailPage() {
   const { slug } = useParams();
+  const { openModal } = useStartProject();
   const study = caseStudyBySlug(slug);
 
   usePageMeta(study?.meta.client, study?.intro);
@@ -879,7 +881,12 @@ export default function CaseStudyDetailPage() {
         </Container>
       </section>
 
-      <CtaPanel title={study.cta.title} body={study.cta.body} />
+      <CtaPanel
+        title={study.cta.title}
+        body={study.cta.body}
+        action={study.cta.action}
+        onAction={openModal}
+      />
     </>
   );
 }

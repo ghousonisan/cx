@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { asset } from "@/lib/assets";
 import { primaryNav, site } from "@/lib/site";
+import { useStartProject } from "@/lib/start-project";
 import { useScrollLock } from "@/lib/use-scroll-lock";
 import { BrandLockup } from "./brand";
 import { DarkButton } from "./ui";
@@ -161,6 +162,7 @@ const megaMeta = {
 
 export function Header() {
   const { pathname } = useLocation();
+  const { openModal } = useStartProject();
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileSub, setMobileSub] = useState(null);
@@ -380,8 +382,8 @@ export function Header() {
           </nav>
 
           <div className={styles.desktopCta}>
-            <DarkButton to="/contact" withArrow className={styles.contactBtn}>
-              Contact Us
+            <DarkButton onClick={openModal} withArrow className={styles.contactBtn}>
+              Start a project
             </DarkButton>
           </div>
 
@@ -481,8 +483,15 @@ export function Header() {
                 );
               })}
             </ul>
-            <DarkButton to="/contact" withArrow className={styles.mobileCta}>
-              Contact Us
+            <DarkButton
+              onClick={() => {
+                setOpen(false);
+                openModal();
+              }}
+              withArrow
+              className={styles.mobileCta}
+            >
+              Start a project
             </DarkButton>
           </nav>
         ) : null}

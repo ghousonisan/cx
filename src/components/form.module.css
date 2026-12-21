@@ -100,6 +100,63 @@
   composes: input;
   appearance: none;
   padding-right: 40px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selectPlaceholder {
+  color: #a0a0a0;
+}
+
+/* Kept in the form for validation (`form.elements`, data-rule), never shown:
+   the visible control below is the button + listbox pair. */
+.selectHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.selectList {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 260px;
+  margin: 0;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--color-grey-1);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 12px 40px rgba(15, 23, 41, 0.12);
+  list-style: none;
+}
+
+.selectOption {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-heading);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.selectOption:hover {
+  background: rgba(0, 111, 247, 0.08);
+  color: var(--color-blue);
+}
+
+.selectOptionActive {
+  background: rgba(0, 111, 247, 0.12);
+  color: var(--color-blue);
+  font-weight: 600;
 }
 
 .selectIcon {
@@ -110,6 +167,11 @@
   height: 16px;
   transform: translateY(-50%) rotate(180deg);
   pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.selectIconOpen {
+  transform: translateY(-50%) rotate(0deg);
 }
 
 .labelSmall {
@@ -163,6 +225,42 @@
   text-decoration: underline;
 }
 
+.consentCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.consentText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  accent-color: var(--color-grey-2);
+  cursor: not-allowed;
+}
+
+.consentCheck:has(.checkbox:disabled) {
+  cursor: not-allowed;
+}
+
+.checkbox[aria-invalid="true"] {
+  outline: 1px solid #d92d20;
+  outline-offset: 2px;
+}
+
 /* The design's Primary CTA Button; its Variant2 hover (spread gap, white ring,
    soft shadow) comes with it. */
 .submit {
@@ -171,8 +269,14 @@
 }
 
 .submit:disabled {
-  opacity: 0.6;
+  background: var(--color-grey-2);
+  color: var(--color-white);
   cursor: default;
+}
+
+.submit:disabled:hover {
+  gap: 8px;
+  box-shadow: none;
 }
 
 .submitIcon {

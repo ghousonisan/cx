@@ -24,7 +24,7 @@ const details = [
     icon: asset.location01,
     label: "Address",
     value:
-      "1st Floor, JC Tower, Karur Bypass Rd, Annamalai Nagar, Tiruchirappalli - 620018.",
+      "1st Floor, JC Tower, Karur Bypass Road, Annamalai Nagar, Tiruchirappalli, Tamil Nadu 620018",
   },
 ];
 
@@ -47,10 +47,9 @@ export default function ContactPage() {
               threshold={0.05}
               className={styles.headings}
             >
-              <h1 className={styles.title}>Let’s Build Something Great</h1>
+              <h1 className={styles.title}>Tell us what you’re working on</h1>
               <p className={styles.subtitle}>
-                Let’s work together to transform your vision into innovative
-                digital experiences that make a lasting impact.
+               Share a few details about your business and the help you need. We can discuss a new project, an existing website or app, or a workflow you want to improve.
               </p>
             </AnimatedContent>
 
@@ -98,9 +97,9 @@ export default function ContactPage() {
       <CtaPanel
         compact
         topGap={40}
-        title="Wanna Schedule a Meet"
-        body="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
-        action="Book a Call"
+        title="Prefer to speak with us?"
+        body="Request a call to discuss your goals and ask questions about the project."
+        action="Request a call"
         onAction={openScheduleCall}
       />
     </>

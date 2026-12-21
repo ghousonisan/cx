@@ -49,7 +49,7 @@ export function Footer() {
         <div className={styles.directory}>
           <div className={styles.group}>
             <div className={styles.group}>
-              <h3 className={styles.contactHeading}>Get in Touch with Us</h3>
+              <h3 className={styles.contactHeading}>Get in touch</h3>
               <div className={styles.contactLines}>
                 <a href={`mailto:${site.email}`} className={styles.email}>
                   {site.email}
@@ -84,10 +84,8 @@ export function Footer() {
           </div>
 
           <FooterLinkList heading="Company" links={footerNav.company} />
-          {/* TEMPORARILY HIDDEN - remove this comment wrapper to show Case Studies again.
-          <FooterLinkList heading="Case Studies" links={footerNav.caseStudies} />
-          */}
           <FooterLinkList heading="Services" links={footerNav.services} />
+          <FooterLinkList heading="Case Studies" links={footerNav.caseStudies} />
         </div>
 
         <div className={styles.legal}>

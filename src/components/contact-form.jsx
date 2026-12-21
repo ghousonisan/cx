@@ -4,9 +4,14 @@ import { Link } from "react-router-dom";
 
 import { asset } from "@/lib/assets";
 import { services } from "@/lib/site";
-import { FieldError, phoneInputProps, useFormValidation } from "./form-validation";
+import { FieldError, SelectField, phoneInputProps, useFormValidation } from "./form-validation";
 import styles from "./form.module.css";
 import { SuccessPopup } from "./success-popup";
+
+const serviceOptions = [
+  ...services.map((service) => ({ value: service.slug, label: service.title })),
+  { value: "not-sure", label: "I’m not sure yet" },
+];
 
 function Field({ label, htmlFor, children }) {
   return (
@@ -27,7 +32,8 @@ export function ContactForm() {
   const id = useId();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
-  const { errors, formProps, validateAll, fieldProps } = useFormValidation();
+  const { errors, isValid, fieldsReady, formProps, validateAll, fieldProps } =
+    useFormValidation();
   const formRef = useRef(null);
 
   const closePopup = () => {
@@ -134,7 +140,7 @@ export function ContactForm() {
             id={`${id}-phone`}
             name="phone"
             {...phoneInputProps}
-            placeholder="+91 - "
+            placeholder="Enter the mobile number "
             className={styles.input}
             {...fieldProps("phone")}
           />
@@ -142,27 +148,14 @@ export function ContactForm() {
         </Field>
 
         <Field label="Service Looking for" htmlFor={`${id}-service`}>
-          <div className={styles.selectWrap}>
-            <select
-              id={`${id}-service`}
-              name="service"
-              defaultValue=""
-              data-rule="select"
-              data-label="a service"
-              className={styles.select}
-              {...fieldProps("service")}
-            >
-              <option value="" disabled>
-                Select Service
-              </option>
-              {services.map((service) => (
-                <option key={service.slug} value={service.slug}>
-                  {service.title}
-                </option>
-              ))}
-            </select>
-            <img src={asset.arrowUp01} alt="" className={styles.selectIcon} />
-          </div>
+          <SelectField
+            id={`${id}-service`}
+            name="service"
+            label="a service"
+            placeholder="Select Service"
+            options={serviceOptions}
+            fieldProps={fieldProps("service")}
+          />
           <FieldError name="service" errors={errors} />
         </Field>
 
@@ -180,14 +173,33 @@ export function ContactForm() {
       </div>
 
       <div className={styles.consent}>
-        <p>“I agree to be contacted by the CX team regarding my inquiry.”</p>
-        <p>
-          Visit our <Link to="/privacy-policy">Privacy Policy</Link> to
-          understand how we manage the information you provide.
-        </p>
+        <label className={styles.consentCheck} htmlFor={`${id}-consent`}>
+          <input
+            id={`${id}-consent`}
+            type="checkbox"
+            name="consent"
+            data-rule="checkbox"
+            data-label="the consent"
+            disabled={!fieldsReady}
+            className={styles.checkbox}
+            {...fieldProps("consent")}
+          />
+          <span className={styles.consentText}>
+            <p>I agree that Cipher MuteX may contact me about my enquiry.</p>
+            <p>
+              Read our <Link to="/privacy-policy">Privacy Policy</Link> to
+              learn how we handle your information.
+            </p>
+          </span>
+        </label>
+        <FieldError name="consent" errors={errors} />
       </div>
 
-      <button type="submit" disabled={pending} className={styles.submit}>
+      <button
+        type="submit"
+        disabled={pending || !isValid}
+        className={styles.submit}
+      >
         {pending ? "Sending…" : "Submit Enquiry"}
         <img src={asset.arrowRight02} alt="" className={styles.submitIcon} />
       </button>

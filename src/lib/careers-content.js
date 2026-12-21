@@ -4,8 +4,7 @@ export const jobCategories = [
   {
     slug: "design",
     name: "Design",
-    blurb:
-      "Join our creative team and design work that makes brands stand out.",
+    blurb: "Turn business needs into clear interfaces and visual assets.",
     jobs: [
       {
         slug: "ui-ux-design-intern",
@@ -31,7 +30,7 @@ export const jobCategories = [
       },
       {
         slug: "graphic-designer-intern",
-        title: "Graphic Designer Intern",
+        title: "Graphic Design Intern",
         type: "Internship with a full-time opportunity",
         experience: "0 - 1 Years",
         workMode: "Onsite",
@@ -56,33 +55,27 @@ export const jobCategories = [
     slug: "development",
     name: "Development",
     blurb:
-      "Write clean code, solve real problems and grow with every project.",
+      "Build and maintain websites, apps and tools that clients use every day.",
     jobs: [
       {
         slug: "senior-full-stack-developer",
         title: "Senior Full Stack Developer",
-        type: "Full-time opportunity",
+        type: "Full-time",
         experience: "2 Years",
-        workMode: "Onsite",
+        workMode: "On-site in Tiruchirappalli",
         overview:
-          "Build and ship full-stack features for client products, from the interface through to the API and database layer.",
+          "Build and maintain web applications across the frontend and backend. You’ll work with designers and developers to turn requirements into working features, review technical decisions and help the team deliver reliable releases.",
         responsibilities: [
-          "Build responsive frontend interfaces from Figma designs",
-          "Develop backend APIs, server logic and database integrations",
-          "Work with databases to store and manage application data",
-          "Write clean, maintainable and well-documented code",
-          "Test, debug and fix issues across the application",
-          "Use Git for version control and team collaboration",
-          "Work with designers and senior developers to deliver features on time",
+          "Build responsive interfaces and connect them to backend services.",
+          "Design and maintain APIs, application logic and database integrations.",
+          "Test, debug and document features so the team can maintain them.",
+          "Review code and discuss implementation decisions with the team.",
         ],
         qualifications: [
-          "A degree or ongoing studies in Computer Science, IT or a related field",
-          "Good knowledge of HTML, CSS and JavaScript",
-          "Experience with at least one frontend framework, such as React",
-          "Basic knowledge of a backend technology, such as Node.js, Express or Python",
-          "Understanding of databases like MySQL or MongoDB",
-          "Familiarity with Git and REST APIs",
-          "Projects on GitHub or a portfolio are a plus",
+          "Experience delivering web application features across frontend and backend.",
+          "Working knowledge of JavaScript, React, Node.js and REST APIs.",
+          "Experience with a database such as MongoDB or MySQL and with Git-based collaboration.",
+          "Examples of shipped features or a portfolio that shows your contribution.",
         ],
       },
       {
@@ -113,7 +106,7 @@ export const jobCategories = [
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    blurb: "Join our marketing team and help businesses stand out online.",
+    blurb: "Help plan content, run campaigns and review performance.",
     jobs: [
       {
         slug: "junior-digital-marketing-executive",

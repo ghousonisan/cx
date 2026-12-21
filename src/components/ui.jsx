@@ -62,15 +62,30 @@ export function PrimaryButton({
 export function DarkButton({
   children,
   to = "/contact",
+  onClick,
   withArrow = false,
   className,
 }) {
-  return (
-    <Link to={to} className={cx(styles.dark, className)}>
+  const content = (
+    <>
       {children}
       {withArrow ? (
         <img src={asset.arrowRight02} alt="" className={styles.buttonIcon} />
       ) : null}
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={cx(styles.dark, className)}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link to={to} className={cx(styles.dark, className)}>
+      {content}
     </Link>
   );
 }

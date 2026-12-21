@@ -199,18 +199,11 @@
     font-size: var(--text-h5);
   }
 
-  /* Contact/social block on the left; Company and Services sit at the far
-     right, close together (about half their previous spacing).
-     (With Case Studies shown again, use repeat(4, minmax(0, 1fr)).) */
+  /* Contact/social block on the left; Company, Services and Case Studies sit
+     at the far right, close together. */
   .directory {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: 40px;
-  }
-
-  .directory > :nth-child(3) {
-    margin-left: 60px;
-    /* Nudges both columns slightly left of the right edge. */
-    margin-right: 48px;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    column-gap: 48px;
   }
 }
 

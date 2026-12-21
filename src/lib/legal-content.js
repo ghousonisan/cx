@@ -4,7 +4,7 @@ export const privacyPolicy = {
   slug: "privacy-policy",
   title: "Privacy Policy",
   intro: [
-    "At Cipher MuteX (“Cipher MuteX”, “we”, “us”, or “our”), your privacy matters. We are committed to protecting the personal information of our clients, partners, and visitors. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and services.",
+    "This policy explains what information Cipher MuteX collects when you use our website and services, how we use it and how to contact us about your information.",
     "This Policy applies only to information collected online through our website and services. It does not apply to information collected offline or through channels other than our website.",
   ],
   sections: [
@@ -96,7 +96,9 @@ export const privacyPolicy = {
 export const termsAndConditions = {
   slug: "terms-and-conditions",
   title: "Terms and Conditions",
-  intro: [],
+  intro: [
+    "These terms explain how Cipher MuteX provides its services and how we work with clients, including project scope, payments, timelines and responsibilities.",
+  ],
   sections: [
     {
       heading: "1. Introduction",

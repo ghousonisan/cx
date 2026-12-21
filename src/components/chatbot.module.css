@@ -195,6 +195,26 @@
   border-radius: 8px 0 8px 8px;
 }
 
+.starter {
+  align-self: flex-start;
+  margin-left: 33px;
+  padding: 7px 12px;
+  border: 1px solid #006ff7;
+  border-radius: 61px;
+  background: var(--color-white);
+  font-family: inherit;
+  font-size: 11px;
+  color: #006ff7;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.starter:hover,
+.starter:focus-visible {
+  background: #006ff7;
+  color: var(--color-white);
+}
+
 .typing {
   display: inline-flex;
   align-items: center;

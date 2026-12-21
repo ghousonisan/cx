@@ -7,10 +7,15 @@ import { useDialogClose } from "@/lib/use-dialog-close";
 import { useScrollLock } from "@/lib/use-scroll-lock";
 import { services } from "@/lib/site";
 import { StartProjectContext } from "@/lib/start-project";
-import { FieldError, phoneInputProps, useFormValidation } from "./form-validation";
+import { FieldError, SelectField, phoneInputProps, useFormValidation } from "./form-validation";
 import formStyles from "./form.module.css";
 import { RocketIcon, SuccessPopup } from "./success-popup";
 import styles from "./start-project-modal.module.css";
+
+const serviceOptions = services.map((service) => ({
+  value: service.slug,
+  label: service.title,
+}));
 
 /**
  * Figma "start a project overlay" (node 1178:10218), triggered from the home
@@ -53,7 +58,7 @@ export function StartProjectModal({ open, onClose }) {
         instant
         icon={<RocketIcon />}
         title="Project enquiry received"
-        text="Our team will contact you within 24 hours."
+        text="We’ll contact you to discuss your project."
       />
     );
   }
@@ -93,11 +98,11 @@ export function StartProjectModal({ open, onClose }) {
           }}>
             <div className={styles.header}>
               <h2 id={`${id}-title`} className={styles.title}>
-                Start a Project With Us
+                Start a project with Cipher MuteX
               </h2>
               <p className={styles.subtitle}>
-                Let&apos;s talk about your project and find the right
-                solution together.
+                Share your contact details so we can talk through your goals
+                and the scope of your project.
               </p>
             </div>
 
@@ -105,7 +110,7 @@ export function StartProjectModal({ open, onClose }) {
               <div className={formStyles.fields}>
                 <div className={formStyles.field}>
                   <label htmlFor={`${id}-name`} className={formStyles.label}>
-                    Your Name
+                    Full name
                   </label>
                   <input
                     id={`${id}-name`}
@@ -113,7 +118,7 @@ export function StartProjectModal({ open, onClose }) {
                     data-rule="text"
                     data-label="Name"
                     autoComplete="name"
-                    placeholder="Name"
+                    placeholder="Full name"
                     className={formStyles.input}
                     {...fieldProps("name")}
                   />
@@ -122,7 +127,7 @@ export function StartProjectModal({ open, onClose }) {
 
                 <div className={formStyles.field}>
                   <label htmlFor={`${id}-email`} className={formStyles.label}>
-                    Work Email Address
+                    Work email
                   </label>
                   <input
                     id={`${id}-email`}
@@ -130,7 +135,7 @@ export function StartProjectModal({ open, onClose }) {
                     type="email"
                     data-rule="email"
                     autoComplete="email"
-                    placeholder="Email Address"
+                    placeholder="Work email"
                     className={formStyles.input}
                     {...fieldProps("email")}
                   />
@@ -139,7 +144,7 @@ export function StartProjectModal({ open, onClose }) {
 
                 <div className={formStyles.field}>
                   <label htmlFor={`${id}-phone`} className={formStyles.label}>
-                    Mobile Number
+                    Mobile number
                   </label>
                   <input
                     id={`${id}-phone`}
@@ -157,33 +162,16 @@ export function StartProjectModal({ open, onClose }) {
                     htmlFor={`${id}-service`}
                     className={formStyles.label}
                   >
-                    Service Looking for
+                    Service you’re interested in
                   </label>
-                  <div className={formStyles.selectWrap}>
-                    <select
-                      id={`${id}-service`}
-                      name="service"
-                      defaultValue=""
-                      data-rule="select"
-                      data-label="a service"
-                      className={formStyles.select}
-                      {...fieldProps("service")}
-                    >
-                      <option value="" disabled>
-                        Select Service
-                      </option>
-                      {services.map((service) => (
-                        <option key={service.slug} value={service.slug}>
-                          {service.title}
-                        </option>
-                      ))}
-                    </select>
-                    <img
-                      src={asset.arrowUp01}
-                      alt=""
-                      className={formStyles.selectIcon}
-                    />
-                  </div>
+                  <SelectField
+                    id={`${id}-service`}
+                    name="service"
+                    label="a service"
+                    placeholder="Select Service"
+                    options={serviceOptions}
+                    fieldProps={fieldProps("service")}
+                  />
                   <FieldError name="service" errors={errors} />
                 </div>
 
@@ -198,7 +186,7 @@ export function StartProjectModal({ open, onClose }) {
                 disabled={pending}
                 className={styles.submit}
               >
-                {pending ? "Sending…" : "Submit"}
+                {pending ? "Sending…" : "Submit project enquiry"}
                 <img
                   src={asset.arrowRight02}
                   alt=""

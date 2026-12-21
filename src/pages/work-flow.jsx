@@ -156,9 +156,9 @@ function OrbitDiagram() {
 const phases = [
   {
     number: "01",
-    title: "Research",
+    title: "Discovery",
     lead: "Understanding your business goals and requirements.",
-    body: "This is where every assumption gets tested before anything gets built. We sit down with your team to understand the business behind the brief — not just what you want built, but why, who it’s for, and what success looks like six months after launch.",
+    body: "We discuss your goals, audience and current challenges. We review the information you have and identify the questions we need to answer before work starts.",
     icon: asset.search01,
     topIcon: asset.codeXml,
     tint: "rgba(0, 111, 247, 0.54)",
@@ -177,7 +177,7 @@ const phases = [
     number: "02",
     title: "Planning",
     lead: "Creating a strategic roadmap for project success.",
-    body: "Discovery tells us what matters; Planning turns that into a sequence of decisions. This is the phase where scope gets real — what’s in v1, what’s a fast-follow, and what the critical path looks like.",
+    body: "We agree on scope, milestones and responsibilities. We identify which features belong in the first release and what can follow later.",
     icon: asset.squareChartGantt,
     tint: "rgba(22, 179, 232, 0.5)",
     badge: "linear-gradient(to bottom, #006ff7, #16b3e8)",
@@ -195,7 +195,7 @@ const phases = [
     number: "03",
     title: "Design",
     lead: "Creating a strategic roadmap for project success.",
-    body: "Design translates the strategy into something people actually experience. This runs from rough structure to pixel-perfect detail, with your input built into the process rather than saved for one big reveal.",
+    body: "We outline the main journeys, then turn them into wireframes and visual designs. You can review the direction before development begins.",
     icon: asset.paintBoard,
     topIcon: asset.figma,
     tint: "rgba(0, 111, 247, 0.54)",
@@ -214,7 +214,7 @@ const phases = [
     number: "04",
     title: "Development",
     lead: "Creating a strategic roadmap for project success.",
-    body: "This is where design becomes a working product. We build with the next two years in mind, not just launch day — code that can scale, integrate, and be maintained without a rewrite.",
+    body: "We build the approved features, connect the systems in scope and share progress at the agreed milestones.",
     icon: asset.codeXml,
     tint: "rgba(0, 111, 247, 0.54)",
     badge: "linear-gradient(to bottom, #1C21AC, #CB55DD)",
@@ -232,7 +232,7 @@ const phases = [
     number: "05",
     title: "Testing",
     lead: "Creating a strategic roadmap for project success.",
-    body: "Nothing ships on faith. This phase exists to catch what the first four phases couldn’t — the edge cases, the slow queries, the broken flow on an older Android device.",
+    body: "We check key tasks, devices, forms and integrations against the project requirements. We fix issues and review the release with you.",
     icon: asset.startUp01,
     topIcon: asset.userCheck01,
     tint: "rgba(0, 111, 247, 0.54)",
@@ -270,7 +270,7 @@ const phases = [
     number: "07",
     title: "Launch & Support",
     lead: "Creating a strategic roadmap for project success.",
-    body: "Launch is a milestone, not a finish line. This phase covers getting the product live safely and making sure your team isn’t left holding something they don’t know how to run.",
+    body: "We prepare the release, hand over the agreed files or access, and explain how to manage the product. If your scope includes ongoing support, we agree on what it covers.",
     icon: asset.startUp01,
     tint: "rgba(0, 111, 247, 0.54)",
     badge: "linear-gradient(to bottom, #02a6dc, #1dd399)",
@@ -559,13 +559,11 @@ export default function WorkFlowPage() {
             <div className={styles.block}>
               <div className={styles.headings}>
                 <h1 className={styles.title}>
-                  From First Thought to{" "}
-                  <span className={styles.accent}>Lasting Impact</span>
+                  A clear process from{" "}
+                  <span className={styles.accent}>first brief to launch</span>
                 </h1>
                 <p className={styles.subtitle}>
-                  A seamless journey from idea to execution, powered by
-                  human-centered thinking, creative excellence, and a commitment
-                  to lasting digital impact.
+                  See how we move a project forward, what we’ll ask from you and when you’ll review the work.
                 </p>
               </div>
               <div className={styles.actions}>
@@ -629,8 +627,8 @@ export default function WorkFlowPage() {
       </section>
 
       <CtaPanel
-        title="Your Next Digital Move Starts Here."
-        body="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
+        title="Have a project in mind?"
+        body="Tell us what you’re trying to achieve. We’ll help you work out the first step."
       />
     </>
   );

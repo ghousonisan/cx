@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
+import { useInView } from "@/lib/use-in-view";
 import { Container, DarkButton, SectionHeading } from "../ui";
 import styles from "./impact.module.css";
 
@@ -78,62 +77,6 @@ const reasons = [
     corner: "cornerTl",
   },
 ];
-
-/**
- * Tracks whether `ref`'s element is in view. With `once: false`, triggers
- * when entering the `rootMargin` zone and resets once completely off-screen
- * so the animation replays on every visit.
- */
-function useInView(options = 0.2) {
-  const observerOptions =
-    typeof options === "number" ? { threshold: options } : options;
-  const {
-    threshold = 0,
-    rootMargin = "0px",
-    once = true,
-    resetRef,
-  } = observerOptions;
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    const triggerObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          if (once) triggerObserver.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    triggerObserver.observe(el);
-
-    if (once) {
-      return () => triggerObserver.disconnect();
-    }
-
-    const resetTarget = resetRef?.current ?? el;
-    const resetObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          setVisible(false);
-        }
-      },
-      { threshold: 0, rootMargin: "0px" },
-    );
-    resetObserver.observe(resetTarget);
-
-    return () => {
-      triggerObserver.disconnect();
-      resetObserver.disconnect();
-    };
-  }, [threshold, rootMargin, once, resetRef]);
-
-  return [ref, visible];
-}
 
 export function WhyChooseUs() {
   const [sectionRef, row1Visible] = useInView({

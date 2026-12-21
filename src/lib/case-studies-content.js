@@ -12,13 +12,13 @@ export const caseStudiesContent = [
   {
     slug: "mother-terasa-groups",
     navLabel: "Mother Terasa Groups",
-    title: "A New Digital Experience for Education",
+    title: "A clearer way to find courses and admissions information",
     intro:
-      "A thoughtful redesign that brings academic excellence to life through engaging visuals, simplified navigation, and student-focused digital experiences.",
+      "We redesigned the website experience for Mother Terasa Group of Institutions so prospective students and families could explore programmes, admissions and campus information in a clearer order.",
     meta: {
       client: "Mother Terasa Group of Institutions",
       industry: "Education",
-      services: "Website Design, SEO, Digital Marketing",
+      services: "Website design and search planning",
     },
     impact: {
       title: "Measurable Impact with Better Experience",
@@ -121,37 +121,37 @@ export const caseStudiesContent = [
     approach: {
       title: "How we Approached the Challenges and Problems",
       subtitle:
-        "Our user-centered approach transformed key usability issues into design opportunities, creating a clearer, more accessible, and engaging digital experience for the college community.",
+        "Prospective students and parents arrive with practical questions. They need to know what they can study, how to apply and where to find campus information. The redesign needed to bring those answers forward and make the same journeys easier to follow on a phone.",
       steps: [
         {
           number: "1",
-          title: "UX Research & User Discovery",
-          body: "Identified the needs, expectations, and pain points of students, parents, faculty, and prospective applicants through user research, stakeholder interviews, and feedback analysis.",
+          title: "Navigation",
+          body: "Grouped priority content around programmes, admissions and campus information.",
         },
         {
           number: "2",
-          title: "Information Architecture & Navigation",
-          body: "Reorganized website content, simplified menu structures, and created clearer user journeys to make academic and admission information easier to find.",
+          title: "Page design",
+          body: "Established consistent patterns for headings, page sections and key actions.",
         },
         {
           number: "3",
-          title: "Visual Identity & UI Revamp",
-          body: "Refreshed the website’s visual style with consistent typography, colors, imagery, and layouts to establish a modern, professional academic identity.",
+          title: "Mobile experience",
+          body: "Designed responsive layouts and gave important links and actions space on smaller screens.",
         },
         {
           number: "4",
-          title: "Responsive & Accessible Design",
-          body: "Designed adaptable layouts and improved readability, touch interactions, and content accessibility across mobile, tablet, and desktop devices.",
+          title: "Content structure",
+          body: "Put essential information first and used clearer labels for next steps.",
         },
         {
           number: "5",
-          title: "Content Strategy & Engagement",
-          body: "Prioritized important information, strengthened visual hierarchy, and clarified calls to action to help visitors explore courses, admissions, and campus resources.",
+          title: "Our approach",
+          body: "Review student and parent needs, map priority journeys, reorganise the content, refresh the visual design, prototype responsive pages, and refine the main flows during review.",
         },
         {
           number: "6",
-          title: "Usability Testing & Performance Optimization",
-          body: "Evaluated navigation and key user flows, refined interface elements based on findings, and prioritized optimized assets and efficient page structures.",
+          title: "What the design delivers",
+          body: "A consistent experience across devices, clearer routes into programme and admissions pages, and page layouts that make important information easier to scan.",
         },
       ],
     },
@@ -167,21 +167,22 @@ export const caseStudiesContent = [
       ],
     },
     cta: {
-      title: "Your Next Digital Move Starts Here.",
+      title: "Make your institution’s website easier to explore",
       body: "We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth.",
+      action: "Discuss your website project",
     },
   },
 
   {
     slug: "mukkani",
     navLabel: "Mukkani",
-    title: "Turning Healthy Breakfasts into a Growing Local Brand",
+    title: "Helping local customers discover a breakfast subscription",
     intro:
-      "Content and performance marketing that grew brand visibility, subscriptions and daily deliveries for Mukkani.",
+      "Mukkani delivers subscription breakfasts in Tiruchirappalli. We planned local content and Meta campaigns to explain the service and make it easier for interested customers to ask about plans and delivery.",
     meta: {
       client: "Mukkani",
-      industry: "Food & Breakfast Subscriptions",
-      services: "Digital Marketing & Performance Marketing",
+      industry: "Local food and breakfast subscriptions",
+      services: "Digital marketing and paid social",
     },
     impact: {
       title: "Delivering Measurable Business Growth",
@@ -285,37 +286,37 @@ export const caseStudiesContent = [
     approach: {
       title: "How We Approached the Challenges",
       subtitle:
-        "A content-led, data-driven marketing process built around Mukkani's business goals.",
+        "The campaign needed to reach households in the delivery area and answer the questions that often come before a subscription, including plan duration, menu options and delivery availability.",
       steps: [
         {
           number: "1",
-          title: "Marketing Planning",
-          body: "Strategy and content planning based on business needs.",
+          title: "Local targeting",
+          body: "Focused campaigns on Tiruchirappalli and nearby areas served by the business.",
         },
         {
           number: "2",
-          title: "Content Production",
-          body: "Scripting, shooting and editing 10–12 videos every month.",
+          title: "Content production",
+          body: "Created short videos about breakfast, ingredients and everyday routines to show what customers could expect.",
         },
         {
           number: "3",
-          title: "Social Media",
-          body: "Morning routines, recipes and team interaction videos.",
+          title: "Subscription enquiries",
+          body: "Used Meta campaigns to direct interested customers to WhatsApp, where the team could answer questions.",
         },
         {
           number: "4",
-          title: "Performance Marketing",
-          body: "Requirement-based Meta lead generation campaigns.",
+          title: "Seasonal content",
+          body: "Planned timely concepts around relevant local occasions alongside regular subscription messaging.",
         },
         {
           number: "5",
-          title: "Seasonal Awareness",
-          body: "Puratasi and Sasti campaigns to reach festive audiences.",
+          title: "Our approach",
+          body: "Define the audience and offer, develop content ideas, produce and publish videos, launch lead campaigns, review conversations and refine the next round of creative.",
         },
         {
           number: "6",
-          title: "Location Targeting",
-          body: "Reaching customers across Trichy and surrounding areas through WhatsApp enquiries.",
+          title: "What the campaign put in place",
+          body: "A recurring social content plan, location-based campaigns and a clear way for customers to ask about subscriptions.",
         },
       ],
     },
@@ -331,21 +332,22 @@ export const caseStudiesContent = [
       ],
     },
     cta: {
-      title: "Grow Your Business with Cipher MuteX.",
+      title: "Reach more people in your service area",
       body: "We create result-driven marketing strategies that connect brands with the right customers and turn opportunities into measurable business growth.",
+      action: "Discuss your marketing goals",
     },
   },
 
   {
     slug: "inilaxa",
     navLabel: "Inilaxa",
-    title: "Bringing Timeless Antique Jewellery to the Digital World",
+    title: "Designing an online store for antique jewellery",
     intro:
-      "A responsive e-commerce experience and a smart admin dashboard designed to showcase heritage jewellery, simplify online buying and streamline daily operations for Inilaxa.",
+      "We designed a responsive storefront and an admin dashboard for Inilaxa. The storefront helps shoppers explore jewellery in detail. The dashboard brings the information the team needs for daily operations into one place.",
     meta: {
       client: "Inilaxa",
-      industry: "Antique Jewellery & Retail",
-      services: "UI/UX Design – E-commerce Website & Admin Dashboard",
+      industry: "Antique jewellery and retail",
+      services: "UI/UX design for e-commerce and an admin dashboard",
     },
     impact: {
       title: "Designed for Growth, Built for Scale",
@@ -448,37 +450,37 @@ export const caseStudiesContent = [
     approach: {
       title: "How We Approached the Challenges",
       subtitle:
-        "A user-centered process that turned Inilaxa's vision into a seamless shopping experience and a powerful admin tool.",
+        "Shoppers needed larger product images, clear details and a straightforward path to checkout. Inilaxa’s team needed a clearer view of orders, inventory, deliveries and customer activity.",
       steps: [
         {
           number: "1",
-          title: "Discovery & User Research",
-          body: "Understanding the brand, its customers and how jewellery buyers browse, compare and decide.",
+          title: "Product discovery",
+          body: "Collection pages, categories and filters help shoppers narrow their search.",
         },
         {
           number: "2",
-          title: "Information Architecture",
-          body: "Organising collections, categories and filters so customers find the right piece quickly.",
+          title: "Product pages",
+          body: "Larger galleries and space for specifications, pricing and policies help customers evaluate individual pieces.",
         },
         {
           number: "3",
-          title: "Wireframing & User Flows",
-          body: "Mapping key journeys, from discovery to checkout and order management in the dashboard.",
+          title: "Mobile checkout",
+          body: "A short checkout flow gives shoppers clear steps from cart to confirmation.",
         },
         {
           number: "4",
-          title: "Visual Design & Branding",
-          body: "Crafting an elegant, heritage-inspired interface that reflects the beauty of antique jewellery.",
+          title: "Admin dashboard",
+          body: "A shared interface brings orders, inventory, delivery status, customer records and revenue views together.",
         },
         {
           number: "5",
-          title: "Dashboard Design",
-          body: "Designing modules for orders, inventory, deliveries, customer reports and category-wise revenue.",
+          title: "Our approach",
+          body: "Study the shopping journey, organise collections and filters, map checkout and order flows, design the storefront, build dashboard layouts and review the clickable prototype.",
         },
         {
           number: "6",
-          title: "Prototyping & Usability Testing",
-          body: "Testing clickable prototypes and refining flows for a smooth, responsive experience on every device.",
+          title: "What the design delivers",
+          body: "Two connected design experiences for shoppers and staff, with responsive storefront layouts and a dashboard organised around daily tasks.",
         },
       ],
     },
@@ -494,8 +496,9 @@ export const caseStudiesContent = [
       ],
     },
     cta: {
-      title: "Your Next Digital Experience Starts Here.",
+      title: "Plan a store customers can shop with confidence",
       body: "We design intuitive websites and dashboards that showcase your products, simplify operations and help your business grow online.",
+      action: "Discuss your e-commerce project",
     },
   },
 
@@ -666,13 +669,13 @@ export const caseStudiesContent = [
   {
     slug: "ak-mens-wear",
     navLabel: "Ak Mens Wear",
-    title: "Turning Customer Conversations into Business Growth",
+    title: "Bringing bulk shirt enquiries into WhatsApp",
     intro:
-      "Driving customer enquiries, expanding brand visibility and supporting revenue growth through targeted performance marketing for AK57 Men's World.",
+      "AK57 Men’s World wanted to reach more people looking for group shirt orders. We planned Facebook and Instagram campaigns that took interested shoppers directly to the brand’s WhatsApp enquiry channel.",
     meta: {
-      client: "AK57 Men's World",
-      industry: "Fashion & Apparel",
-      services: "Digital Marketing – Facebook & Instagram Ads",
+      client: "AK57 Men’s World",
+      industry: "Fashion and apparel",
+      services: "Paid social on Facebook and Instagram",
     },
     impact: {
       title: "Delivering Measurable Business Growth",
@@ -776,37 +779,37 @@ export const caseStudiesContent = [
     approach: {
       title: "How We Approached the Challenges",
       subtitle:
-        "A focused, data-driven process that turned customer conversations into consistent sales.",
+        "The brand needed to reach customers beyond its existing audience while keeping the ordering process familiar. Campaign reporting also needed to distinguish a new conversation from a confirmed order.",
       steps: [
         {
           number: "1",
-          title: "Business & Audience Research",
-          body: "Understanding the business objectives, product categories and target customers.",
+          title: "Product-led creative",
+          body: "Used the client’s product videos to show the shirts before shoppers sent an enquiry.",
         },
         {
           number: "2",
-          title: "Campaign Strategy",
-          body: "Selecting lead generation as the primary objective, supported by awareness and traffic campaigns.",
+          title: "Direct messaging",
+          body: "Set up ad journeys that opened WhatsApp so shoppers could ask about quantities, styles and pricing.",
         },
         {
           number: "3",
-          title: "Creative & Content Planning",
-          body: "Using client-provided product videos to create targeted, scroll-stopping advertisements.",
+          title: "Regional targeting",
+          body: "Focused on relevant audiences in Dindigul and elsewhere in Tamil Nadu.",
         },
         {
           number: "4",
-          title: "Campaign Execution",
-          body: "Launching Facebook and Instagram advertisements across selected locations.",
+          title: "Campaign monitoring",
+          body: "Reviewed reach, messaging conversations and cost per conversation to guide campaign adjustments.",
         },
         {
           number: "5",
-          title: "Performance Monitoring",
-          body: "Tracking campaign spend, messaging conversations, reach and advertising efficiency.",
+          title: "Our approach",
+          body: "Agree on the enquiry goal, select products and creative, set up audiences and ads, launch the campaigns, monitor conversation data and refine the next round.",
         },
         {
           number: "6",
-          title: "Campaign Expansion",
-          body: "Expanding into product-specific, store visit and seasonal campaigns.",
+          title: "What the campaign put in place",
+          body: "A clearer route from an ad to an enquiry, plus campaign reporting the team could use to review interest in group orders.",
         },
       ],
     },
@@ -822,8 +825,9 @@ export const caseStudiesContent = [
       ],
     },
     cta: {
-      title: "Your Next Growth Story Starts Here.",
+      title: "Make it easier for shoppers to enquire",
       body: "We create result-driven marketing strategies that connect brands with the right customers and turn opportunities into measurable business growth.",
+      action: "Discuss your next campaign",
     },
   },
 ];

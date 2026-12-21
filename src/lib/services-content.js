@@ -38,10 +38,10 @@ export const serviceContent = {
   "ui-ux-and-product-design": {
     slug: "ui-ux-and-product-design",
     eyebrow: "UI/UX and Product Design",
-    headline: "User-focused solutions for",
-    headlineAccent: "Digital experiences.",
+    headline: "Design that makes your",
+    headlineAccent: "product easier to use",
     intro:
-      "From first impression to final conversion, we build digital experiences that attract attention, create engagement, and move your business forward.",
+      " We design websites, apps and dashboards around the tasks people need to complete, from finding a product to checking out or managing an order.",
     hero: {
       photo: asset.circleFrame,
       copyWidth: 565,
@@ -59,10 +59,10 @@ export const serviceContent = {
       subtitle:
         "Every design decision we make is measured by how well it works for real users.",
       metrics: [
-        { value: "15+", label: "Projects Designed" },
-        { value: "500+", label: "Screens Designed" },
-        { value: "10+", label: "Happy Clients" },
-        { value: "100%", label: "Client Satisfaction" },
+        { value: "15+", label: "Website and app interfaces" },
+        { value: "500+", label: "E-commerce journeys" },
+        { value: "10+", label: "Dashboards and internal tools" },
+        { value: "100%", label: "Design systems" },
       ],
     },
     workflow: {
@@ -77,43 +77,42 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Discovery & User Research",
-          body: "We start by understanding your goals, audience and user needs, to shape the design strategy.",
+          title: "Discover",
+          body: "Define the business goal and the users the product needs to serve.",
         },
         {
-          number: "03",
-          title: "IA & User Flow Planning",
-          body: "We structure content and navigation into a clear, intuitive journey that’s easy to follow.",
+          number: "02",
+          title: "Map journeys",
+          body: "Organise content and outline the steps people take to complete key tasks.",
           // Drawn 339px wide in the design (every other card is 332px).
           width: 339,
         },
         {
-          number: "04",
+          number: "03",
           title: "Wireframing",
-          body: "Early wireframes shape layout and content, so you can review ideas before visual design.",
+          body: "Sketch the structure so your team can review the flow early.",
           // This body is set in the medium weight in the design.
           bodyWeight: 500,
         },
         {
+          number: "04",
+          title: "Design and prototype",
+          body: "Create the visual interface and a clickable prototype for review.",
+        },
+        {
           number: "05",
-          title: "UI Design & Prototyping",
-          body: "We turn wireframes into interfaces and clickable prototypes, so you can try the product before development.",
+          title: "Test and refine",
+          body: "Use agreed feedback or usability sessions to identify and fix confusing steps.",
         },
         {
           number: "06",
-          title: "Usability Testing",
-          body: "We test designs with real feedback, then refine them for the best possible user experience.",
-        },
-        {
-          number: "07",
-          title: "Design Handoff",
-          body: "We hand over final designs, specs and documentation for a smooth, consistent build.",
+          title: "Hand over",
+          body: "Deliver organised Figma files, components and notes for development.",
         },
       ],
     },
     techStack: {
-      subtitle:
-        "The design and prototyping tools we use to create intuitive, user-friendly experiences.",
+      subtitle:"We use Figma to share layouts, prototypes and reusable components.",
       logos: designTools,
     },
     benefits: {
@@ -122,42 +121,44 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Higher Conversions",
-          title: "Improved Conversion Rates",
+          title: "Guide users through key tasks",
           body: "Strategic design decisions help guide users toward important actions such as purchases, inquiries, registrations, or subscriptions.",
         },
         {
           eyebrow: "Smoother Journeys",
-          title: "Reduce User Frustration",
+          title: "Make navigation easier to understand",
           body: "Clear navigation, intuitive workflows, and thoughtful design reduce confusion and improve overall usability.",
         },
         {
           eyebrow: "Happier Users",
-          title: "Improved User Satisfaction",
+          title: "Keep screens consistent as you add features",
           body: "Well-designed interfaces encourage users to spend more time interacting with your platform and exploring its features.",
         },
         {
           eyebrow: "Wider Adoption",
-          title: "Increase Product Adoption",
+          title: "Give developers clearer design specifications",
           body: "User-friendly experiences encourage customers and teams to embrace and continue using your digital products.",
         },
       ],
     },
     cta: {
-      title: "Ready to Design Experiences Users Love?",
-      body: "Let's turn your ideas into intuitive, user-friendly designs that engage your audience and grow your business.",
+      title: "Make your next product easier to use",
+      body: "Show us the journey you want to improve",
+      action: "Discuss your design project",
     },
   },
 
   "web-and-app-development": {
     slug: "web-and-app-development",
     eyebrow: "Web and App Development",
-    headline: "Building Digital Solutions That",
-    headlineAccent: "Drive Growth",
+    headline: "Build a website or app people",
+    headlineAccent: "can use with confidence",
+    headlineBreak: true,
     intro:
-      "We create secure, scalable, and high-performing websites and mobile applications that elevate user experiences, streamline business operations, and support your long-term growth.",
+      "We build business websites, online stores, web applications and mobile apps for iOS and Android. We plan the features, integrations and handover around how your customers and team will use them.",
     hero: {
       photo: asset.circleFrame2,
-      copyWidth: 512,
+      copyWidth: 650,
       accent: {
         border: "#daf6ff",
         text: "linear-gradient(to right, #02a6dc, #1dd399)",
@@ -171,10 +172,10 @@ export const serviceContent = {
       subtitle:
         "Every design decision we make is measured by how well it works for real users.",
       metrics: [
-        { value: "20+", label: "Websites & Apps Launched" },
-        { value: "8+", label: "Industries Served" },
-        { value: "<3s", label: "Average Page Load Time" },
-        { value: "24/7", label: "Support After Launch" },
+        { value: "20+", label: "Business websites and redesigns" },
+        { value: "8+", label: "Online stores and content-managed sites" },
+        { value: "<3s", label: "Custom web applications" },
+        { value: "24/7", label: "iOS and Android apps" },
       ],
     },
     workflow: {
@@ -184,39 +185,38 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Requirement Analysis",
-          body: "We start by understanding your goals, audience and requirements to plan the right features and strategy.",
+          title: "Define the requirements",
+          body: "Identify key tasks, devices, content and integrations.",
         },
         {
           number: "02",
-          title: "Planning & Architecture",
-          body: "A clear roadmap covering structure, technology and timelines, built for long-term success.",
+          title: "Plan the build",
+          body: "Agree on the structure, technology and release milestones.",
         },
         {
           number: "03",
-          title: "UI/UX Design",
-          body: "We design intuitive, on-brand screens that are easy to use and accessible to everyone.",
+          title: "Design the experience",
+          body: "Review responsive layouts and key user flows.",
         },
         {
           number: "04",
-          title: "Development",
-          body: "We turn approved designs into fast, reliable and scalable products using modern technology.",
+          title: "Develop and integrate",
+          body: "Build the agreed features and connect the required systems.",
         },
         {
           number: "05",
-          title: "Testing and Launch",
-          body: "We test performance, security and usability, then launch your product smoothly and securely.",
+          title: "Test and launch",
+          body: "Check critical workflows and supported devices before release.",
         },
         {
           number: "06",
-          title: "Support & Maintenance",
-          body: "We keep your platform secure, fast and up to date with ongoing support and maintenance.",
+          title: " Hand over and support",
+          body: "Provide the agreed access and documentation, and plan maintenance where needed.",
         },
       ],
     },
     techStack: {
-      subtitle:
-        "The tools and technologies we use to build fast, secure and scalable solutions.",
+      subtitle:"We select a content management system, web framework or mobile stack based on the project.",
       logos: engineeringTools,
     },
     benefits: {
@@ -226,40 +226,58 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Higher Conversions",
-          title: "Establish a Strong Digital Presence",
+          title: "Give customers a clear way to enquire or buy",
           body: "Build credibility and create a professional online presence that helps your business stand out in a competitive market.",
         },
         {
           eyebrow: "Stronger Engagement",
-          title: "Improve Customer Engagement",
+          title: "Help staff update content where a CMS is included",
           body: "Provide seamless digital experiences that encourage users to interact with your brand and stay connected.",
         },
         {
           eyebrow: "Work Smarter",
-          title: "Enhance Business Efficiency",
+          title: "Connect the systems you already use",
           body: "Automate processes, simplify workflows, and improve productivity through custom digital solutions.",
         },
         {
           eyebrow: "Built to Grow",
-          title: "Support Future Scalability",
+          title: "Plan for future features from the start",
           body: "Build a flexible foundation that can grow alongside your business and adapt to changing requirements.",
         },
       ],
     },
+    faqs: [
+      {
+        question: "Can you improve our current website or app?",
+        answer:
+          "Yes. Tell us what you use now and where it falls short, and we’ll assess what can be updated.",
+      },
+      {
+        question: "Can you connect payments or other tools?",
+        answer:
+          "We can scope payment, booking and other integrations based on the platforms you use.",
+      },
+      {
+        question: "Can you help after launch?",
+        answer:
+          "Maintenance and updates can be included in your project or scoped separately.",
+      },
+    ],
     cta: {
-      title: "Ready to Build Your Website or App?",
-      body: "Let's create a fast, secure and scalable digital product that grows with your business.",
+      title: "Ready to plan your website or app?",
+      body: "Tell us who will use it and what they need to do.",
+      action: "Discuss your build",
     },
   },
 
   "custom-software-solutions": {
     slug: "custom-software-solutions",
     eyebrow: "Custom Software Solutions",
-    // The design sets the whole Custom Software headline in one navy run.
-    headline: "Custom Software, Built for Your Business",
-    headlineAccent: "",
+    headline: "Build software around",
+    headlineAccent: "the way your team works",
+    headlineBreak: true,
     intro:
-      "Successful businesses need more than generic tools. Custom software streamlines workflows, improves operational efficiency, and provides the flexibility to adapt as your business grows.",
+      "We design and develop internal tools, dashboards and integrations. If your team tracks the same work across spreadsheets, messages and separate apps, we can help bring those steps into one workflow.",
     hero: {
       photo: asset.circleFrame3,
       copyWidth: 512,
@@ -276,10 +294,10 @@ export const serviceContent = {
       subtitle:
         "Every design decision we make is measured by how well it works for real users.",
       metrics: [
-        { value: "10+", label: "Custom Solutions Built" },
-        { value: "50+", label: "Workflows Automated" },
-        { value: "100%", label: "Tailored to Your Business" },
-        { value: "10+", label: "Happy Clients" },
+        { value: "10+", label: "Operations dashboards" },
+        { value: "50+", label: "CRM and ERP workflows" },
+        { value: "100%", label: "System integrations" },
+        { value: "10+", label: " Rule-based and AI-assisted automation" },
       ],
     },
     workflow: {
@@ -289,39 +307,38 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Requirement Analysis",
-          body: "We start by understanding your processes, challenges and goals to find where custom software adds real value.",
+          title: "Map the workflow",
+          body: "Review current tasks, handoffs and sources of data with your team.",
         },
         {
           number: "02",
-          title: "Planning & Architecture",
-          body: "We plan the roadmap, workflows and architecture for software that grows with you.",
+          title: "Define the scope",
+          body: "Agree on what the software should handle and who needs access.",
         },
         {
           number: "03",
-          title: "UI/UX Design",
-          body: "We design intuitive dashboards and workflows that make complex tasks simple and productive.",
+          title: "Design the screens",
+          body: "Prototype the dashboards, forms and steps people will use.",
         },
         {
           number: "04",
-          title: "Development",
-          body: "We turn approved designs into fast, reliable and scalable products using modern technology.",
+          title: "Build and connect",
+          body: "Develop the agreed features and integrate existing systems where feasible.",
         },
         {
           number: "05",
-          title: "Testing and Launch",
-          body: "We test performance, security and usability, then launch your product smoothly and securely.",
+          title: "Test with real scenarios",
+          body: "Check permissions, data handling and everyday workflows before rollout.",
         },
         {
           number: "06",
-          title: "Support & Maintenance",
-          body: "We keep your platform secure, fast and up to date with ongoing support and maintenance.",
+          title: "Roll out and hand over",
+          body: "Document the workflows and agree on support for future changes.",
         },
       ],
     },
     techStack: {
-      subtitle:
-        "The tools and technologies we use to build fast, secure and scalable solutions.",
+      subtitle:"We choose the database, integrations and hosting setup around the systems and access your team needs.",
       logos: engineeringTools,
     },
     benefits: {
@@ -331,42 +348,61 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Higher Conversions",
-          title: "Streamline Business Operations",
+          title: "Reduce repeated data entry",
           body: "Automate repetitive tasks and simplify complex workflows to improve overall efficiency.",
         },
         {
           eyebrow: "Faster Teams",
-          title: "Improve Productivity",
+          title: "Make ownership and status visible",
           body: "Enable teams to work faster and more effectively with tools designed specifically for their needs.",
         },
         {
           eyebrow: "Lower Costs",
-          title: "Reduce Operational Costs",
+          title: "Connect work that lives in separate systems",
           body: "Eliminate unnecessary manual processes and improve resource utilization across departments.",
         },
         {
           eyebrow: "Room to Grow",
-          title: "Increase Scalability",
+          title: "Add new workflows as requirements change",
           body: "Adapt and expand your software as your business grows without major disruptions.",
         },
       ],
     },
+    faqs: [
+      {
+        question: "Can we start with one workflow?",
+        answer:
+          "Yes. We can scope a small first release around the task that needs attention most.",
+      },
+      {
+        question: "Can you link the software to our existing apps?",
+        answer:
+          "We first check what access and integrations those tools support, then scope the connection.",
+      },
+      {
+        question: "Can you automate part of a workflow?",
+        answer:
+          "Yes. We can keep approvals with your team while automating agreed routine steps.",
+      },
+    ],
     cta: {
-      title: "Ready to Build Software That Fits Your Business?",
-      body: "Let's create custom software that simplifies your workflows, saves time and scales as you grow.",
+      title: "Show us the workflow you want to improve",
+      body: "We’ll help you decide which steps to tackle first.",
+      action: "Discuss your software project",
     },
   },
 
   "digital-marketing": {
     slug: "digital-marketing",
     eyebrow: "Digital Marketing",
-    headline: "Building Digital Solutions That",
-    headlineAccent: "Drive Growth",
+    headline: "Run campaigns with a clear goal",
+    headlineAccent: "and a way to measure it",
+    headlineBreak: true,
     intro:
-      "We combine creativity, data and strategy to help your business stand out online, attract the right customers and achieve measurable growth.",
+      "We plan and run campaigns to help you reach a specific audience, generate relevant enquiries or test an offer. Together, we decide what to measure before launch.",
     hero: {
       photo: asset.circleFrame4,
-      copyWidth: 512,
+      copyWidth: 650,
       accent: {
         border: "#ffd8cd",
         text: "linear-gradient(to right, #d88e0f, #c30065)",
@@ -382,10 +418,10 @@ export const serviceContent = {
       subtitle:
         "Data-driven strategies designed to turn attention into real business growth.",
       metrics: [
-        { value: "140+", label: "Campaigns Launched" },
-        { value: "10+", label: "Clients Onboarded" },
-        { value: "500+", label: "Creatives Delivered" },
-        { value: "5+", label: "Platforms Managed" },
+        { value: "140+", label: "Content and social media" },
+        { value: "10+", label: "Paid campaigns" },
+        { value: "500+", label: "Landing page messaging" },
+        { value: "5+", label: "Campaign tracking and reporting" },
       ],
     },
     workflow: {
@@ -395,39 +431,39 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Business & Audience Analysis",
-          body: "We study your business, competitors and audience to find the best channels to reach your customers.",
+          title: "Review the audience and offer",
+          body: "Understand who you want to reach and why they would act.",
         },
         {
           number: "02",
-          title: "Strategy Development",
-          body: "We build a custom strategy with clear goals, targeting, content plans and budgets.",
+          title: "Set the campaign plan",
+          body: "Agree on channels, budget, messaging and success measures.",
         },
         {
           number: "03",
-          title: "Campaign Creation",
-          body: "We create eye-catching ads, landing pages and content that grab attention and drive engagement.",
+          title: "Create the campaign assets",
+          body: "Prepare the agreed copy, visuals and landing page content.",
         },
         {
           number: "04",
-          title: "Campaign Launch",
-          body: "We create and launch targeted campaigns across Google, Meta, social media and digital platforms, continuously optimizing performance to maximize reach, engagement and conversions.",
+          title: "Launch and check tracking",
+          body: "Verify that you can measure the actions you care about.",
         },
         {
           number: "05",
-          title: "Performance Monitoring",
-          body: "Real-time analytics and constant optimization for maximum return on investment.",
+          title: "Review performance",
+          body: "Compare reach, enquiries and cost.",
         },
         {
           number: "06",
-          title: "Continuous Growth & Scaling",
-          body: "We scale what works, expand your reach and sharpen targeting for long-term growth.",
+          title: "Refine the campaign",
+          body: "Adjust targeting, creative or spend based on what the data shows",
         },
       ],
     },
     techStack: {
       subtitle:
-        "The tools and technologies we use to build fast, secure and scalable solutions.",
+        "We use platform reporting and analytics to review campaign activity and enquiries.",
       logos: marketingTools,
     },
     benefits: {
@@ -437,39 +473,56 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Get Noticed",
-          title: "Increase Brand Awareness",
+          title: "Give each campaign a defined goal",
           body: "Reach a larger audience and establish a stronger online presence across multiple digital channels.",
         },
         {
           eyebrow: "Better Leads",
-          title: "Generate Quality Leads",
+          title: "Reach people within relevant locations or segments",
           body: "Attract potential customers who are genuinely interested in your products or services.",
         },
         {
           eyebrow: "Smart Targeting",
-          title: "Reach the Right Audience",
+          title: "Compare how messages and formats perform",
           body: "Target specific customer segments based on demographics, interests, behaviors, and buying intent.",
         },
         {
           eyebrow: "Real-Time Insights",
-          title: "Measure Performance Accurately",
+          title: "See which actions your budget supports",
           body: "Track every campaign, interaction, and conversion to gain valuable insights and improve future marketing efforts.",
         },
       ],
     },
+    faqs: [
+      {
+        question: "Can you run ads on Meta and Google?",
+        answer:
+          "Yes. We recommend channels based on your audience, goal and budget.",
+      },
+      {
+        question: "Can you help create campaign content?",
+        answer:
+          "Yes. We can scope copy and creative alongside campaign setup and management.",
+      },
+      {
+        question: "How will we track progress?",
+        answer:
+          "We’ll review campaign performance against the agreed measures.",
+      },
+    ],
     cta: {
-      title: "Ready to Grow Your Brand Online?",
-      body: "Let's create data-driven campaigns that reach the right audience, generate quality leads and drive measurable growth.",
+      title: "Plan your next campaign",
+      body: "Share your audience, goals and budget with us.",  action: "Discuss your marketing goals"
     },
   },
 
   "seo-and-sem": {
     slug: "seo-and-sem",
     eyebrow: "SEO & SEM",
-    headline: "SEO & SEM Services That Turn",
-    headlineAccent: "Searches Into Sales",
+    headline: "Help relevant customers",
+    headlineAccent: "find you in search",
     intro:
-      "We combine organic SEO and targeted paid ads, so your business gets found faster, attracts quality traffic and keeps growing.",
+      "We improve the pages people find through organic search and run paid search campaigns for selected queries. Start with a review of your site, your audience and what customers are searching for.",
     hero: {
       photo: asset.circleFrame5,
       copyWidth: 512,
@@ -489,10 +542,10 @@ export const serviceContent = {
       subtitle:
         "Data-driven strategies designed to turn attention into real business growth.",
       metrics: [
-        { value: "20+", label: "SEO Audits Completed" },
-        { value: "100+", label: "Keywords Targeted" },
-        { value: "15+", label: "Ad Campaigns Managed" },
-        { value: "10+", label: "Happy Clients" },
+        { value: "20+", label: "Website and search audit" },
+        { value: "100+", label: "Keyword and content planning" },
+        { value: "15+", label: "On-page and technical SEO" },
+        { value: "10+", label: "Paid search campaigns" },
       ],
     },
     workflow: {
@@ -502,39 +555,39 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Website Audit",
-          body: "We review your site's search performance, technical health, content and competitors to find what needs improving.",
+          title: "Audit your site",
+          body: "Review search visibility, page structure and technical issues.",
         },
         {
           number: "02",
-          title: "Keyword Research",
-          body: "We find the keywords your audience searches for and focus on the ones that drive traffic and conversions.",
+          title: "Research search terms",
+          body: "Identify the terms people use and the intent behind them.",
         },
         {
           number: "03",
-          title: "On-Page SEO Optimization",
-          body: "We optimize content, metadata, headings and internal links to boost visibility and user experience.",
+          title: "Improve key pages",
+          body: "Refine titles, headings, copy and internal links where needed.",
         },
         {
           number: "04",
-          title: "Technical SEO Improvements",
-          body: "We fix speed, mobile, indexing and site structure issues so search engines can crawl and rank your site.",
+          title: "Address technical issues",
+          body: "Prioritise crawl, indexing, speed and mobile issues identified in the audit.",
         },
         {
           number: "05",
-          title: "Search Advertising",
-          body: "We create targeted search ads that reach customers when they're actively searching for what you offer.",
+          title: "Run paid search",
+          body: "Create ads and align them with relevant keywords and landing pages.",
         },
         {
           number: "06",
-          title: "Performance Monitoring",
-          body: "We monitor rankings, traffic and ad performance, and refine strategies with real-time data.",
+          title: "Monitor and refine",
+          body: "Review traffic, enquiries and advertising performance over time.",
         },
       ],
     },
     techStack: {
       subtitle:
-        "The tools and technologies we use to build fast, secure and scalable solutions.",
+        "We use search and advertising data to identify issues, monitor visibility and track agreed actions",
       logos: marketingTools,
     },
     benefits: {
@@ -544,44 +597,63 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Higher Rankings",
-          title: "Increase Search Engine Visibility",
+          title: "Build visibility for relevant searches ",
           body: "Improve your chances of appearing in front of potential customers when they search for relevant products or services.",
         },
         {
           eyebrow: "Site Health",
-          title: "Improve Website Performance",
+          title: "Make key pages easier to find",
           body: "Enhance website speed, usability, and technical health to create a better experience for both users and search engines.",
         },
         {
           eyebrow: "Steady Growth",
-          title: "Achieve Long-Term Growth",
+          title: "Reach people actively searching for your offer",
           body: "Build sustainable organic visibility while leveraging paid search campaigns for immediate results and business growth.",
         },
         {
           eyebrow: "Smarter Ad Spend",
-          title: "Maximize Advertising ROI",
+          title: "Understand where search spend goes",
           body: "Ensure marketing budgets are spent effectively by targeting high-intent audiences and continuously optimizing campaign performance.",
         },
       ],
     },
+    faqs: [
+      {
+        question: "What’s the difference between SEO and paid search?",
+        answer:
+          "SEO improves organic visibility over time. Paid search displays ads for selected queries within an agreed budget.",
+      },
+      {
+        question: "How soon will we see results?",
+        answer:
+          "Timing depends on your website, competition and the work involved. We agree on what to measure and when to review it.",
+      },
+      {
+        question: "Can you guarantee a first-page ranking?",
+        answer:
+          "Search rankings depend on competition, site quality and search engine changes. We’ll show what we can improve and how we’ll measure progress.",
+      },
+    ],
     cta: {
-      title: "Ready to Get Found by the Right Customers?",
-      body: "Let's boost your search visibility with SEO and SEM strategies that drive quality traffic, leads and measurable growth.",
+      title: "Find out where your search visibility can improve",
+      body: "Tell us what you sell and who you want to reach.",
+      action:"Discuss SEO and paid search"
     },
   },
 
   "branding-and-creative-design": {
     slug: "branding-and-creative-design",
     eyebrow: "Branding and Creative Design",
-    headline: "Creative Design That Brings Your",
-    headlineAccent: "Brand to Life",
+    headline: "Give your business a",
+    headlineAccent: "recognisable visual identity",
+    headlineBreak: true,
     intro:
-      "Our Branding & Creative Design services help businesses establish a unique identity that stands out in competitive markets.",
+      "We design logos, visual identities and creative materials that feel consistent wherever customers meet your business, from your website and social pages to brochures and presentations.",
     hero: {
       photo: asset.circleFrame6,
       // Branding's accent gradient has different stops in the design.
       headlineGradient: "linear-gradient(-90deg, #006ff7 0%, #16b3e8 57.617%)",
-      copyWidth: 512,
+      copyWidth: 650,
       accent: {
         border: "#f3e3ff",
         textImage: asset.brandingAndCreativeDesign2,
@@ -596,10 +668,10 @@ export const serviceContent = {
       title: "Strategy That Drives Results",
       subtitle: "Proof that great design builds brands people trust and remember.",
       metrics: [
-        { value: "20+", label: "Brands Created" },
-        { value: "50+", label: "Logos Designed" },
-        { value: "500+", label: "Creatives Delivered" },
-        { value: "8+", label: "Industries Served" },
+        { value: "20+", label: "Logo and visual identity" },
+        { value: "50+", label: "Colour, typography and brand guidelines" },
+        { value: "500+", label: "Social and campaign creative" },
+        { value: "8+", label: "Print and presentation materials" },
       ],
     },
     workflow: {
@@ -609,39 +681,39 @@ export const serviceContent = {
       steps: [
         {
           number: "01",
-          title: "Brand Discovery & Research",
-          body: "We study your business, audience and competitors to find what makes your brand unique.",
+          title: "Discover",
+          body: "Learn what your business does, who it serves and how it should come across.",
         },
         {
           number: "02",
-          title: "Brand Strategy Development",
-          body: "We define your positioning, personality, messaging and visual direction for a consistent brand.",
+          title: "Set the creative direction",
+          body: "Agree on a direction before developing detailed concepts.",
         },
         {
           number: "03",
-          title: "Visual Identity Design",
-          body: "We design your logo, typography, colors and icons to reflect your brand's character.",
+          title: "Design the identity",
+          body: "Explore logo, type and colour options for the agreed direction.",
         },
         {
           number: "04",
-          title: "Creative Asset Development",
-          body: "We create social posts, brochures, banners and presentations that strengthen your brand everywhere.",
+          title: "Apply the identity",
+          body: "Show how it works on selected materials and refine it with your feedback.",
         },
         {
           number: "05",
-          title: "Guidelines & Documentation",
-          body: "Clear guidelines that keep your visuals and messaging consistent across every touchpoint.",
+          title: "Document the system",
+          body: "Set out how to use the logo, colours and typography consistently.",
         },
         {
           number: "06",
-          title: "Launch & Support",
-          body: "We keep your platform secure, fast and up to date with ongoing support and maintenance.",
+          title: "Deliver the assets",
+          body: "Supply the agreed formats and materials for print and digital use.",
         },
       ],
     },
     techStack: {
       subtitle:
-        "The design and prototyping tools we use to create intuitive, user-friendly experiences.",
+        "We use design and illustration tools to create, test and prepare brand assets for their intended channels.",
       logos: designTools,
     },
     benefits: {
@@ -650,29 +722,47 @@ export const serviceContent = {
       items: [
         {
           eyebrow: "Memorable Brand",
-          title: "Build Strong Brand Recognition",
+          title: "Make your business easier to recognise ",
           body: "Create a memorable identity that helps customers easily recognize and remember your business.",
         },
         {
           eyebrow: "Trusted Brand",
-          title: "Establish Trust & Credibility",
+          title: "Give all materials a consistent look",
           body: "A professional and consistent brand presence helps build confidence among customers, partners, and stakeholders.",
         },
         {
           eyebrow: "Unique Identity",
-          title: "Differentiate From Competitors",
+          title: "Equip your team with clear usage guidelines",
           body: "Stand out in crowded markets with a unique visual identity and clear brand positioning.",
         },
         {
           eyebrow: "Premium Image",
-          title: "Increase Perceived Value",
+          title: "Prepare artwork for the channels you use",
           body: "Professional branding can elevate how customers perceive your products, services, and overall business.",
         },
       ],
     },
+    faqs: [
+      {
+        question: "Can you refresh an existing brand?",
+        answer:
+          "Yes. We can review your current identity and agree on what to retain or update.",
+      },
+      {
+        question: "Can we hire you for campaign materials only?",
+        answer:
+          "Yes. Share your guidelines and tell us which materials you need.",
+      },
+      {
+        question: "What files do we receive?",
+        answer:
+          "We agree on the deliverables up front and provide the formats needed for the selected uses.",
+      },
+    ],
     cta: {
-      title: "Ready to Build a Brand People Remember?",
-      body: "Let's create a bold, consistent brand identity that sets you apart and connects with your audience.",
+      title: "Build a brand your team can use consistently",
+      body: "Show us where your identity needs to work.",
+      action: "Discuss your branding project",
     },
   },
 };
@@ -680,28 +770,18 @@ export const serviceContent = {
 /** Shared across every service page in the design. */
 export const serviceFaqs = [
   {
-    question: "Where do we start if we only have an idea?",
+    question: "Can you redesign an existing product?",
     answer:
-      "Right there is fine. We begin with a short discovery call to understand your goals, audience and budget, then turn the idea into a clear scope and roadmap — so you know what gets built, in what order, and what it will cost before any work starts.",
+      "Yes. We can review an existing website or app and prioritise the journeys that need attention.",
   },
   {
-    question: "Which services can I combine in one project?",
+    question: "Can you design a product before it’s built?",
     answer:
-      "Any of them. Many clients pair UI/UX design with web or app development, or branding with digital marketing and SEO. Working with one team means the design, code and marketing stay consistent instead of being pieced together from different vendors.",
+      "Yes. We can create and review a clickable prototype before development.",
   },
   {
-    question: "Will I be able to see progress while you work?",
+    question: "What do we receive at handover?",
     answer:
-      "Yes. You get a clear plan up front, regular check-ins and working previews at each milestone, so you can give feedback early instead of waiting for one big reveal at the end.",
-  },
-  {
-    question: "What happens after my project goes live?",
-    answer:
-      "We don't disappear at launch. We run final quality checks, help you go live safely, and offer ongoing support and improvements so your product keeps performing as your business grows.",
-  },
-  {
-    question: "How long does a CX project take?",
-    answer:
-      "It depends on scope. A focused design sprint can run a few weeks, while a full product build typically runs a few months. You get a clear roadmap with timelines during the planning phase.",
+      "The agreed Figma layouts, components and notes for your development team",
   },
 ];

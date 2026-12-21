@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 import { asset } from "@/lib/assets";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { useStartProject } from "@/lib/start-project";
+import { useInView } from "@/lib/use-in-view";
 import { Container, HeroPill, PrimaryButton, SectionHeading,  } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
 import styles from "./about.module.css";
@@ -481,95 +482,45 @@ const builds = [
     accent: "#B80054",
     tint: "rgba(184, 0, 84, 0.06)",
     title: "Websites and Apps",
-    body: "Clean, responsive websites designed to represent your brand clearly across every device.",
+    body: " Build or redesign a business site, online store, web application or mobile app.",
   },
   {
     icon: asset.code,
     accent: "#9B30B3",
     tint: "rgba(155, 48, 179, 0.06)",
-    title: "Custom Software Solutions",
-    body: "Software engineered from the ground up to match your business’s unique needs and processes.",
+    title: "Custom Software",
+    body: "Replace disconnected spreadsheets and handoffs with tools that match your workflow.",
   },
   {
     icon: asset.database,
     accent: "#E86A24",
     tint: "rgba(232, 106, 36, 0.06)",
     title: "CRM & ERP Systems",
-    body: "One connected system to manage customer relationships and business operations efficiently.",
+    body: "Connect customer records and day-to-day operations where your team needs a shared view.",
   },
   {
     icon: asset.artificialIntelligence06,
     accent: "#168A52",
     tint: "rgba(22, 138, 82, 0.06)",
-    title: "AI-Powered Automation",
-    body: "AI automation that streamlines repetitive workflows, saving time and reducing human error.",
+    title: "AI and workflow automation",
+    body: "Automate agreed routine tasks, such as routing enquiries or preparing summaries for review.",
   },
   {
     icon: asset.marketing,
     accent: "#029FE3",
     tint: "rgba(2, 159, 227, 0.06)",
-    title: "Digital Marketing Campaigns",
-    body: "Data-driven marketing strategies that help you reach the right audience and grow steadily.",
+    title: "Digital campaigns",
+    body: "Plan content, run campaigns and monitor the actions that matter to your business.",
   },
   {
     icon: asset.paintBoard,
     accent: "#D69819",
     tint: "rgba(214, 152, 25, 0.06)",
-    title: "Branding-Creative Designs",
-    body: "Brand identities crafted to reflect who you are and make a lasting impression on customers.",
+    title: "Brand identities and creative assets",
+    body: "Develop a logo, visual guidelines and materials your team can use across channels.",
   },
 ];
 
-function useInView(options = 0.2) {
-  const observerOptions =
-    typeof options === "number" ? { threshold: options } : options;
-  const {
-    threshold = 0,
-    rootMargin = "0px",
-    once = true,
-    resetRef,
-  } = observerOptions;
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    const triggerObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          if (once) triggerObserver.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    triggerObserver.observe(el);
-
-    if (once) {
-      return () => triggerObserver.disconnect();
-    }
-
-    const resetTarget = resetRef?.current ?? el;
-    const resetObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          setVisible(false);
-        }
-      },
-      { threshold: 0, rootMargin: "0px" },
-    );
-    resetObserver.observe(resetTarget);
-
-    return () => {
-      triggerObserver.disconnect();
-      resetObserver.disconnect();
-    };
-  }, [threshold, rootMargin, once, resetRef]);
-
-  return [ref, visible];
-}
 
 function MetricsGrid({ items, visible }) {
   return (
@@ -734,13 +685,11 @@ export default function AboutPage() {
           <div className={styles.copy}>
             <HeroPill>About Us</HeroPill>
             <h1 className={styles.title}>
-              We build technology that moves{" "}
-              <span className={styles.accent}>Businesses forward</span>
+              A digital team that works with you{" "}
+              <span className={styles.accent}>from planning to launch</span>
             </h1>
             <p className={styles.subtitle}>
-              From websites to automation, we combine strategy and innovation to
-              help you establish a stronger digital presence and run a smarter
-              business.
+              We’re a Tiruchirappalli-based team working across design, development and marketing. We help businesses launch new products, improve existing websites and apps, and simplify the work their teams do every day.
             </p>
             <PrimaryButton onClick={openModal} className={styles.heroCta}>
               Start a Project
@@ -856,8 +805,8 @@ export default function AboutPage() {
 
 
       <CtaPanel
-        title="Your Next Digital Move Starts Here."
-        body="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
+        title="Let’s talk about your project"
+        body="Tell us what you’re planning or what you want to improve. We’ll help you decide where to start."
       />
     </>
   );

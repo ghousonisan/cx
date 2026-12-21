@@ -12,8 +12,8 @@ import ContactPage from "@/pages/contact";
 import WorkFlowPage from "@/pages/work-flow";
 import ServicesPage from "@/pages/services";
 import ServiceDetailPage from "@/pages/service-detail";
-// import CaseStudiesPage from "@/pages/case-studies";
-// import CaseStudyDetailPage from "@/pages/case-study-detail";
+import CaseStudiesPage from "@/pages/case-studies";
+import CaseStudyDetailPage from "@/pages/case-study-detail";
 import CareersPage from "@/pages/careers";
 import JobDetailPage from "@/pages/job-detail";
 import {
@@ -71,10 +71,10 @@ export default function App() {
           <Route path=":slug" element={<ServiceDetailPage />} />
         </Route>
 
-        {/* <Route path="case-studies">
+        <Route path="case-studies">
           <Route index element={<CaseStudiesPage />} />
           <Route path=":slug" element={<CaseStudyDetailPage />} />
-        </Route> */}
+        </Route>
 
         <Route path="careers">
           <Route index element={<CareersPage />} />

@@ -6,7 +6,7 @@
 export const site = {
   name: "CipherMuteX",
   tagline: "Your Gateway to Digital Realm",
-  email: "info@ciphermutex.com",
+  email: "ciphermutex@outlook.com",
   hrEmail: "hr@ciphermutex.com",
   phone: "+91 95001 28989",
   announcement: {
@@ -15,10 +15,10 @@ export const site = {
     href: "/contact",
   },
   blurb:
-    "We combine creativity, technology, and strategy to build digital solutions that move businesses forward.",
+    "Cipher MuteX designs and builds websites, apps and software, and helps businesses reach customers through search and digital marketing.",
   footerStatement:
     "Ideas become useful when strategy, design, and technology move together.",
-  copyright: "© 2026 CipherMuteX. All Rights Reserved",
+  copyright: "© 2026 Cipher MuteX. All rights reserved.",
 } ;
 
 export const services = [
@@ -44,19 +44,19 @@ export const services = [
     slug: "seo-and-sem",
     title: "SEO & SEM",
     description:
-      "Search optimization and marketing strategies designed to increase rankings, traffic, and conversions.",
+      "Improve how people find you in search and reach relevant customers with paid search ads.",
   },
   {
     slug: "ui-ux-and-product-design",
     title: "UI/UX and Product Design",
     description:
-      "We combine research, creativity, and usability principles to design interfaces that enhance customer satisfaction and improve interaction.",
+      "Turn complex tasks into clear screens and journeys for websites, apps and dashboards.",
   },
   {
     slug: "branding-and-creative-design",
     title: "Branding and Creative Design",
     description:
-      "Data-driven digital marketing solutions designed to increase visibility, engagement, and business growth.",
+      "Create a recognisable visual identity and apply it across print, digital and social media.",
   },
 ];
 
@@ -72,31 +72,31 @@ export const primaryNav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   {
-    label: "Our Services",
+    label: "Services",
     href: "/services",
     children: services.map((s) => ({
       label: s.title,
       href: `/services/${s.slug}`,
     })),
   },
-  { label: "Our Work Flow", href: "/work-flow" },
+  { label: "Our Workflow", href: "/work-flow" },
+  {
+    label: "Case Studies",
+    href: "/case-studies",
+    children: caseStudies.map((c) => ({
+      label: c.title,
+      href: `/case-studies/${c.slug}`,
+    })),
+  },
   { label: "Careers", href: "/careers" },
-  // TEMPORARILY HIDDEN - remove the comment markers to show Case Studies again.
-  // {
-  //   label: "Case Studies",
-  //   href: "/case-studies",
-  //   children: caseStudies.map((c) => ({
-  //     label: c.title,
-  //     href: `/case-studies/${c.slug}`,
-  //   })),
-  // },
+  { label: "Contact Us", href: "/contact" },
 ] ;
 
 export const footerNav = {
   company: [
-    { label: "About Cx", href: "/about" },
+    { label: "About Us", href: "/about" },
+    { label: "Our Workflow", href: "/work-flow" },
     { label: "Careers", href: "/careers", badge: "Hiring" },
-    { label: "Our Work Flow", href: "/work-flow" },
     { label: "Contact Us", href: "/contact" },
   ],
   caseStudies: caseStudies.map((c) => ({
@@ -104,20 +104,20 @@ export const footerNav = {
     href: `/case-studies/${c.slug}`,
   })),
   services: [
-    { label: "Digital Marketing", href: "/services/digital-marketing" },
-    {
-      label: "Web and App Development",
-      href: "/services/web-and-app-development",
-    },
-    { label: "SEO & SEM", href: "/services/seo-and-sem" },
-    {
-      label: "Custom Software Solutions",
-      href: "/services/custom-software-solutions",
-    },
     {
       label: "UI/UX and Product Design",
       href: "/services/ui-ux-and-product-design",
     },
+    {
+      label: "Web and App Development",
+      href: "/services/web-and-app-development",
+    },
+    {
+      label: "Custom Software Solutions",
+      href: "/services/custom-software-solutions",
+    },
+    { label: "Digital Marketing", href: "/services/digital-marketing" },
+    { label: "SEO & SEM", href: "/services/seo-and-sem" },
     {
       label: "Branding and Creative Design",
       href: "/services/branding-and-creative-design",

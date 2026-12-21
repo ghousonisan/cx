@@ -227,9 +227,9 @@ export function AiStack() {
     <section className={styles.aiSection}>
       <Container className={styles.aiInner}>
         <SectionHeading
-          eyebrow={<EyebrowPill>AI Stack</EyebrowPill>}
+          eyebrow={<EyebrowPill>AI Tools</EyebrowPill>}
           title="How we use AI in our work"
-          subtitle="Powered by modern technologies, creative tools, and development frameworks that turn ambitious ideas into reality."
+          subtitle="We use AI to explore ideas, draft options and support repetitive tasks. Our team reviews the work before it becomes part of a client deliverable."
           className={styles.aiHeading}
         />
 
@@ -333,9 +333,9 @@ export function TechStack() {
       <Container>
         <div className={styles.techPanel}>
           <SectionHeading
-            eyebrow={<EyebrowPill tone="white">Tech Stack</EyebrowPill>}
-            title="The Technology Behind the Experience"
-            subtitle="Powered by modern technologies, creative tools, and development frameworks that turn ambitious ideas into reality."
+            eyebrow={<EyebrowPill tone="white">Technology</EyebrowPill>}
+            title="The tools behind your project"
+            subtitle="We choose design, development and marketing tools based on what your project needs and how your team will manage it after launch."
             tone="invert"
             className={styles.techHeading}
           />
@@ -361,8 +361,8 @@ export function ClosingCta() {
   return (
     <CtaPanel
       compact
-      title="Your Next Digital Move Starts Here."
-      body="We create tailored digital experiences that solve real business challenges, engage your audience, and create opportunities for growth."
+      title="Tell us what you want to build"
+      body="Share what you’re working on and where you need help. We’ll talk through the project and suggest a practical next step."
     />
   );
 }

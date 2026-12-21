@@ -5,11 +5,16 @@ import { asset } from "@/lib/assets";
 import { services } from "@/lib/site";
 import { useDialogClose } from "@/lib/use-dialog-close";
 import { useScrollLock } from "@/lib/use-scroll-lock";
-import { FieldError, phoneInputProps, useFormValidation } from "./form-validation";
+import { FieldError, SelectField, phoneInputProps, useFormValidation } from "./form-validation";
 import formStyles from "./form.module.css";
 import { CalendarCheckIcon, SuccessPopup } from "./success-popup";
 import projectStyles from "./start-project-modal.module.css";
 import styles from "./schedule-call.module.css";
+
+const serviceOptions = services.map((service) => ({
+  value: service.slug,
+  label: service.title,
+}));
 
 const ScheduleCallContext = createContext({ openScheduleCall: () => {} });
 
@@ -58,8 +63,8 @@ function ScheduleCallDialog({ onClose }) {
         plate="plateCall"
         compact
         icon={<CalendarCheckIcon />}
-        title="Request Received"
-        text="We'll reach out to schedule your call."
+        title="Call request received"
+        text="We’ll contact you to find a time."
       />
     );
   }
@@ -116,11 +121,11 @@ function ScheduleCallDialog({ onClose }) {
           >
             <div className={projectStyles.header}>
               <h2 id="schedule-call-title" className={projectStyles.title}>
-                Schedule a Call With Us
+                Request a free consultation
               </h2>
               <p className={projectStyles.subtitle}>
-                Let&apos;s talk about your project and find the right solution
-                together.
+                Tell us what you need help with. We’ll contact you to arrange a
+                call.
               </p>
             </div>
 
@@ -128,7 +133,7 @@ function ScheduleCallDialog({ onClose }) {
               <div className={formStyles.fields}>
                 <div className={formStyles.field}>
                   <label htmlFor="sc-name" className={formStyles.label}>
-                    Your Name
+                    Full name
                   </label>
                   <input
                     id="sc-name"
@@ -136,7 +141,7 @@ function ScheduleCallDialog({ onClose }) {
                     data-rule="text"
                     data-label="Name"
                     autoComplete="name"
-                    placeholder="Name"
+                    placeholder="Full name"
                     className={formStyles.input}
                     {...fieldProps("name")}
                   />
@@ -145,7 +150,7 @@ function ScheduleCallDialog({ onClose }) {
 
                 <div className={formStyles.field}>
                   <label htmlFor="sc-phone" className={formStyles.label}>
-                    Mobile Number
+                    Mobile number
                   </label>
                   <input
                     id="sc-phone"
@@ -160,33 +165,16 @@ function ScheduleCallDialog({ onClose }) {
 
                 <div className={formStyles.field}>
                   <label htmlFor="sc-service" className={formStyles.label}>
-                    Service Looking for
+                    Service you’re interested in
                   </label>
-                  <div className={formStyles.selectWrap}>
-                    <select
-                      id="sc-service"
-                      name="service"
-                      defaultValue=""
-                      data-rule="select"
-                      data-label="a service"
-                      className={formStyles.select}
-                      {...fieldProps("service")}
-                    >
-                      <option value="" disabled>
-                        Select Service
-                      </option>
-                      {services.map((service) => (
-                        <option key={service.slug} value={service.slug}>
-                          {service.title}
-                        </option>
-                      ))}
-                    </select>
-                    <img
-                      src={asset.arrowUp01}
-                      alt=""
-                      className={formStyles.selectIcon}
-                    />
-                  </div>
+                  <SelectField
+                    id="sc-service"
+                    name="service"
+                    label="a service"
+                    placeholder="Select Service"
+                    options={serviceOptions}
+                    fieldProps={fieldProps("service")}
+                  />
                   <FieldError name="service" errors={errors} />
                 </div>
 
@@ -201,7 +189,7 @@ function ScheduleCallDialog({ onClose }) {
                 disabled={pending}
                 className={`${projectStyles.submit} ${styles.book}`}
               >
-                {pending ? "Sending…" : "Book Call"}
+                {pending ? "Sending…" : "Request a call"}
                 <img
                   src={asset.arrowRight02}
                   alt=""
