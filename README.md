@@ -36,15 +36,17 @@ src/
     home.jsx
     about.jsx about.module.css
     contact.jsx contact.module.css
-    work-flow.jsx work-flow.module.css
     services.jsx service-detail.jsx services.module.css
+    case-study.jsx                     /case-studies/<slug>, picks the study
     case-studies.jsx case-study-detail.jsx case-studies.module.css
+                                       older versions, not routed
     careers.jsx job-detail.jsx careers.module.css
     legal.jsx not-found.jsx
   components/
     header.jsx footer.jsx brand.jsx    site shell
     ui.jsx                             Container, buttons, SectionHeading
     home/                              the home page's sections
+    case-study/                        one component + CSS module per study
     faq.jsx marquee.jsx cta-panel.jsx legal-page.jsx
     contact-form.jsx application-form.jsx form.module.css
   lib/
@@ -111,6 +113,11 @@ the marketing text can be edited without touching layout code.
   validate and show their submitted state locally. The design does not specify
   an endpoint, so none is wired up — point them at an API or form service when
   one exists.
+- **The chatbox needs a key.** `public/chat.php` holds the assistant's
+  instructions and calls the Claude API. On the web host the key goes in
+  `chat-config.php`, one folder above `public_html` (copy
+  `server/chat-config.example.php`). For `npm run dev`, put
+  `CHAT_API_KEY=...` in `.env.local`. Never put it in `src/` or `public/`.
 - **Deploying needs an SPA fallback.** This is a client-rendered single-page
   app, so the host must serve `index.html` for any unmatched path, otherwise
   deep links like `/services/seo-and-sem` will 404 on refresh. On Netlify add

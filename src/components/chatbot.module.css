@@ -189,6 +189,22 @@
 
 .bubbleBot {
   border-radius: 0 8px 8px 8px;
+  white-space: pre-line;
+}
+
+.whatsapp {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 61px;
+  background: #0b7a43;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.whatsapp:hover {
+  background: #075e34;
 }
 
 .bubbleUser {

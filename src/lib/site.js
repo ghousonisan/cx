@@ -79,7 +79,6 @@ export const primaryNav = [
       href: `/services/${s.slug}`,
     })),
   },
-  { label: "Our Work Flow", href: "/work-flow" },
   { label: "Careers", href: "/careers" },
   // TEMPORARILY HIDDEN - remove the comment markers to show Case Studies again.
   // {
@@ -96,7 +95,6 @@ export const footerNav = {
   company: [
     { label: "About Cx", href: "/about" },
     { label: "Careers", href: "/careers", badge: "Hiring" },
-    { label: "Our Work Flow", href: "/work-flow" },
     { label: "Contact Us", href: "/contact" },
   ],
   caseStudies: caseStudies.map((c) => ({

@@ -1,10 +1,9 @@
 import { usePageMeta } from "@/lib/use-page-meta";
-import { Hero } from "@/components/home/hero";
-import { Clients } from "@/components/home/clients";
-import { Impact, WhyChooseUs } from "@/components/home/impact";
-import { Services } from "@/components/home/services";
-import { AiStack, ClosingCta, TechStack } from "@/components/home/stacks";
-import { Testimonials } from "@/components/home/testimonials";
+import { PortfolioClients } from "@/components/home/portfolio/clients";
+import { Explorer } from "@/components/home/portfolio/explorer";
+import { PortfolioHero } from "@/components/home/portfolio/hero";
+import { WhatWeBuild } from "@/components/home/portfolio/what-we-build";
+import shared from "@/components/home/portfolio/shared.module.css";
 
 export default function HomePage() {
   usePageMeta(
@@ -13,16 +12,11 @@ export default function HomePage() {
   );
 
   return (
-    <>
-      <Hero />
-      <Clients />
-      <Impact />
-      <WhyChooseUs />
-      <Services />
-      <AiStack />
-      <TechStack />
-      <Testimonials />
-      <ClosingCta />
-    </>
+    <div className={shared.page}>
+      <PortfolioHero />
+      <PortfolioClients />
+      <WhatWeBuild />
+      <Explorer />
+    </div>
   );
 }

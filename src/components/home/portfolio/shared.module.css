@@ -1,0 +1,399 @@
+/* ------------------------------------------------------------------ *
+ * Units used by every portfolio section:
+ *   --g  the side margin: the site-wide page gutter
+ *   --u  one pixel of the design, whose content is 1240px wide between its
+ *        margins; scaled so that content always fills the page gutters
+ *   --k  the same on desktop, a plain pixel below 1200px (padding, cards)
+ *   --t  --k for type, held back on very wide screens
+ * ------------------------------------------------------------------ */
+.page {
+  --g: var(--page-gutter);
+  --u: calc((100vw - 2 * var(--g)) / 1240);
+  --k: 1px;
+  --t: 1px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--color-navy);
+}
+
+.wrap {
+  width: 100%;
+  padding-inline: var(--g);
+}
+
+.wide {
+  display: none;
+}
+
+/* --- Screens -------------------------------------------------------- */
+
+.browser {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 814 / 518;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: calc(var(--w) * 0.01455);
+  background: var(--frame-bg, #ffffff);
+}
+
+.browserShot {
+  position: absolute;
+  top: 4.86%;
+  left: 0;
+  width: 100%;
+  height: 98.2%;
+  object-fit: cover;
+}
+
+.browserBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4.857%;
+}
+
+.phone {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 234 / 483.6;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: calc(var(--w) * 0.02333) solid var(--phone-frame, #111827);
+  border-radius: calc(var(--w) * 0.11333);
+  background: var(--phone-frame, #111827);
+}
+
+/* The screenshot fills the whole phone and sits under its border. */
+.phoneShot {
+  position: absolute;
+  top: calc(var(--w) * -0.02333);
+  left: calc(var(--w) * -0.02333);
+  width: var(--w);
+  max-width: none;
+  height: calc(var(--w) * 2.06667);
+  object-fit: cover;
+}
+
+/* --- Category heading ----------------------------------------------- */
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heading h2 {
+  color: var(--color-navy);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.heading p {
+  color: var(--color-body);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.headingBig h2 {
+  font-size: 44px;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+/* --- Actions, tags, chips ------------------------------------------- */
+
+.action {
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.arrow,
+.arrowOut {
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.sample {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fff1cc;
+  color: #7a5200;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sampleSmall {
+  height: 26px;
+  padding: 0 12px;
+  font-family: "Inter", var(--font-outfit);
+  font-size: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* --- Tiles ---------------------------------------------------------- */
+
+.tiles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tiles span {
+  position: absolute;
+  border-start-end-radius: calc(72 * var(--k));
+  border-end-start-radius: calc(72 * var(--k));
+}
+
+/* --- Client marks --------------------------------------------------- */
+
+.ak57 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.214em;
+  color: #0e0e0e;
+}
+
+.ak57 img {
+  width: 0.875em;
+  height: 1em;
+  object-fit: cover;
+}
+
+.ak57 > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.142em;
+}
+
+.ak57 b {
+  font-family: var(--font-anton);
+  font-size: 0.5em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.ak57 small {
+  opacity: 0.62;
+  font-family: "Inter", var(--font-outfit);
+  font-size: 0.1786em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.inilaxa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.333em;
+}
+
+.inilaxa img {
+  width: 1.111em;
+  height: 1em;
+}
+
+.inilaxa b {
+  color: #dab77d;
+  font-family: "Montserrat", var(--font-outfit);
+  font-size: 0.667em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+}
+
+.sk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  line-height: 1;
+}
+
+.sk b {
+  color: #e0a935;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+.sk span {
+  color: #ffffff;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.cropped {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cropped img {
+  position: absolute;
+  top: var(--top, 0);
+  left: var(--left, 0);
+  width: var(--img-w, 100%);
+  max-width: none;
+  height: var(--img-h, 100%);
+}
+
+/* --- Whole-card link ------------------------------------------------- */
+
+/* Copy that sits above the link lets clicks through, except on its own links. */
+.cardLink {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardLink ~ * {
+  pointer-events: none;
+}
+
+.cardLink ~ * a {
+  pointer-events: auto;
+}
+
+/* --- Card hover: the screen lifts, the arrow moves ------------------- */
+
+.lift {
+  transition: translate 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .hoverCard:hover .lift {
+    translate: 0 -8px;
+  }
+
+  .action:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .action:hover .arrowOut {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoverCard:hover .lift,
+  .action:hover .arrow,
+  .action:hover .arrowOut {
+    translate: none;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .wide {
+    display: inline;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .heading {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .heading h2 {
+    max-width: calc(640 * var(--k));
+    font-size: 44px;
+  }
+
+  .heading p {
+    width: 40%;
+    max-width: calc(420 * var(--k));
+    flex-shrink: 0;
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .headingBig {
+    align-items: flex-start;
+  }
+
+  .headingBig h2 {
+    max-width: none;
+    font-size: 56px;
+  }
+
+  .headingBig p {
+    padding-top: calc(12 * var(--k));
+    font-size: max(16px, calc(20 * var(--t)));
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    --k: var(--u);
+    --t: min(var(--u), 1.2px);
+  }
+
+  .heading h2 {
+    font-size: calc(48 * var(--t));
+  }
+
+  .headingBig h2 {
+    font-size: calc(72 * var(--t));
+  }
+
+  .action {
+    min-height: 0;
+    gap: calc(8 * var(--k));
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .chip {
+    font-size: max(13px, calc(14 * var(--t)));
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .heading h2 {
+    letter-spacing: -0.012em;
+  }
+
+  .headingBig {
+    gap: 16px;
+  }
+
+  .headingBig h2 {
+    font-size: clamp(36px, 10.2vw, 42px);
+    line-height: 1.06;
+    letter-spacing: -0.016em;
+  }
+}

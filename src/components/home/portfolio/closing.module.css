@@ -1,0 +1,173 @@
+.outer {
+  background: var(--color-white);
+}
+
+.onGrey {
+  background: var(--color-white-2);
+}
+
+.section {
+  position: relative;
+  padding-block: 80px 32px;
+  overflow: hidden;
+  border-start-start-radius: 40px;
+  border-start-end-radius: 40px;
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.tiles {
+  --tw: 200px;
+  --th: 180px;
+}
+
+.tiles span {
+  top: calc(-40 * var(--k) + var(--row) * (var(--th) + 4px));
+  left: calc(-20 * var(--k) + var(--col) * (var(--tw) + 4px));
+  width: var(--tw);
+  height: var(--th);
+  background: linear-gradient(127.57deg, rgba(63, 134, 240, 0.13), rgba(63, 134, 240, 0));
+}
+
+.tiles span:nth-child(5n + 1) { --col: 0; }
+.tiles span:nth-child(5n + 2) { --col: 1; }
+.tiles span:nth-child(5n + 3) { --col: 2; }
+.tiles span:nth-child(5n + 4) { --col: 3; }
+.tiles span:nth-child(5n) { --col: 4; }
+.tiles span:nth-child(n) { --row: 0; }
+.tiles span:nth-child(n + 6) { --row: 1; }
+.tiles span:nth-child(n + 11) { --row: 2; }
+
+.inner {
+  position: relative;
+}
+
+.section h2 {
+  font-size: clamp(42px, 13.1vw, 54px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+.section p {
+  margin-top: 56px;
+  color: #c9d4e8;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 48px;
+}
+
+.button {
+  min-height: 52px;
+}
+
+.outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 1px solid #ffffff66;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.outlined:hover {
+  border-color: var(--color-white);
+  background: #ffffff14;
+}
+
+/* 40px footer margin + its 52px corner radius. */
+.underFooter {
+  height: 93px;
+  /* Overlaps by a pixel so no seam shows at fractional sizes. */
+  margin-block: -1px -92px;
+  background: var(--color-navy);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: calc(110 * var(--k)) calc(64 * var(--k));
+    border-start-start-radius: calc(72 * var(--k));
+    border-start-end-radius: calc(72 * var(--k));
+  }
+
+  .tiles {
+    --tw: calc(300 * var(--k));
+    --th: calc(260 * var(--k));
+  }
+
+  .section h2 {
+    font-size: 84px;
+  }
+
+  .section p {
+    max-width: calc(560 * var(--k));
+    margin-top: calc(48 * var(--k));
+    font-size: max(17px, calc(22 * var(--t)));
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: calc(40 * var(--k));
+  }
+
+  .button {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .section h2 {
+    font-size: calc(112 * var(--t));
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 76px 18px;
+  }
+
+  .section h2 {
+    font-size: clamp(40px, 12.62vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+  }
+
+  .section p {
+    max-width: 360px;
+    margin-top: 68px;
+  }
+
+  .buttons {
+    margin-top: 61px;
+  }
+}
+
+/* Two columns of four tiles. */
+@media (max-width: 479px) {
+  .tiles span {
+    top: calc(-20px + var(--row) * 184px);
+    left: calc(-10px + var(--col) * 204px);
+    border-start-end-radius: 48px;
+    border-end-start-radius: 48px;
+    background: linear-gradient(127.57deg, rgba(63, 134, 240, 0.14), rgba(63, 134, 240, 0));
+  }
+
+  .tiles span:nth-child(odd) { --col: 0; }
+  .tiles span:nth-child(even) { --col: 1; }
+  .tiles span:nth-child(n) { --row: 0; }
+  .tiles span:nth-child(n + 3) { --row: 1; }
+  .tiles span:nth-child(n + 5) { --row: 2; }
+  .tiles span:nth-child(n + 7) { --row: 3; }
+  .tiles span:nth-child(n + 9) { display: none; }
+}

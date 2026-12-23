@@ -1,0 +1,283 @@
+.clients {
+  padding-block: 40px 44px;
+  background: var(--color-white);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top h2 {
+  color: var(--color-body);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.pause {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--color-grey-1);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 14px;
+  transition: border-color 0.25s;
+}
+
+.pause:hover {
+  border-color: var(--color-grey-2);
+}
+
+.pause img {
+  width: 14px;
+  height: 14px;
+}
+
+.pause > span:last-child {
+  display: none;
+}
+
+.playIcon {
+  width: 11px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.viewport {
+  --size: 0.8px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.viewport::before,
+.viewport::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 56px;
+  background: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.viewport::before {
+  display: none;
+  right: auto;
+  left: 0;
+  background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: travel 24s linear infinite;
+}
+
+.viewport:hover .track,
+.paused {
+  animation-play-state: paused;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.logos li {
+  flex-shrink: 0;
+}
+
+.mukkani {
+  --img-h: 168.64%;
+  --top: -36.45%;
+  width: calc(155.32 * var(--size));
+  height: calc(50 * var(--size));
+}
+
+.nesswa {
+  --img-h: 109.55%;
+  --left: 0.42%;
+  --top: -3.2%;
+  width: calc(125.1 * var(--size));
+  height: calc(62 * var(--size));
+}
+
+.ak57 {
+  font-size: calc(50 * var(--size));
+}
+
+.inilaxa {
+  font-size: calc(44 * var(--size));
+}
+
+.name {
+  color: var(--color-body);
+  font-size: calc(26 * var(--size));
+  font-weight: 500;
+}
+
+.motherTerasa {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--size));
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.motherTerasaLogo {
+  --img-h: 109.59%;
+  --img-w: 103.67%;
+  --left: -1.54%;
+  --top: -4.33%;
+  width: calc(47.1 * var(--size));
+  height: calc(47.1 * var(--size));
+}
+
+.motherTerasa > span:last-child {
+  display: flex;
+  flex-direction: column;
+  color: #062075;
+  font-size: calc(11.36 * var(--size));
+  font-weight: 500;
+  letter-spacing: 0.07em;
+}
+
+.motherTerasa b {
+  color: #0721a0;
+  font-size: calc(17.85 * var(--size));
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.motherTerasa small {
+  color: #d88e0f;
+  font-size: calc(5.68 * var(--size));
+  letter-spacing: 0;
+}
+
+.zaikhaa {
+  --img-h: 269.05%;
+  --img-w: 106.6%;
+  --left: -3.3%;
+  --top: -91.67%;
+  width: calc(141.3 * var(--size));
+  height: calc(56 * var(--size));
+}
+
+@keyframes travel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .clients {
+    padding-block: calc(60 * var(--k)) calc(62 * var(--k));
+  }
+
+  .top h2 {
+    font-size: max(17px, calc(20 * var(--t)));
+  }
+
+  .pause {
+    width: auto;
+    height: auto;
+    padding: 8px 14px;
+  }
+
+  .pause > span:last-child {
+    display: inline;
+  }
+
+  .viewport {
+    --size: var(--k);
+    margin-top: calc(34 * var(--k));
+  }
+
+  .viewport::before {
+    display: block;
+  }
+
+  .viewport::before,
+  .viewport::after {
+    width: calc(180 * var(--u));
+  }
+
+  .logos {
+    gap: calc(92 * var(--k));
+    padding-right: calc(92 * var(--k));
+  }
+}
+
+/* No travel: the logos sit in a wrapped row instead. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .logos {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
+    padding-inline: var(--g);
+  }
+
+  .copy,
+  .pause,
+  .viewport::before,
+  .viewport::after {
+    display: none;
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .clients {
+    padding-block: 36px 38px;
+  }
+
+  .pause img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .viewport {
+    --size: 0.774px;
+    margin-top: 24px;
+  }
+
+  .mukkani {
+    width: 124.3px;
+    height: 40px;
+  }
+
+  .ak57 {
+    font-size: 38px;
+  }
+
+  .inilaxa {
+    font-size: 30px;
+  }
+}
+
+/* The strip starts on the page margin; both sides still add up to one gap. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .logos {
+    padding-inline: 20px 28px;
+  }
+}

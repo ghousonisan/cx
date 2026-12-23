@@ -1,0 +1,647 @@
+.page {
+  --w: 1320;
+  --bg: #0e0e0e;
+  --fg: #ffffff;
+  --btn-bg: #f5f011;
+  --btn-fg: #0e0e0e;
+  --shadow: #0a0a1466;
+  --strip: calc(29 * var(--u));
+  font-family: "Inter",var(--font-outfit);
+}
+
+.page h1,.page h2,.word,.number {
+  font-family: var(--font-anton);
+  font-weight: 400;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 56px;
+}
+
+.visit {
+  font-weight: 700;
+}
+
+.back {
+  min-height: 32px;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: max(130px,calc(140 * var(--u)));
+  padding-bottom: calc(48 * var(--u));
+}
+
+.watermark {
+  position: absolute;
+  top: calc(60 * var(--u));
+  left: calc(-10 * var(--u));
+  color: #1c1c1a;
+  font-family: var(--font-anton);
+  font-size: calc(250 * var(--u));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hero h1 {
+  position: relative;
+  font-size: calc(59 * var(--u));
+  white-space: nowrap;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 span + span {
+  margin-top: calc(4 * var(--u));
+  color: #f5f011;
+}
+
+.hero p {
+  position: relative;
+  max-width: calc(360 * var(--u));
+  margin-top: calc(18 * var(--u));
+  color: #cfcec8;
+  font-size: max(15px, calc(18 * var(--t)));
+  line-height: 1.5;
+}
+
+.sun {
+  position: relative;
+  width: calc(356 * var(--u));
+  height: calc(352 * var(--u));
+  margin: calc(44 * var(--u)) auto 0;
+}
+
+.sun::before {
+  content: "";
+  position: absolute;
+  top: calc(12 * var(--u));
+  left: 0;
+  width: calc(340 * var(--u));
+  height: calc(340 * var(--u));
+  border-radius: 50%;
+  background: #f5f011;
+}
+
+.sun img {
+  position: absolute;
+  top: 0;
+  left: calc(24 * var(--u));
+  width: calc(332 * var(--u));
+  height: calc(332 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ticker {
+  overflow: hidden;
+  background: #f5f011;
+  color: #0e0e0e;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 26s linear infinite;
+}
+
+.track ul {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(39 * var(--u));
+  padding-right: calc(39 * var(--u));
+  font-family: var(--font-anton);
+  font-size: calc(36.3 * var(--u));
+  line-height: calc(75 * var(--u));
+  white-space: nowrap;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Two buyers */
+.buyers {
+  color: #0e0e0e;
+}
+
+.retail,.wholesale {
+  position: relative;
+  overflow: hidden;
+}
+
+.retail {
+  height: calc(640 * var(--u));
+  background: #f5f4ee;
+}
+
+.wholesale {
+  height: calc(690 * var(--u));
+  background: #f5f011;
+}
+
+.number {
+  position: absolute;
+  top: calc(-4 * var(--u));
+  left: calc(16 * var(--u));
+  font-size: calc(240 * var(--u));
+  line-height: 1.2;
+}
+
+.word {
+  position: absolute;
+  top: calc(196 * var(--u));
+  left: calc(124 * var(--u));
+  font-size: calc(60 * var(--u));
+}
+
+.wholesale .number {
+  font-size: calc(232 * var(--u));
+}
+
+.wholesale .word {
+  top: calc(268 * var(--u));
+  left: var(--g);
+}
+
+.retail p,.wholesale p {
+  position: absolute;
+  top: calc(300 * var(--u));
+  left: var(--g);
+  width: calc(360 * var(--u));
+  font-size: max(15px, calc(18 * var(--t)));
+  line-height: 1.5;
+}
+
+.wholesale p {
+  top: calc(356 * var(--u));
+}
+
+.cloth {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(to right,transparent 0 calc(22 * var(--u)),#0000000d calc(22 * var(--u)) calc(23 * var(--u))) var(--c);
+  background-color: var(--c);
+}
+
+.cloth::after {
+  content: "";
+  position: absolute;
+  top: calc(-10 * var(--u));
+  bottom: calc(-10 * var(--u));
+  right: calc(14 * var(--u));
+  width: var(--strip);
+  background: linear-gradient(to right,#b98a1e,#f3dc8a);
+  box-shadow: 0 0 0 calc(5 * var(--u)) var(--c),0 0 0 calc(8 * var(--u)) #8a6410;
+}
+
+.gold {
+  --strip: calc(40 * var(--u));
+  position: absolute;
+  top: calc(413 * var(--u));
+  left: var(--g);
+  width: calc(180 * var(--u));
+  height: calc(400 * var(--u));
+}
+
+.phone {
+  --w: calc(202 * var(--u));
+  position: absolute;
+  top: calc(391 * var(--u));
+  left: calc(190 * var(--u));
+}
+
+.bundles {
+  --strip: calc(26 * var(--u));
+  position: absolute;
+  top: calc(442 * var(--u));
+  left: var(--g);
+  display: flex;
+}
+
+.bundles .cloth {
+  width: calc(110 * var(--u));
+  height: calc(400 * var(--u));
+  flex-shrink: 0;
+  margin-right: calc(-44 * var(--u));
+}
+
+.bundles .cloth:nth-child(even) {
+  margin-top: calc(20 * var(--u));
+}
+
+/* Wholesale module */
+.module {
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(72 * var(--u)) calc(60 * var(--u));
+  background: linear-gradient(to top,#f5f011 calc(318 * var(--u)),transparent calc(318 * var(--u)));
+}
+
+.module h2 {
+  font-size: calc(50 * var(--u));
+  line-height: 1.08;
+}
+
+.module p {
+  max-width: calc(360 * var(--u));
+  margin-top: calc(16 * var(--u));
+  color: #cfcec8;
+  font-size: max(15px, calc(18 * var(--t)));
+  line-height: 1.5;
+}
+
+.module img {
+  width: calc(760 * var(--u));
+  max-width: none;
+  height: auto;
+  margin-top: calc(36 * var(--u));
+  border-radius: calc(11 * var(--u));
+  box-shadow: 0 calc(30 * var(--u)) calc(70 * var(--u)) #0a0a1480;
+}
+
+/* Price ladder */
+.ladder {
+  padding-block: calc(72 * var(--u));
+  background: #f5f4ee;
+  color: #0e0e0e;
+}
+
+.ladder h2 {
+  font-size: calc(58 * var(--u));
+}
+
+.ladder ol {
+  display: grid;
+  gap: calc(10 * var(--u));
+  margin-top: calc(30 * var(--u));
+}
+
+.ladder li {
+  display: flex;
+  width: var(--nw);
+  height: calc(104 * var(--u));
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(18 * var(--u)) calc(16 * var(--u));
+  background: var(--tb);
+  color: var(--tf);
+}
+
+.ladder li b {
+  font-family: var(--font-anton);
+  font-size: calc(46 * var(--u));
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ladder li span {
+  display: flex;
+  width: calc(100 * var(--u));
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: max(13px, calc(14 * var(--t)));
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.ladder li strong {
+  font-weight: 700;
+}
+
+/* Colours */
+.colours {
+  position: relative;
+}
+
+.colours h2 {
+  padding: calc(24 * var(--u)) var(--g) calc(26 * var(--u));
+  color: #f5f011;
+  font-size: calc(54 * var(--u));
+}
+
+.strips {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+}
+
+.strips .cloth {
+  --strip: calc(16 * var(--u));
+  height: calc(340 * var(--u));
+}
+
+.strips span {
+  position: absolute;
+  bottom: calc(16 * var(--u));
+  left: calc(12 * var(--u));
+  color: #0e0e0e;
+  font-size: max(15px, calc(16 * var(--t)));
+  font-weight: 700;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Screens */
+.store {
+  position: relative;
+  overflow: hidden;
+  height: calc(755 * var(--u));
+  background: #f5f011;
+}
+
+.storeDesktop {
+  --w: calc(100% - 2 * var(--g));
+  position: absolute;
+  top: calc(64 * var(--u));
+  left: var(--g);
+}
+
+.storeMobile {
+  --w: calc(232 * var(--u));
+  position: absolute;
+  top: calc(220 * var(--u));
+  right: var(--g);
+}
+
+.cta h2 {
+  font-size: calc(58 * var(--u));
+}
+
+.cta .button {
+  min-height: 72px;
+  padding-inline: 40px;
+  border-radius: 36px;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .logo {
+    font-size: calc(56 * var(--u));
+  }
+
+  .visit {
+    border-radius: 30px;
+    font-size: max(15px, calc(15 * var(--t)));
+  }
+
+  .back {
+    margin-top: 0;
+    font-size: max(15px, calc(16 * var(--t)));
+  }
+
+  .bar {
+    top: calc(36 * var(--u));
+  }
+
+  .hero {
+    height: calc(1000 * var(--u));
+    padding-block: calc(330 * var(--u)) 0;
+  }
+
+  .watermark {
+    top: calc(-60 * var(--u));
+    left: calc(-20 * var(--u));
+    font-size: calc(760 * var(--u));
+  }
+
+  .hero h1 {
+    font-size: calc(146 * var(--u));
+  }
+
+  .hero h1 span + span {
+    margin-top: calc(6 * var(--u));
+  }
+
+  .hero p {
+    max-width: calc(520 * var(--u));
+    margin-top: calc(56 * var(--u));
+    font-size: max(15px, calc(22 * var(--t)));
+  }
+
+  .sun {
+    position: absolute;
+    top: calc(368 * var(--u));
+    left: calc(940 * var(--u));
+    width: calc(524 * var(--u));
+    height: calc(518 * var(--u));
+    margin: 0;
+  }
+
+  .sun::before {
+    top: calc(18 * var(--u));
+    width: calc(500 * var(--u));
+    height: calc(500 * var(--u));
+  }
+
+  .sun img {
+    left: calc(36 * var(--u));
+    width: calc(488 * var(--u));
+    height: calc(488 * var(--u));
+  }
+
+  .track ul {
+    gap: calc(56 * var(--u));
+    padding-right: calc(56 * var(--u));
+    font-size: calc(52 * var(--u));
+    line-height: calc(110 * var(--u));
+  }
+
+  .buyers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .retail,.wholesale {
+    height: calc(960 * var(--u));
+  }
+
+  .number,.wholesale .number {
+    top: calc(-10 * var(--u));
+    left: calc(var(--g) - 8 * var(--u));
+    font-size: calc(420 * var(--u));
+  }
+
+  .wholesale .number {
+    left: calc(52 * var(--u));
+  }
+
+  .word {
+    top: calc(300 * var(--u));
+    left: calc(var(--g) + 210 * var(--u));
+    font-size: calc(84 * var(--u));
+  }
+
+  .wholesale .word {
+    top: calc(502 * var(--u));
+    left: calc(470 * var(--u));
+  }
+
+  .retail p,.wholesale p {
+    top: calc(500 * var(--u));
+    width: calc(480 * var(--u));
+    font-size: max(15px, calc(22 * var(--t)));
+  }
+
+  .wholesale p {
+    left: calc(60 * var(--u));
+    width: calc(380 * var(--u));
+  }
+
+  .gold {
+    top: calc(680 * var(--u));
+    width: calc(200 * var(--u));
+  }
+
+  .phone {
+    --w: calc(330 * var(--u));
+    top: calc(650 * var(--u));
+    left: calc(var(--g) + 270 * var(--u));
+  }
+
+  .bundles {
+    top: calc(680 * var(--u));
+    left: calc(60 * var(--u));
+  }
+
+  .bundles .cloth {
+    margin-right: calc(-42 * var(--u));
+  }
+
+  .bundles .cloth:nth-child(even) {
+    margin-top: calc(24 * var(--u));
+  }
+
+  .module {
+    height: calc(1330 * var(--u));
+    padding-block: calc(110 * var(--u)) 0;
+    background: linear-gradient(to top,#f5f011 calc(560 * var(--u)),transparent calc(560 * var(--u)));
+  }
+
+  .module h2 {
+    font-size: calc(140 * var(--u));
+  }
+
+  .module p {
+    position: absolute;
+    top: calc(140 * var(--u));
+    left: calc(var(--g) + 840 * var(--u));
+    width: calc(460 * var(--u));
+    max-width: none;
+    margin: 0;
+    font-size: max(15px, calc(22 * var(--t)));
+  }
+
+  .module img {
+    position: absolute;
+    top: calc(480 * var(--u));
+    left: calc(var(--g) + 60 * var(--u));
+    width: calc(1200 * var(--u));
+    margin: 0;
+    border-radius: calc(18 * var(--u));
+  }
+
+  .ladder {
+    padding-block: calc(100 * var(--u)) calc(98 * var(--u));
+  }
+
+  .ladder h2 {
+    font-size: calc(110 * var(--u));
+  }
+
+  .ladder ol {
+    gap: calc(16 * var(--u));
+    margin-top: calc(77 * var(--u));
+  }
+
+  .ladder li {
+    width: var(--dw);
+    height: calc(190 * var(--u));
+    padding: calc(32 * var(--u));
+  }
+
+  .ladder li b {
+    font-size: calc(120 * var(--u));
+  }
+
+  .ladder li span {
+    width: calc(160 * var(--u));
+    font-size: max(15px, calc(20 * var(--t)));
+  }
+
+  .colours h2 {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: calc(var(--g) + 800 * var(--u));
+    height: calc(250 * var(--u));
+    padding-block: calc(16 * var(--u));
+    background: #0e0e0e;
+    font-size: calc(92 * var(--u));
+  }
+
+  .strips {
+    grid-template-columns: repeat(10,1fr);
+  }
+
+  .strips .cloth {
+    --strip: calc(29 * var(--u));
+    height: calc(900 * var(--u));
+  }
+
+  .strips span {
+    bottom: calc(30 * var(--u));
+    left: calc(20 * var(--u));
+    font-size: max(15px, calc(22 * var(--t)));
+  }
+
+  .store {
+    height: calc(1000 * var(--u));
+  }
+
+  .storeDesktop {
+    --w: calc(1080 * var(--u));
+    top: calc(140 * var(--u));
+    left: calc(-60 * var(--u));
+  }
+
+  .storeMobile {
+    --w: calc(340 * var(--u));
+    top: calc(180 * var(--u));
+  }
+
+  .cta {
+    gap: calc(86 * var(--u));
+    padding-block: calc(90 * var(--u)) calc(138 * var(--u));
+  }
+
+  .cta h2 {
+    font-size: calc(120 * var(--u));
+    white-space: nowrap;
+  }
+
+  .cta .button {
+    font-size: max(15px, calc(20 * var(--t)));
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .track {
+    animation: none;
+  }
+}

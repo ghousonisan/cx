@@ -1,0 +1,153 @@
+.section {
+  padding-block: 48px 72px;
+  background: var(--color-white);
+}
+
+.title {
+  color: var(--color-navy);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.title br {
+  display: none;
+}
+
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.row {
+  display: contents;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px 13px 16px;
+  border: 1px solid #d9dee6;
+  border-radius: 100px;
+  color: var(--color-navy);
+  font-size: clamp(14px, 4.6vw, 17px);
+  line-height: 21px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+/* The icon is a mask, so it can follow the label's colour on hover. */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: var(--color-blue);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transition: background-color 0.25s;
+}
+
+.arrow {
+  display: none;
+}
+
+.tag:hover,
+.tag:focus-visible {
+  border-color: var(--color-blue);
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.tag:hover .icon,
+.tag:focus-visible .icon {
+  background: var(--color-white);
+}
+
+@media (min-width: 1200px) {
+  .section {
+    display: flex;
+    justify-content: space-between;
+    padding-block: calc(72 * var(--k)) calc(150 * var(--k));
+  }
+
+  .title {
+    font-size: calc(64 * var(--t));
+  }
+
+  .title br {
+    display: inline;
+  }
+
+  .rows {
+    width: calc(880 * var(--k));
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: calc(14 * var(--k));
+    margin-top: 0;
+  }
+
+  .row {
+    display: flex;
+    gap: calc(14 * var(--k));
+  }
+
+  .tag {
+    gap: calc(14 * var(--k));
+    padding: calc(18 * var(--k)) calc(26 * var(--k)) calc(18 * var(--k)) calc(22 * var(--k));
+    font-size: calc(26 * var(--t));
+    line-height: calc(33 * var(--t));
+  }
+
+  .icon {
+    width: calc(26 * var(--k));
+    height: calc(26 * var(--k));
+  }
+
+  /* Folded away until hover, when the pill opens to make room for it. */
+  .arrow {
+    display: block;
+    width: calc(24 * var(--k));
+    max-width: 0;
+    height: calc(24 * var(--k));
+    margin-left: calc(-14 * var(--k));
+    object-fit: contain;
+    opacity: 0;
+    transition: max-width 0.25s var(--ease), margin 0.25s var(--ease), opacity 0.25s;
+  }
+
+  .tag:hover .arrow,
+  .tag:focus-visible .arrow {
+    max-width: calc(24 * var(--k));
+    margin-left: 0;
+    opacity: 1;
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .section {
+    padding-bottom: 80px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 50px;
+    letter-spacing: -0.012em;
+  }
+
+  .rows {
+    margin-top: 24px;
+  }
+
+  .tag {
+    padding-left: 15px;
+    letter-spacing: 0;
+  }
+}
