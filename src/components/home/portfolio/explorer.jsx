@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import { cx } from "@/lib/cx";
 import { FILTERS } from "@/lib/portfolio-content";
 import { Branding } from "./branding";
 import { Ecommerce, StoreDashboard } from "./ecommerce";
+import { Logos } from "./logos";
 import { Marketing } from "./marketing";
 import { MobileApps } from "./mobile-apps";
 import { Software } from "./software";
@@ -21,6 +22,7 @@ const SECTIONS = [
   { id: "mobile-apps", category: "mobile-apps", Section: MobileApps },
   { id: "websites", category: "websites", Section: Websites },
   { id: "branding", category: "branding", Section: Branding },
+  { id: "logos", category: "branding", Section: Logos },
   { id: "marketing", category: "marketing", Section: Marketing },
 ];
 
@@ -31,32 +33,12 @@ export function Explorer() {
   // faded, and only then does the page close the gap.
   const [active, setActive] = useState("all");
   const [shown, setShown] = useState("all");
-  const resultsRef = useRef(null);
-  const barRef = useRef(null);
 
   useEffect(() => {
     if (active === shown) return undefined;
     const timer = setTimeout(() => setShown(active), FADE_MS);
     return () => clearTimeout(timer);
   }, [active, shown]);
-
-  // Filtering from far down the page would otherwise leave the reader past
-  // the end of the shorter list.
-  const firstRun = useRef(true);
-  useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
-    // Where the bar rests when stuck, not where it is now: near the end of a
-    // short list its container pushes it off the top.
-    const bar = barRef.current;
-    const barBottom = parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
-    const top = resultsRef.current.getBoundingClientRect().top;
-    if (top < barBottom) {
-      window.scrollTo({ top: window.scrollY + top - barBottom, behavior: "instant" });
-    }
-  }, [shown]);
 
   const select = (event, id) => {
     setActive(id);
@@ -72,23 +54,31 @@ export function Explorer() {
   return (
     <>
       <div className={styles.explorer}>
-        <section className={cx(shared.wrap, styles.intro)}>
+        <section data-scene className={cx(shared.wrap, styles.intro)}>
           <div>
-            <p className={styles.eyebrow}>SELECTED WORK</p>
-            <h2>Explore Our Projects</h2>
+            <p data-move="fade" className={styles.eyebrow}>SELECTED WORK</p>
+            <h2>
+              {["Explore", "Our", "Projects"].map((word, index) => (
+                <Fragment key={word}>
+                  <span data-move="word" className={styles.word} style={{ "--i": index }}>{word}</span>{" "}
+                </Fragment>
+              ))}
+            </h2>
           </div>
-          <p className={styles.lead}>
+          <p data-move="fade" className={styles.lead} style={{ "--wait": "0.35s" }}>
             Discover how we’ve helped businesses across different industries
             solve challenges through technology and design.
           </p>
         </section>
 
-        <div ref={barRef} className={cx(shared.wrap, styles.bar)}>
-          <div className={styles.filters} role="group" aria-label="Filter projects by type">
-            {FILTERS.map(({ id, label }) => (
+        <div className={cx(shared.wrap, styles.bar)}>
+          <div data-scene className={styles.filters} role="group" aria-label="Filter projects by type">
+            {FILTERS.map(({ id, label }, index) => (
               <button
                 key={id}
                 type="button"
+                data-move="chip"
+                style={{ "--i": index }}
                 aria-pressed={active === id}
                 className={cx(styles.filter, active === id && styles.active)}
                 onClick={(event) => select(event, id)}
@@ -99,7 +89,7 @@ export function Explorer() {
           </div>
         </div>
 
-        <div ref={resultsRef}>
+        <div>
           {SECTIONS.map(({ id, category, Section }) => (
             <div
               key={id}

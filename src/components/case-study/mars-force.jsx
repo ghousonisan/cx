@@ -1,5 +1,5 @@
 import { cx } from "@/lib/cx";
-import { Band, Desktop, kit, NextStep, TopBar } from "./kit";
+import { Band, Desktop, kit, NextStep, Page, TopBar } from "./kit";
 import styles from "./mars-force.module.css";
 
 const LINE = [
@@ -20,12 +20,14 @@ function Gauge({ radius, markOf, className }) {
       viewBox={`${-radius} ${-radius} ${radius * 2} ${radius * 1.52}`}
       className={cx(styles.gauge, className)}
       aria-hidden="true"
+      data-each="dial"
     >
       {MARKS.map((index) => {
         const { outer = radius, length, width } = markOf(index);
         return (
           <line
             key={index}
+            style={{ "--i": index }}
             y1={-outer}
             y2={length - outer}
             transform={`rotate(${index * 4 - 120})`}
@@ -47,30 +49,30 @@ const narrowMark = (index) => {
 
 export default function MarsForceStudy() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.hero}>
         <Gauge radius={650} markOf={wideMark} className={kit.wide} />
         <Gauge radius={195} markOf={narrowMark} className={kit.narrow} />
         <TopBar href="https://www.marsforce.in/" visit="Visit marsforce.in" theme={styles} />
-        <h1>
+        <h1 data-play="mask">
           The refill
           <br />
           knows first.
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           Smart refill prediction and automated delivery for oil and gas
           distributors, explained on one website.
         </p>
-        <Desktop src="mars-force-desktop.webp" bar="browser-bar-soft.svg" alt="Mars Force website on a laptop" eager className={styles.heroShot} />
+        <Desktop src="mars-force-desktop.webp" bar="browser-bar-soft.svg" alt="Mars Force website on a laptop" eager data-play="switch-on" style={{ "--wait": "0.3s" }} className={styles.heroShot} />
       </Band>
 
       <Band className={styles.line}>
-        <h2>
+        <h2 data-play="mask">
           One line, from
           <br />
           tank to doorstep.
         </h2>
-        <svg viewBox="0 -20 1440 220" preserveAspectRatio="none" fill="none" className={styles.pipeWide} aria-hidden="true">
+        <svg viewBox="0 -20 1440 220" preserveAspectRatio="none" fill="none" data-play="wipe" style={{ "--d": "2s" }} className={styles.pipeWide} aria-hidden="true">
           {[["#3fa535", 34], ["#b9f08a", 6]].map(([stroke, width]) => (
             <path
               key={stroke}
@@ -80,7 +82,7 @@ export default function MarsForceStudy() {
             />
           ))}
         </svg>
-        <svg viewBox="-20 0 80 570" fill="none" className={styles.pipe} aria-hidden="true">
+        <svg viewBox="-20 0 80 570" fill="none" data-play="road" style={{ "--d": "2s" }} className={styles.pipe} aria-hidden="true">
           {[["#3fa535", 24], ["#b9f08a", 5]].map(([stroke, width]) => (
             <path
               key={stroke}
@@ -90,7 +92,7 @@ export default function MarsForceStudy() {
             />
           ))}
         </svg>
-        <ol>
+        <ol data-each="valve" style={{ "--wait": "0.35s", "--gap": "0.5s" }}>
           {LINE.map(({ title, text }) => (
             <li key={title}>
               <span className={styles.valve} />
@@ -102,11 +104,11 @@ export default function MarsForceStudy() {
       </Band>
 
       <section className={styles.website}>
-        <Desktop src="mars-force-desktop.webp" bar="browser-bar-soft.svg" alt="Mars Force website" className={styles.site} />
+        <Desktop src="mars-force-desktop.webp" bar="browser-bar-soft.svg" alt="Mars Force website" data-play="switch-on" className={styles.site} />
       </section>
 
       <Band className={styles.checks}>
-        <header>
+        <header data-play="rise">
           <h2>
             Distributors check
             <br />
@@ -117,7 +119,7 @@ export default function MarsForceStudy() {
             Demo and Talk to our Team.
           </p>
         </header>
-        <ul>
+        <ul data-each="indicator" style={{ "--gap": "0.15s" }}>
           {MENU.map((name) => (
             <li key={name}>
               <h3>{name}</h3>
@@ -126,7 +128,7 @@ export default function MarsForceStudy() {
         </ul>
       </Band>
 
-      <NextStep title="Selling something technical?" action="Discuss your website" theme={styles} />
-    </div>
+      <NextStep title="Selling something technical?" action="Discuss your website" play="mask" theme={styles} />
+    </Page>
   );
 }

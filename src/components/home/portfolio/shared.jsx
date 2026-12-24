@@ -15,9 +15,9 @@ export function Copy({ wide, narrow }) {
 }
 
 /** Desktop screenshot in a browser window. Its width comes from `--w`. */
-export function BrowserFrame({ src, alt = "", bar = "browser-bar.svg", eager, className }) {
+export function BrowserFrame({ src, alt = "", bar = "browser-bar.svg", eager, className, ...rest }) {
   return (
-    <div className={cx(styles.browser, className)}>
+    <div className={cx(styles.browser, className)} {...rest}>
       <img src={art(src)} alt={alt} loading={eager ? "eager" : "lazy"} className={styles.browserShot} />
       <img src={art(bar)} alt="" className={styles.browserBar} />
     </div>
@@ -25,9 +25,9 @@ export function BrowserFrame({ src, alt = "", bar = "browser-bar.svg", eager, cl
 }
 
 /** Mobile screenshot in a phone body. Its width comes from `--w`. */
-export function PhoneFrame({ src, alt = "", eager, className }) {
+export function PhoneFrame({ src, alt = "", eager, className, ...rest }) {
   return (
-    <div className={cx(styles.phone, className)}>
+    <div className={cx(styles.phone, className)} {...rest}>
       <img src={art(src)} alt={alt} loading={eager ? "eager" : "lazy"} className={styles.phoneShot} />
     </div>
   );
@@ -36,9 +36,9 @@ export function PhoneFrame({ src, alt = "", eager, className }) {
 /** Category title with its supporting line. `big` is the 72px version. */
 export function CategoryHeading({ title, children, big = false, className }) {
   return (
-    <header className={cx(styles.heading, big && styles.headingBig, className)}>
-      <h2>{title}</h2>
-      <p>{children}</p>
+    <header data-scene className={cx(styles.heading, big && styles.headingBig, className)}>
+      <h2 data-move="title">{title}</h2>
+      <p data-move="fade" style={{ "--wait": "0.2s" }}>{children}</p>
     </header>
   );
 }
@@ -120,7 +120,7 @@ export function StatusChip({ children, dot, className }) {
 /** Decorative rounded tiles behind a dark or tinted panel. */
 export function Tiles({ count, className }) {
   return (
-    <div className={cx(styles.tiles, className)} aria-hidden="true">
+    <div data-tiles className={cx(styles.tiles, className)} aria-hidden="true">
       {Array.from({ length: count }, (_, index) => (
         <span key={index} />
       ))}
@@ -130,9 +130,9 @@ export function Tiles({ count, className }) {
 
 /* --- Client marks. Each scales from the font size of its wrapper. --- */
 
-export function Ak57Brand({ className }) {
+export function Ak57Brand({ className, ...rest }) {
   return (
-    <span className={cx(styles.ak57, className)}>
+    <span className={cx(styles.ak57, className)} {...rest}>
       <img src={art("logo-ak57.webp")} alt="" />
       <span>
         <b>AK57</b>

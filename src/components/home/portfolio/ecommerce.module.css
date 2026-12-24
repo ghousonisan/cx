@@ -140,6 +140,13 @@
   color: #234a2b;
 }
 
+/* The text keeps the slower pace of the pictures beside it. */
+.ak57 .copy,
+.inilaxa .copy,
+.arugamanga .arugamangaCopy {
+  --time: 1.5s;
+}
+
 @media (max-width: 767px) {
   /* Photo in the lower part, blended into the card behind the text. */
   .mangoes {
@@ -160,6 +167,25 @@
   overflow: hidden;
   border-radius: 40px;
   background: #e9f3ff;
+}
+
+/* A slower, softer pace than the rest of the page. */
+.dashboard [data-move] {
+  --curve: cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.dashboard [data-move="title"],
+.dashboard [data-move="fade"] {
+  --time: 1.6s;
+}
+
+.dashboard [data-move="lid"],
+.dashboard [data-move="rise"] {
+  --time: 2.2s;
+}
+
+.dashboard [data-move="ding"] {
+  --time: 1.4s;
 }
 
 .stage {

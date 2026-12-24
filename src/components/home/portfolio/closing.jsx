@@ -14,18 +14,18 @@ export function Closing({ onGrey }) {
   return (
     <>
       <div className={cx(styles.outer, onGrey && styles.onGrey)}>
-        <section className={cx(shared.wrap, styles.section)}>
+        <section data-scene className={cx(shared.wrap, styles.section)}>
           <Tiles count={15} className={styles.tiles} />
           <div className={styles.inner}>
-            <h2>
+            <h2 data-move="title" style={{ "--time": "1.3s" }}>
               Your Business <br />
               Could Be Next.
             </h2>
-            <p>
+            <p data-move="fade" style={{ "--wait": "0.3s" }}>
               Tell us what slows your business down. We’ll help you find a
               better way to work through technology and design.
             </p>
-            <div className={styles.buttons}>
+            <div data-move="fade" className={styles.buttons} style={{ "--wait": "0.5s" }}>
               <PrimaryButton onClick={() => openModal()} className={styles.button}>
                 Let’s Discuss Your Project
               </PrimaryButton>

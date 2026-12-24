@@ -13,7 +13,7 @@ export function PortfolioHero() {
   const seen = useInView(screensRef);
 
   return (
-    <section className={styles.hero}>
+    <section data-scene className={styles.hero}>
       <Tiles count={25} className={styles.tiles} />
 
       <div className={cx(shared.wrap, styles.inner)}>

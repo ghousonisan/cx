@@ -28,13 +28,13 @@ function SiteRow({ site, className }) {
   const { name, sector, service, status, image, bar, complete, slug } = site;
   const content = (
     <>
-      <span className={styles.rowName}>
+      <span data-move="fade" className={styles.rowName}>
         <h3>{name}</h3>
         <span>{sector}</span>
       </span>
       {service ? <span className={styles.rowService}>{service}</span> : null}
       <StatusChip dot="dot-grey.svg" className={styles.rowStatus}>{status}</StatusChip>
-      <span className={styles.thumb}>
+      <span data-move="wipe" className={styles.thumb} style={{ "--wait": "0.15s" }}>
         {complete ? (
           <img src={art(image)} alt="" loading="lazy" className={styles.thumbImage} />
         ) : (
@@ -46,7 +46,7 @@ function SiteRow({ site, className }) {
   );
 
   return (
-    <li className={className}>
+    <li data-scene className={className}>
       <Link to={`/case-studies/${slug}`} className={styles.row}>
         {content}
       </Link>
@@ -63,10 +63,10 @@ export function Websites() {
       </CategoryHeading>
 
       <article className={styles.motherTerasa}>
-        <div className={cx(styles.group, shared.hoverCard)}>
+        <div data-scene className={cx(styles.group, shared.hoverCard)}>
           <CardLink slug="mother-terasa" label="Mother Terasa Group of Institutions case study" />
           <Tiles count={4} className={styles.tiles} />
-          <div className={styles.groupCopy}>
+          <div data-move="fade" className={styles.groupCopy}>
             <StatusChip dot="dot-green.svg" className={styles.completed}>Completed</StatusChip>
             <p className={styles.sector}>Education</p>
             <h3>Mother Terasa Group of Institutions</h3>
@@ -84,11 +84,15 @@ export function Websites() {
               src="mother-terasa-desktop.webp"
               alt="Mother Terasa Group website on a laptop"
               className={cx(styles.groupDesktop, shared.lift)}
+              data-move="stand"
+              style={{ "--wait": "0.1s" }}
             />
             <PhoneFrame
               src="mother-terasa-mobile.webp"
               alt="Mother Terasa Group website on a phone"
               className={cx(styles.groupMobile, shared.lift)}
+              data-move="rise"
+              style={{ "--wait": "0.45s" }}
             />
           </div>
         </div>
@@ -101,9 +105,16 @@ export function Websites() {
             />
           </p>
           <ul>
-            {COLLEGES.map(({ name, short, image, href }) => (
-              <li key={name}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className={styles.college}>
+            {COLLEGES.map(({ name, short, image, href }, index) => (
+              <li key={name} data-scene>
+                <a
+                  data-move="postcard"
+                  style={{ "--i": index % 5, "--side": index % 2 ? 1 : -1 }}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.college}
+                >
                   <img src={art(`colleges/${image}.webp`)} alt="" loading="lazy" className={styles.collegeShot} />
                   <span>
                     {short ? <Copy wide={name} narrow={short} /> : name}
@@ -116,9 +127,9 @@ export function Websites() {
         </div>
       </article>
 
-      <article className={cx(styles.roy, shared.hoverCard)}>
+      <article data-scene className={cx(styles.roy, shared.hoverCard)}>
         <CardLink slug="the-roy" label="The Roy case study" />
-        <div className={styles.royCopy}>
+        <div data-move="fade" className={styles.royCopy} style={{ "--wait": "0.5s" }}>
           <h3>The Roy</h3>
           <p>
             Fine Dine Restaurant, Trichy
@@ -132,11 +143,14 @@ export function Websites() {
           src="the-roy-desktop.webp"
           alt="The Roy restaurant website on a laptop"
           className={cx(styles.royDesktop, shared.lift)}
+          data-move="curtain"
         />
         <PhoneFrame
           src="the-roy-mobile.webp"
           alt="The Roy restaurant website on a phone"
           className={cx(styles.royMobile, shared.lift)}
+          data-move="rise"
+          style={{ "--wait": "0.7s" }}
         />
       </article>
 

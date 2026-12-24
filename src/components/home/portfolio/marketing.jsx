@@ -1,6 +1,7 @@
 import { cx } from "@/lib/cx";
 import { art } from "@/lib/portfolio-content";
-import { CategoryHeading, SampleTag } from "./shared";
+import { Ak57Result, AkashvaniResult } from "./results";
+import { CategoryHeading } from "./shared";
 import shared from "./shared.module.css";
 import styles from "./marketing.module.css";
 
@@ -40,13 +41,13 @@ export function Marketing() {
 
         <div className={styles.grid}>
           {GOALS.map(({ title, text, icon, steps, className }) => (
-            <article key={title} className={cx(styles.goal, className)}>
-              <h3>{title}</h3>
-              <p>{text}</p>
+            <article key={title} data-scene className={cx(styles.goal, className)}>
+              <h3 data-move="title">{title}</h3>
+              <p data-move="fade">{text}</p>
               <ol>
-                {steps.map((step) => (
-                  <li key={step}>
-                    <span className={styles.step}>
+                {steps.map((step, index) => (
+                  <li key={step} data-move="step" style={{ "--i": index, "--wait": "0.25s" }}>
+                    <span data-move="tick" className={styles.step} style={{ "--wait": `${0.4 + index * 0.28}s` }}>
                       <img src={art(icon)} alt="" />
                       <img src={art("step-check.svg")} alt="" />
                     </span>
@@ -57,36 +58,8 @@ export function Marketing() {
             </article>
           ))}
 
-          <article className={styles.proof}>
-            <h3>
-              What went in, <br className={shared.narrow} />
-              what came back
-            </h3>
-            <p>Straight from the Meta Ads account.</p>
-            <div className={styles.screenshot}>
-              <picture>
-                <source media="(max-width: 767px)" srcSet={art("chart-column-narrow.svg")} />
-                <img src={art("chart-column.svg")} alt="" />
-              </picture>
-              <b>Meta Ads screenshot goes here</b>
-              <span>Show the date range, amount spent and results</span>
-            </div>
-            <dl className={styles.figures}>
-              <div>
-                <dt>Invested</dt>
-                <dd>₹ 00,000</dd>
-              </div>
-              <div>
-                <dt>Returned</dt>
-                <dd className={styles.returned}>₹ 00,000</dd>
-              </div>
-              <div className={styles.goalFigure}>
-                <dt>Goal</dt>
-                <dd>Leads or orders</dd>
-              </div>
-            </dl>
-            <SampleTag className={styles.proofTag}>Fill only from the real screenshot</SampleTag>
-          </article>
+          <Ak57Result />
+          <AkashvaniResult />
         </div>
       </section>
     </div>

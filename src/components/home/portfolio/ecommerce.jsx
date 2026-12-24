@@ -11,18 +11,17 @@ import {
   CroppedLogo,
   InilaxaBrand,
   PhoneFrame,
-  SampleTag,
   StatusChip,
 } from "./shared";
 import shared from "./shared.module.css";
 import styles from "./ecommerce.module.css";
 
-/** One client store: brand, one line about it, and its two screens. */
-function StoreCard({ name, brand, sector, title, tone, slug, href, images, className }) {
+/** One client store: brand, one line about it, and its two screens, which come in by `moves`. */
+function StoreCard({ name, brand, sector, title, tone, slug, href, images, moves, className }) {
   return (
-    <article className={cx(styles.card, shared.hoverCard, className)}>
+    <article data-scene className={cx(styles.card, shared.hoverCard, className)}>
       <CardLink slug={slug} />
-      <div className={styles.copy}>
+      <div data-move="fade" className={styles.copy}>
         {brand}
         <p className={styles.sector}>{sector}</p>
         <h3>{title}</h3>
@@ -38,11 +37,15 @@ function StoreCard({ name, brand, sector, title, tone, slug, href, images, class
           src={`${images}-desktop.webp`}
           alt={`${name} store on a laptop`}
           className={cx(styles.desktop, shared.lift)}
+          data-move={moves[0]}
+          style={{ "--wait": "0.1s" }}
         />
         <PhoneFrame
           src={`${images}-mobile.webp`}
           alt={`${name} store on a phone`}
           className={cx(styles.mobile, shared.lift)}
+          data-move={moves[1]}
+          style={{ "--wait": "0.35s" }}
         />
       </div>
     </article>
@@ -67,6 +70,7 @@ export function Ecommerce() {
           slug="nesswa"
           href="https://nesswaelitestore.com/"
           images="nesswa"
+          moves={["aisle", "rise"]}
           className={styles.nesswa}
         />
         <StoreCard
@@ -78,6 +82,7 @@ export function Ecommerce() {
           slug="ak57"
           href="https://ak57.shop/"
           images="ak57"
+          moves={["slam", "slam"]}
           className={styles.ak57}
         />
         <StoreCard
@@ -89,12 +94,13 @@ export function Ecommerce() {
           slug="inilaxa"
           href="https://inilaxa.ciphermutex.com/"
           images="inilaxa"
+          moves={["page", "page"]}
           className={styles.inilaxa}
         />
 
-        <article className={cx(styles.card, styles.arugamanga)}>
-          <img src={art("arugamanga.webp")} alt="" loading="lazy" className={styles.mangoes} />
-          <div className={styles.arugamangaCopy}>
+        <article data-scene className={cx(styles.card, styles.arugamanga)}>
+          <img src={art("arugamanga.webp")} alt="" loading="lazy" data-move="ripen" className={styles.mangoes} />
+          <div data-move="fade" className={styles.arugamangaCopy} style={{ "--wait": "0.3s" }}>
             <StatusChip dot="dot-orange.svg" className={styles.soon}>Coming Soon</StatusChip>
             <h3>Arugamanga</h3>
             <p>
@@ -133,22 +139,25 @@ export function StoreDashboard() {
           laptop and on a phone.
         </CategoryHeading>
 
-        <div className={styles.stage}>
+        <div data-scene className={styles.stage}>
           <img
             src={art("mock-store.webp")}
             alt="Store admin orders list on a laptop, sample data"
             loading="lazy"
+            data-move="lid"
             className={styles.stageDesktop}
           />
           <img
             src={art("mock-store-mobile.webp")}
             alt="The same orders list on a phone"
             loading="lazy"
+            data-move="rise"
             className={styles.stageMobile}
+            style={{ "--wait": "0.7s" }}
           />
-          <div className={styles.alert}>
+          <div data-move="ding" className={styles.alert} style={{ "--wait": "2s" }}>
             <span className={styles.alertIcon}>
-              <img src={art("icon-mail.svg")} alt="" />
+              <img src={art("icon-mail.svg")} alt="" data-move="ring" style={{ "--wait": "3s" }} />
             </span>
             <p>
               <b>New order received</b>
@@ -157,12 +166,16 @@ export function StoreDashboard() {
           </div>
         </div>
 
-        <div className={styles.checks}>
-          <SampleTag />
+        <div data-scene className={styles.checks}>
           <ul>
-            {CHECKS.map(({ text, wideOnly }) => (
-              <li key={text} className={wideOnly ? styles.wideOnly : undefined}>
-                <img src={art("check-green.svg")} alt="" />
+            {CHECKS.map(({ text, wideOnly }, index) => (
+              <li
+                key={text}
+                data-move="fade"
+                className={wideOnly ? styles.wideOnly : undefined}
+                style={{ "--wait": `${index * 0.2}s` }}
+              >
+                <img src={art("check-green.svg")} alt="" data-move="tick" style={{ "--wait": `${0.3 + index * 0.2}s` }} />
                 {text}
               </li>
             ))}

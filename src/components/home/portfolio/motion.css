@@ -1,0 +1,250 @@
+/* Animations of the home page, played by useScenes().
+     data-scene        starts its moves together once it is on screen
+     data-move="name"  one moving part inside a scene
+   --wait delays a part and --i spaces out a series. Every move ends on the design as
+   drawn and nothing is held afterwards, so hover and focus styles work as usual.
+   With reduced motion none of this applies. Scenes must not be nested. */
+@media (prefers-reduced-motion: no-preference) {
+  .homeMotion [data-scene]:not([data-on]) [data-move] {
+    opacity: 0;
+  }
+
+  [data-move] {
+    --i: 0;
+    --wait: 0s;
+    --gap: 0.08s;
+    --time: 0.9s;
+    --curve: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .homeMotion [data-on] [data-move] {
+    animation: var(--move) var(--time) var(--curve) calc(var(--wait) + var(--i) * var(--gap)) backwards;
+  }
+
+  /* --- Used throughout --- */
+  [data-move="title"] { --move: home-title; --time: 1s; }
+  [data-move="fade"] { --move: home-fade; }
+  [data-move="rise"] { --move: home-rise; --time: 1.2s; }
+  [data-move="tick"] { --move: home-tick; --time: 0.5s; }
+
+  /* --- What We Build: the pills click together like building blocks --- */
+  [data-move="snap"] { --move: home-snap; --time: 0.8s; }
+  [data-move="spin"] { --move: home-spin; --time: 0.9s; }
+
+  /* --- Explore Our Projects: words roll up, the filters pop out in turn --- */
+  [data-move="word"] { --move: home-word; --gap: 0.11s; }
+  [data-move="chip"] { --move: home-chip; --time: 0.6s; --gap: 0.06s; }
+
+  /* --- Software --- */
+  /* Mukkani: the dashboard stands up from lying flat. */
+  [data-move="stand"] { --move: home-stand; --time: 1.5s; }
+  /* AK57: a shop shutter rolls down over the window, logo stamped on. */
+  [data-move="shutter"] { --move: home-shutter; --time: 1.2s; --curve: cubic-bezier(0.6, 0, 0.2, 1); }
+  [data-move="stamp"] { --move: home-stamp; --time: 0.55s; }
+  /* SK One Way Cabs: a headlight passes and the screen lights up behind it. */
+  [data-move="beam"] { --move: home-beam; --time: 1.7s; --curve: cubic-bezier(0.45, 0, 0.4, 1); }
+  [data-move="lit"] { --move: home-lit; --time: 1.6s; --curve: ease-out; }
+
+  /* --- E-Commerce --- */
+  /* Nesswa: the shop glides in like the next aisle. */
+  [data-move="aisle"] { --move: home-aisle; --time: 1.4s; }
+  /* AK57: settles onto the card. */
+  [data-move="slam"] { --move: home-slam; --time: 1.6s; --curve: cubic-bezier(0.35, 0, 0.15, 1); }
+  /* Inilaxa: turns like the page of a lookbook. */
+  [data-move="page"] { --move: home-page; --time: 2.2s; --curve: cubic-bezier(0.35, 0, 0.15, 1); transform-origin: 0 50%; }
+  /* Arugamanga: opens up from the fruit. */
+  [data-move="ripen"] { --move: home-ripen; --time: 2.4s; --curve: cubic-bezier(0.35, 0, 0.15, 1); }
+
+  /* --- One dashboard: a laptop lid opens, then the order alert rings --- */
+  [data-move="lid"] { --move: home-lid; --time: 1.4s; transform-origin: 50% 100%; }
+  [data-move="ding"] { --move: home-ding; --time: 0.9s; }
+  [data-move="ring"] { --move: home-ring; --time: 0.9s; --curve: ease-in-out; }
+
+  /* --- Mobile apps --- */
+  /* ART Jewellery: gold rings spread, the phones fan out of one stack. */
+  [data-move="halo"] { --move: home-halo; --time: 1.8s; }
+  [data-move="fan"] { --move: home-fan; --time: 1.3s; }
+  /* Farm to House: walls, roof, door, and the delivery arrives. */
+  [data-move="walls"] { --move: home-walls; --time: 0.9s; }
+  [data-move="roof"] { --move: home-roof; --time: 0.9s; --curve: linear; }
+  [data-move="door"] { --move: home-door; --time: 0.5s; transform-origin: 50% 100%; }
+  [data-move="drive"] { --move: home-drive; --time: 0.9s; }
+
+  /* --- Websites: postcards for the colleges, stage curtains for The Roy --- */
+  [data-move="postcard"] { --move: home-postcard; --time: 0.8s; --gap: 0.07s; }
+  [data-move="curtain"] { --move: home-curtain; --time: 1.5s; --curve: cubic-bezier(0.6, 0, 0.15, 1); }
+  [data-move="wipe"] { --move: home-wipe; --time: 1s; --curve: cubic-bezier(0.6, 0, 0.2, 1); }
+
+  /* --- Branding: every tile is unwrapped from another side --- */
+  [data-move="unwrap"] { --move: home-unwrap; --time: 1.2s; --curve: cubic-bezier(0.6, 0, 0.15, 1); }
+  [data-move="gilt"] { --move: home-gilt; --time: 1.4s; }
+
+  /* --- Logos: spreads out of the mortar; the lens closes in on the leaf --- */
+  [data-move="brew"] { --move: home-brew; --time: 1.6s; --curve: cubic-bezier(0.5, 0, 0.2, 1); }
+  [data-move="lens"] { --move: home-lens; --time: 1.8s; transform-origin: 76% 39%; }
+
+  /* --- Marketing --- */
+  [data-move="step"] { --gap: 0.28s; --move: home-fade; }
+  /* AK57 Meta ads: the bars grow out of the floor. */
+  [data-move="bar"] { --move: home-bar; --time: 1.1s; }
+  /* Akashvani: the rainbow swings up, the poppers go off. */
+  [data-move="arc"] { --move: home-arc; --time: 1.3s; transform-origin: 50% calc(100% - 20 * var(--p)); }
+  [data-move="popper"] { --move: home-popper; --time: 0.6s; }
+  [data-move="burst"] { --move: home-burst; --time: 1.5s; --gap: 0.018s; --curve: cubic-bezier(0.1, 0.8, 0.3, 1); }
+
+  /* The line between two steps runs down before the next one shows. */
+  .homeMotion [data-on] [data-move="step"]::before {
+    transform-origin: 50% 0;
+    animation: home-line 0.35s ease-out calc(var(--wait) + var(--i) * var(--gap)) backwards;
+  }
+
+  /* Background tiles light up corner to corner. */
+  .homeMotion [data-on] [data-tiles] > span {
+    animation: home-light 1.1s ease-out calc((var(--row) + var(--col)) * 0.09s) backwards;
+  }
+}
+
+@keyframes home-title {
+  from { opacity: 0; clip-path: inset(-0.1em -0.1em 100%); translate: 0 0.55em; }
+  to { clip-path: inset(-0.1em -0.1em -0.2em); }
+}
+
+@keyframes home-fade { from { opacity: 0; translate: 0 22px; } }
+@keyframes home-rise { from { opacity: 0; translate: 0 130px; } }
+
+@keyframes home-tick {
+  from { opacity: 0; scale: 0; }
+  65% { scale: 1.3; }
+}
+
+@keyframes home-snap {
+  from { opacity: 0; translate: calc(var(--side) * 70px) 26px; rotate: calc(var(--side) * 9deg); }
+  55% { opacity: 1; translate: calc(var(--side) * -5px) 0; rotate: 0deg; scale: 1.02; }
+}
+
+@keyframes home-spin { from { opacity: 0; rotate: -200deg; scale: 0; } }
+@keyframes home-word { from { opacity: 0; transform: perspective(600px) translateY(60%) rotateX(-85deg); } }
+
+@keyframes home-chip {
+  from { opacity: 0; translate: 0 16px; scale: 0.7; }
+  60% { scale: 1.06; }
+}
+
+@keyframes home-stand { from { opacity: 0; transform: perspective(1400px) translateY(150px) rotateX(62deg) scale(0.86); } }
+
+@keyframes home-shutter {
+  from { clip-path: inset(-80px -80px 100%); }
+  to { clip-path: inset(-80px); }
+}
+
+@keyframes home-stamp {
+  from { opacity: 0; scale: 1.9; rotate: -8deg; }
+  60% { opacity: 1; scale: 0.94; }
+}
+
+@keyframes home-beam {
+  from { opacity: 0; translate: -75% 0; }
+  25%, 70% { opacity: 1; }
+  to { opacity: 0; translate: 75% 0; }
+}
+
+@keyframes home-lit {
+  from { opacity: 0.25; filter: brightness(0.12); }
+  45% { filter: brightness(1.5); }
+  to { filter: brightness(1); }
+}
+
+@keyframes home-aisle { from { opacity: 0; translate: 240px 0; } }
+
+@keyframes home-slam {
+  from { opacity: 0; scale: 1.14; rotate: 2.5deg; }
+}
+
+@keyframes home-page { from { opacity: 0; transform: perspective(1600px) rotateY(-88deg); } }
+
+@keyframes home-ripen {
+  from { clip-path: circle(0% at 72% 62%); scale: 1.12; }
+  to { clip-path: circle(130% at 72% 62%); }
+}
+
+@keyframes home-lid { from { opacity: 0; transform: perspective(1800px) rotateX(-78deg); } }
+
+@keyframes home-ding {
+  from { opacity: 0; scale: 0.5; translate: var(--rest-x, 0) 46px; }
+  50% { opacity: 1; scale: 1.06; translate: var(--rest-x, 0) -6px; }
+}
+
+@keyframes home-ring {
+  0%, 100% { rotate: 0deg; }
+  15%, 55% { rotate: 14deg; }
+  35%, 75% { rotate: -12deg; }
+}
+
+@keyframes home-halo { from { opacity: 0; scale: 0.35; } }
+@keyframes home-fan { from { opacity: 0; translate: calc(var(--side) * 45%) 60px; rotate: calc(var(--side) * -16deg); } }
+
+@keyframes home-walls {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Falls, bounces once and rests. */
+@keyframes home-roof {
+  from { opacity: 0; translate: 0 -150px; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  50% { opacity: 1; translate: 0 0; animation-timing-function: ease-out; }
+  72% { translate: 0 -14px; animation-timing-function: ease-in; }
+}
+
+@keyframes home-door { from { opacity: 0; scale: 1 0; } }
+@keyframes home-drive { from { opacity: 0; translate: -190% 0; } }
+@keyframes home-postcard { from { opacity: 0; translate: 0 54px; rotate: calc(var(--side) * 7deg); scale: 0.84; } }
+
+@keyframes home-curtain {
+  from { clip-path: inset(-80px 50%); }
+  to { clip-path: inset(-80px); }
+}
+
+@keyframes home-wipe {
+  from { clip-path: inset(0 0 0 100% round 12px); }
+  to { clip-path: inset(0 round 12px); }
+}
+
+/* --from is the edge the picture is still folded behind. */
+@keyframes home-unwrap {
+  from { clip-path: inset(var(--from, 0 0 100% 0)); scale: 1.18; }
+  to { clip-path: inset(0); }
+}
+
+@keyframes home-gilt {
+  from { opacity: 0; scale: 0.7; filter: brightness(1); }
+  55% { opacity: 1; filter: brightness(1.7); }
+  to { filter: brightness(1); }
+}
+
+@keyframes home-brew {
+  from { clip-path: circle(0% at 40% 60%); scale: 0.94; }
+  to { clip-path: circle(90% at 40% 60%); }
+}
+
+@keyframes home-lens { from { opacity: 0; scale: 0.38; } }
+@keyframes home-line { from { scale: 1 0; } }
+@keyframes home-bar { from { translate: 0 100%; } }
+@keyframes home-arc { from { rotate: -180deg; } }
+
+@keyframes home-popper {
+  from { opacity: 0; scale: 0; }
+  55% { opacity: 1; scale: 1.3; }
+}
+
+/* Shot out of the nearest popper, over the top and down into place. */
+@keyframes home-burst {
+  from {
+    opacity: 0;
+    translate: calc(-50% + (var(--ox) - var(--x)) * var(--p)) calc(-50% + (var(--oy) - var(--y)) * var(--p));
+    scale: 0.3;
+  }
+  15% { opacity: 1; }
+  60% { translate: -50% calc(-50% - 16 * var(--p)); scale: 1; }
+}
+
+@keyframes home-light { from { opacity: 0; } }

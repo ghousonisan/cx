@@ -155,6 +155,20 @@
   white-space: nowrap;
 }
 
+/* Rounded button. Its colours come from the card it sits on. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: 40px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 23px;
+  white-space: nowrap;
+  transition: opacity 0.25s var(--ease);
+}
+
 /* --- Tiles ---------------------------------------------------------- */
 
 .tiles {
@@ -294,6 +308,10 @@
     translate: 0 -8px;
   }
 
+  .pill:hover {
+    opacity: 0.88;
+  }
+
   .action:hover .arrow {
     transform: translateX(4px);
   }
@@ -373,6 +391,12 @@
     min-height: 0;
     gap: calc(8 * var(--k));
     font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .pill {
+    padding: calc(14 * var(--k)) calc(26 * var(--k));
+    font-size: max(15px, calc(18 * var(--t)));
+    line-height: calc(23 * var(--k));
   }
 
   .chip {

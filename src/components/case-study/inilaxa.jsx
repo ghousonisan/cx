@@ -1,6 +1,5 @@
 import { InilaxaBrand } from "@/components/home/portfolio/shared";
-import { cx } from "@/lib/cx";
-import { Band, cs, Desktop, kit, NextStep, Phone, TopBar } from "./kit";
+import { Band, cs, Desktop, NextStep, Page, Phone, TopBar } from "./kit";
 import styles from "./inilaxa.module.css";
 
 const COLLECTIONS = [
@@ -27,7 +26,7 @@ const STAGES = [
 
 export default function InilaxaStudy() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.hero}>
         <TopBar
           logo={<InilaxaBrand className={styles.logo} />}
@@ -35,29 +34,29 @@ export default function InilaxaStudy() {
           visit="Visit store"
           theme={styles}
         />
-        <h1>
+        <h1 data-play="mask">
           Timeless
           <br />
           <em>elegance in</em>
           <br />
           every you
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           A lookbook you can shop. Anti-tarnish jewellery, temple classics,
           ethnic wear and hair accessories.
         </p>
-        <img src={cs("inilaxa-cover.webp")} alt="Temple jewellery necklace on red silk" />
+        <img data-play="lift" src={cs("inilaxa-cover.webp")} alt="Temple jewellery necklace on red silk" />
       </Band>
 
       <Band className={styles.idea}>
-        <h2>
+        <h2 data-play="wipe" style={{ "--d": "1.8s" }}>
           The photo speaks first.
           <br />
           The price speaks softly.
         </h2>
       </Band>
 
-      <Band as="ul" className={styles.collections}>
+      <Band as="ul" data-each="curtain" style={{ "--gap": "0.18s" }} className={styles.collections}>
         {COLLECTIONS.map(({ name, image }) => (
           <li key={name}>
             <img src={cs(`inilaxa-${image}.webp`)} alt="" loading="lazy" />
@@ -68,18 +67,18 @@ export default function InilaxaStudy() {
       </Band>
 
       <section className={styles.product}>
-        <img src={cs("inilaxa-product.webp")} alt="Close view of a temple necklace" loading="lazy" />
+        <img data-play="frame" src={cs("inilaxa-product.webp")} alt="Close view of a temple necklace" loading="lazy" />
         <div className={styles.productCopy}>
-          <h2>
+          <h2 data-play="mask">
             One piece,
             <br />
             one page.
           </h2>
-          <p>
+          <p data-play="fade" style={{ "--wait": "0.3s" }}>
             Metal and finish, how to care for it, how it can be returned. Set
             like a caption in a magazine.
           </p>
-          <dl>
+          <dl data-each="wipe" style={{ "--wait": "0.2s", "--gap": "0.18s" }}>
             {DETAILS.map(([term, detail]) => (
               <div key={term}>
                 <dt className={styles.italic}>{term}</dt>
@@ -91,20 +90,20 @@ export default function InilaxaStudy() {
       </section>
 
       <Band className={styles.store}>
-        <h2>The store, on every screen</h2>
-        <Desktop src="inilaxa-desktop.webp" alt="Inilaxa store on a laptop" className={styles.storeDesktop} />
-        <Phone src="inilaxa-mobile.webp" alt="Inilaxa store on a phone" className={styles.storeMobile} />
+        <h2 data-play="mask">The store, on every screen</h2>
+        <Desktop src="inilaxa-desktop.webp" alt="Inilaxa store on a laptop" data-play="rise" className={styles.storeDesktop} />
+        <Phone src="inilaxa-mobile.webp" alt="Inilaxa store on a phone" data-play="lift" style={{ "--wait": "0.35s" }} className={styles.storeMobile} />
       </Band>
 
       <Band className={styles.counter}>
-        <header>
+        <header data-play="rise">
           <h2>Behind the counter</h2>
           <p>
             Orders, stock and customers in the shared store panel. Each new order
             also sends an email alert.
           </p>
         </header>
-        <ol>
+        <ol data-each="wipe" style={{ "--gap": "0.3s" }}>
           {STAGES.map(({ numeral, title, icon }) => (
             <li key={title}>
               <span className={styles.italic}>{numeral}</span>
@@ -115,7 +114,7 @@ export default function InilaxaStudy() {
         </ol>
       </Band>
 
-      <NextStep title="It completes your look." action="Discuss your store" theme={styles} />
-    </div>
+      <NextStep title="It completes your look." action="Discuss your store" play="wipe" theme={styles} />
+    </Page>
   );
 }

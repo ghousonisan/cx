@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { cx } from "@/lib/cx";
-import { Band, cs, kit, TopBar } from "./kit";
+import { Band, cs, kit, Page, TopBar } from "./kit";
 import styles from "./inilaxa-branding.module.css";
 
 const REASONS = [
@@ -27,28 +27,28 @@ const CARDS = ["bracelet", "ring", "necklace", "earrings", "set"];
 
 export default function InilaxaBrandingStudy() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.cover}>
         <TopBar theme={styles} />
-        <h1>
+        <h1 data-play="mask">
           One mark,
           <br className={kit.wide} /> from box
           <br className={kit.wide} /> to bracelet
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           The logo, colours, type and packaging for Inilaxa, a jewellery and
           clothing brand.
         </p>
-        <img src={cs("brand-symbol.svg")} width={730} height={657} alt="Inilaxa symbol" />
+        <img data-play="sparkle" src={cs("brand-symbol.svg")} width={730} height={657} alt="Inilaxa symbol" />
       </Band>
 
-      <img src={cs("brand-campaign.webp")} width={2200} height={1238} alt="Inilaxa campaign picture" className={cx(styles.photo, styles.campaign)} />
+      <img data-play="frame" src={cs("brand-campaign.webp")} width={2200} height={1238} alt="Inilaxa campaign picture" className={cx(styles.photo, styles.campaign)} />
 
       <Band className={styles.mark}>
-        <img src={cs("brand-symbol-dark.svg")} width={480} height={432} alt="" loading="lazy" />
+        <img data-play="part" src={cs("brand-symbol-dark.svg")} width={480} height={432} alt="" loading="lazy" />
         <div className={styles.reasons}>
-          <h2>Why the mark looks this way</h2>
-          <ul>
+          <h2 data-play="mask">Why the mark looks this way</h2>
+          <ul data-each="wipe" style={{ "--gap": "0.25s" }}>
             {REASONS.map(({ title, text }) => (
               <li key={title}>
                 <h3>{title}</h3>
@@ -59,7 +59,7 @@ export default function InilaxaBrandingStudy() {
         </div>
       </Band>
 
-      <section className={styles.colours} aria-label="Colours">
+      <section data-each="unroll" style={{ "--gap": "0.2s" }} className={styles.colours} aria-label="Colours">
         {COLOURS.map(({ name, value, fill, logo }) => (
           <div key={name} className={styles.colour} style={{ "--c": fill }}>
             <img src={cs(logo)} width={200} height={141} alt="" loading="lazy" />
@@ -72,8 +72,8 @@ export default function InilaxaBrandingStudy() {
       </section>
 
       <Band className={styles.type}>
-        <h2>Two typefaces</h2>
-        <div className={styles.faces}>
+        <h2 data-play="mask">Two typefaces</h2>
+        <div data-each="wipe" style={{ "--gap": "0.35s", "--d": "1.6s" }} className={styles.faces}>
           <div>
             <img src={cs("type-candara.svg")} width={400} height={64} alt="Candara" loading="lazy" className={styles.name} />
             <img src={cs("type-candara-letters.svg")} width={480} height={166} alt="Candara alphabet and numerals" loading="lazy" className={styles.letters} />
@@ -89,7 +89,7 @@ export default function InilaxaBrandingStudy() {
 
       <section className={styles.pack} aria-label="Packaging">
         {PACKS.map(({ name, image, className }) => (
-          <figure key={image} className={className}>
+          <figure key={image} data-play="curtain" className={className}>
             <img src={cs(`brand-${image}.webp`)} alt={`Inilaxa ${name.toLowerCase()}`} loading="lazy" className={styles.photo} />
             <figcaption>{name}</figcaption>
           </figure>
@@ -97,8 +97,8 @@ export default function InilaxaBrandingStudy() {
       </section>
 
       <Band className={styles.cards}>
-        <h2>A card for every piece</h2>
-        <ul>
+        <h2 data-play="mask">A card for every piece</h2>
+        <ul data-each="deal" style={{ "--gap": "0.14s" }}>
           {CARDS.map((image) => (
             <li key={image}>
               <img src={cs(`brand-${image}.webp`)} alt={`Inilaxa ${image} card`} loading="lazy" />
@@ -108,11 +108,11 @@ export default function InilaxaBrandingStudy() {
       </Band>
 
       <section className={cx(kit.cta, styles.cta)}>
-        <h2>See the brand in its store</h2>
-        <Link to="/case-studies/inilaxa" className={styles.link}>
+        <h2 data-play="part">See the brand in its store</h2>
+        <Link data-play="pop" style={{ "--wait": "0.35s" }} to="/case-studies/inilaxa" className={styles.link}>
           Open the Inilaxa store page
         </Link>
       </section>
-    </div>
+    </Page>
   );
 }

@@ -22,6 +22,7 @@ export const asset = {
   arrowDown01: "/figma/arrow-down01.svg",
   arrowDown2: "/figma/arrow-down2.svg",
   arrowRight02: "/figma/arrow-right02.svg",
+  arrowRight02Dark: "/figma/arrow-right02-dark.svg",
   arrowRight3: "/figma/arrow-right3.svg",
   arrowUp01: "/figma/arrow-up01.svg",
   artificialIntelligence06: "/figma/artificial-intelligence06.svg",

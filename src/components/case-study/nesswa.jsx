@@ -1,7 +1,7 @@
 import { SampleTag } from "@/components/home/portfolio/shared";
 import { cx } from "@/lib/cx";
 import { useStartProject } from "@/lib/start-project";
-import { Band, cs, Desktop, kit, NextStep, Phone, TopBar } from "./kit";
+import { Band, cs, Desktop, NextStep, Page, Phone, TopBar } from "./kit";
 import styles from "./nesswa.module.css";
 
 /** Dish photos used on the packs, by number. */
@@ -44,7 +44,7 @@ export default function NesswaStudy() {
   const { openModal } = useStartProject();
 
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <TopBar
         logo={<img src={cs("nesswa-logo.webp")} width={500} height={248} alt="Nesswa" />}
         href="https://nesswaelitestore.com/"
@@ -52,22 +52,22 @@ export default function NesswaStudy() {
         theme={styles}
       />
       <Band className={styles.hero}>
-        <p lang="ta" className={styles.tamil}>வீட்டுச் சுவை</p>
-        <h1>
+        <p lang="ta" data-play="fade" className={styles.tamil}>வீட்டுச் சுவை</p>
+        <h1 data-play="mask">
           Every spoon tastes <em>like home.</em>
         </h1>
-        <p className={styles.lead}>
+        <p data-play="fade" style={{ "--wait": "0.4s" }} className={styles.lead}>
           An online store for South Indian masalas, powders, pickles, coffee and
           ghee.
         </p>
-        <div aria-hidden="true">
+        <div aria-hidden="true" data-each="grow">
           <img src={cs("nesswa-tower.svg")} alt="" className={styles.tower} />
           <img src={cs("nesswa-tower.svg")} alt="" className={styles.tower} />
           <img src={cs("nesswa-tower.svg")} alt="" className={cx(styles.tower, styles.outer)} />
           <img src={cs("nesswa-tower.svg")} alt="" className={cx(styles.tower, styles.outer)} />
           <span className={styles.sun} />
         </div>
-        <div className={styles.fan}>
+        <div data-each="deal" style={{ "--wait": "0.3s" }} className={styles.fan}>
           {FAN.map((pack) => (
             <Pouch key={pack.colour} {...pack} />
           ))}
@@ -75,12 +75,12 @@ export default function NesswaStudy() {
       </Band>
 
       <Band className={styles.aisles}>
-        <h2>Pick your aisle</h2>
-        <p>
+        <h2 data-play="mask">Pick your aisle</h2>
+        <p data-play="fade">
           The store is laid out like a shop. Each shelf has its own colour, so
           people find it again.
         </p>
-        <ul>
+        <ul data-each="unroll">
           {AISLES.map(({ name, colour, text, pack }) => (
             <li key={name} className={styles.aisle} style={{ "--c": colour, "--tx": text }}>
               <h3>{name}</h3>
@@ -91,26 +91,26 @@ export default function NesswaStudy() {
       </Band>
 
       <Band className={styles.store}>
-        <h2>
+        <h2 data-play="from-left">
           From the shelf
           <br />
           to the cart.
         </h2>
-        <p>
+        <p data-play="from-right">
           Shop by aisle, open a pack, add it. Free shipping, offers and the
           wholesale enquiry sit where people look for them.
         </p>
-        <Desktop src="nesswa-desktop.webp" alt="Nesswa store on a laptop" className={styles.storeDesktop} />
-        <Phone src="nesswa-mobile.webp" alt="Nesswa store on a phone" className={styles.storeMobile} />
+        <Desktop src="nesswa-desktop.webp" alt="Nesswa store on a laptop" data-play="from-left" className={styles.storeDesktop} />
+        <Phone src="nesswa-mobile.webp" alt="Nesswa store on a phone" data-play="from-right" style={{ "--wait": "0.3s" }} className={styles.storeMobile} />
       </Band>
 
       <Band className={styles.orders}>
-        <h2>
+        <h2 data-play="mask">
           Three ways to order,
           <br />
           one place to see them.
         </h2>
-        <ul className={styles.jars}>
+        <ul data-each="set-down" style={{ "--gap": "0.2s" }} className={styles.jars}>
           {JARS.map(({ name, icon, colour, text }) => (
             <li key={name} style={{ "--c": colour, "--tx": text }}>
               <img src={cs(`icons/nesswa-${icon}.svg`)} alt="" />
@@ -118,29 +118,29 @@ export default function NesswaStudy() {
             </li>
           ))}
         </ul>
-        <svg viewBox="0 0 660 112" preserveAspectRatio="none" fill="none" stroke="#1e1a4b" strokeWidth="3" className={styles.flow} aria-hidden="true">
+        <svg viewBox="0 0 660 112" preserveAspectRatio="none" fill="none" stroke="#1e1a4b" strokeWidth="3" data-play="unroll" style={{ "--wait": "0.7s" }} className={styles.flow} aria-hidden="true">
           <path d="M1.5 0C1.5 60 330 40 330 112M330 0V112M658.5 0C658.5 60 330 40 330 112" vectorEffect="non-scaling-stroke" />
         </svg>
         <SampleTag small />
-        <img src={cs("nesswa-orders.webp")} width={2080} height={1260} alt="Store panel listing every order, sample data" loading="lazy" className={styles.panel} />
+        <img src={cs("nesswa-orders.webp")} width={2080} height={1260} alt="Store panel listing every order, sample data" loading="lazy" data-play="rise" className={styles.panel} />
       </Band>
 
       <Band className={styles.wholesale}>
-        <h2>
+        <h2 data-play="from-left">
           Retail pack.
           <br />
           Wholesale sack.
         </h2>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.25s" }}>
           Wholesale and white label buyers get their own enquiry route, separate
           from the retail cart.
         </p>
-        <button type="button" onClick={openModal} className={styles.pill}>Wholesale and white label</button>
-        <div aria-hidden="true">
+        <button type="button" data-play="pop" style={{ "--wait": "0.4s" }} onClick={openModal} className={styles.pill}>Wholesale and white label</button>
+        <div aria-hidden="true" data-each="grow">
           <img src={cs("nesswa-tower-gold.svg")} alt="" className={styles.goldTower} />
           <img src={cs("nesswa-tower-gold.svg")} alt="" className={styles.goldTower} />
         </div>
-        <div className={styles.shelf} aria-hidden="true">
+        <div data-each="set-down" className={styles.shelf} aria-hidden="true">
           {SHELF.map((pack) => (
             <Pouch key={pack.colour} {...pack} />
           ))}
@@ -156,8 +156,9 @@ export default function NesswaStudy() {
           </>
         }
         action="Discuss your store"
+        play="mask"
         theme={styles}
       />
-    </div>
+    </Page>
   );
 }

@@ -73,10 +73,6 @@
   display: none;
 }
 
-.artSample {
-  margin-top: 16px;
-}
-
 .artScreens {
   position: relative;
   width: 372px;
@@ -262,10 +258,6 @@
     display: flex;
     align-items: center;
     gap: calc(10 * var(--k));
-  }
-
-  .artSample {
-    margin-top: auto;
   }
 
   .artScreens {

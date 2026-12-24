@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { cx } from "@/lib/cx";
 import { art } from "@/lib/portfolio-content";
 import { Ak57Brand, CroppedLogo, InilaxaBrand } from "./shared";
@@ -13,7 +11,7 @@ function Logos({ copy = false }) {
       <li><CroppedLogo src="logo-nesswa.webp" alt="Nesswa" className={styles.nesswa} /></li>
       <li><Ak57Brand className={styles.ak57} /></li>
       <li><InilaxaBrand className={styles.inilaxa} /></li>
-      <li className={styles.name}>Arugamanga</li>
+      <li><img src={art("logo-aragam-angadi.webp")} width={496} height={300} alt="Aragam Angadi" className={styles.aragamAngadi} /></li>
       <li className={styles.motherTerasa}>
         <CroppedLogo src="logo-mother-terasa.webp" alt="" className={styles.motherTerasaLogo} />
         <span>
@@ -29,30 +27,14 @@ function Logos({ copy = false }) {
 }
 
 export function PortfolioClients() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section className={styles.clients} aria-labelledby="clients-title">
       <div className={cx(shared.wrap, styles.top)}>
         <h2 id="clients-title">Businesses We’ve Worked With</h2>
-        <button
-          type="button"
-          className={styles.pause}
-          aria-pressed={paused}
-          aria-label={paused ? "Play the logo strip" : "Pause the logo strip"}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? (
-            <span className={styles.playIcon} aria-hidden="true" />
-          ) : (
-            <img src={art("icon-pause.svg")} alt="" />
-          )}
-          <span>{paused ? "Play" : "Pause"}</span>
-        </button>
       </div>
 
       <div className={styles.viewport}>
-        <div className={cx(styles.track, paused && styles.paused)}>
+        <div className={styles.track}>
           <Logos />
           <Logos copy />
         </div>

@@ -1,0 +1,291 @@
+/* Animations of the case-study pages, played by <Page> in kit.jsx.
+     data-play="name"  the element itself moves
+     data-each="name"  its children move, one after the other
+   They wait hidden, start once they are in view (data-on), and start over on every
+   return. --wait delays the start and --gap spaces the children out. Nothing is held by
+   its animation afterwards, so hover and focus styles work as usual. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-play]:not([data-on]),[data-each]:not([data-on]) {
+    opacity: 0;
+  }
+
+  /* No animation while waiting: one that is already there would not start over. */
+  [data-play]:not([data-on]),[data-each]:not([data-on]) > * {
+    animation-name: none;
+  }
+
+  [data-on][data-play],[data-on][data-each] > * {
+    animation-duration: var(--d,0.9s);
+    animation-timing-function: var(--e,cubic-bezier(0.22,1,0.36,1));
+    animation-delay: calc(var(--wait,0s) + var(--i,0) * var(--gap,0.1s));
+    animation-fill-mode: backwards;
+  }
+
+  [data-each] > :nth-child(2) { --i: 1; }
+  [data-each] > :nth-child(3) { --i: 2; }
+  [data-each] > :nth-child(4) { --i: 3; }
+  [data-each] > :nth-child(5) { --i: 4; }
+  [data-each] > :nth-child(6) { --i: 5; }
+  [data-each] > :nth-child(7) { --i: 6; }
+  [data-each] > :nth-child(8) { --i: 7; }
+  [data-each] > :nth-child(9) { --i: 8; }
+  [data-each] > :nth-child(n + 10) { --i: 9; }
+
+  /* Copy */
+  [data-play="fade"],[data-each="fade"] > * { animation-name: play-fade; }
+  [data-play="rise"],[data-each="rise"] > * { animation-name: play-rise; }
+  [data-play="mask"],[data-each="mask"] > * { --d: 1.1s; animation-name: play-mask; }
+  [data-play="wipe"],[data-each="wipe"] > * { --d: 1s; --e: cubic-bezier(0.45,0,0.3,1); animation-name: play-wipe; }
+  [data-play="wipe-back"] { --d: 1s; --e: cubic-bezier(0.45,0,0.3,1); animation-name: play-wipe-back; }
+  [data-play="part"] { --d: 1.4s; --e: cubic-bezier(0.5,0,0.2,1); animation-name: play-part; }
+  [data-play="from-left"] { --x: -90px; animation-name: play-side; }
+  [data-play="from-right"],[data-each="from-right"] > * { --x: 90px; animation-name: play-side; }
+
+  /* Pictures and cards */
+  [data-play="frame"],[data-each="frame"] > * { --d: 1.3s; --e: cubic-bezier(0.5,0,0.2,1); animation-name: play-frame; }
+  [data-play="curtain"],[data-each="curtain"] > * { --d: 1.2s; --e: cubic-bezier(0.5,0,0.2,1); animation-name: play-curtain; }
+  [data-play="lift"] { --d: 1.3s; --e: cubic-bezier(0.5,0,0.2,1); animation-name: play-lift; }
+  [data-play="unroll"],[data-each="unroll"] > * { --d: 1s; --e: cubic-bezier(0.5,0,0.2,1); animation-name: play-unroll; }
+  [data-play="unfold"] { --d: 1.2s; transform-origin: top; animation-name: play-unfold; }
+  [data-play="pop"],[data-each="pop"] > * { --d: 0.7s; animation-name: play-pop; }
+  [data-play="grow"],[data-each="grow"] > * { --d: 1.1s; transform-origin: bottom; animation-name: play-grow; }
+
+  /* Nesswa: packs dealt out like a hand of cards, jars set down on the counter */
+  [data-each="deal"] > * { --d: 1s; transform-origin: bottom; animation-name: play-deal; }
+  [data-each="set-down"] > * { --d: 0.8s; --e: cubic-bezier(0.3,0,0.2,1); animation-name: play-set-down; }
+
+  /* AK57: headlines slam in, shirts sway on the rail, tiers climb */
+  [data-play="slam"],[data-each="slam"] > * { --d: 0.7s; animation-name: play-slam; }
+  [data-play="stamp"] { --d: 0.6s; animation-name: play-stamp; }
+  [data-play="sway"] { --d: 2.4s; --e: ease-in-out; transform-origin: 50% 0; animation-name: play-sway; }
+
+  /* ART Gold: the coin turns to its face, the steps settle like a balance */
+  [data-play="coin"] { --d: 1.4s; animation-name: play-coin; }
+  [data-each="balance"] > * { --d: 1.5s; --e: ease-in-out; transform-origin: 50% -40px; animation-name: play-balance; }
+
+  /* Inilaxa branding: the mark opens outwards from the diamond at its centre */
+  [data-play="sparkle"] { --d: 1.6s; --e: cubic-bezier(0.6,0,0.2,1); animation-name: play-sparkle; }
+
+  /* Mars Force: the dial fills mark by mark, screens switch on, valves turn */
+  [data-each="dial"] > * { --d: 0.3s; --gap: 0.022s; animation-name: play-fade; }
+  [data-play="switch-on"] { --d: 0.9s; --e: cubic-bezier(0.6,0,0.2,1); animation-name: play-switch-on; }
+  [data-each="valve"] > * { --d: 0.6s; animation-name: play-fade; }
+  [data-on][data-each="valve"] > * > :first-child { animation: play-turn 0.9s cubic-bezier(0.5,0,0.2,1) calc(var(--wait,0s) + var(--i,0) * var(--gap,0.1s)) backwards; }
+  [data-each="indicator"] > * { --d: 0.7s; --e: linear; animation-name: play-indicator; }
+
+  /* Mother Terasa: every college is a door that opens */
+  [data-each="door"] > * { --d: 1.1s; transform-origin: left; animation-name: play-door; }
+
+  /* SK One Way Cabs: the road runs ahead, the car screen drives in, the phone rings */
+  [data-play="road"] { --d: 2.4s; --e: linear; animation-name: play-unroll; }
+  [data-play="drive"] { --d: 1.4s; --e: cubic-bezier(0.15,0.7,0.2,1); animation-name: play-drive; }
+  [data-play="ring"] { --d: 1.5s; --e: ease-in-out; animation-name: play-ring; }
+
+  /* The Roy: the menu opens, the lights come up */
+  [data-play="menu"] { --d: 1.5s; transform-origin: left; animation-name: play-menu; }
+  [data-play="lights"] { --d: 1.8s; --e: ease-in-out; animation-name: play-lights; }
+
+  /* Zaikhaa: the rings open around the table, the dishes turn as they are served */
+  [data-each="ripple"] > * { --d: 1.2s; animation-name: play-ripple; }
+  [data-play="serve"] { --d: 1.3s; animation-name: play-serve; }
+
+  /* AK57 ads: every bar grows from its baseline and carries its number along.
+     --flat and --from say which way, --rx and --ry how far the number travels */
+  [data-each="bars"] > * { --d: 0.4s; animation-name: play-fade; }
+  [data-on][data-each="bars"] > * > :is(i,b) { animation: play-bar 1.1s cubic-bezier(0.22,1,0.36,1) calc(var(--wait,0s) + var(--i,0) * var(--gap,0.1s)) backwards; transform-origin: var(--from,bottom); }
+  [data-on][data-each="bars"] > * > b { animation-name: play-ride; }
+
+  /* Akashvani: the rainbow is drawn, confetti flies, photos tune in like a station */
+  [data-each="draw"] > * { --d: 1.6s; --gap: 0.14s; --e: cubic-bezier(0.45,0,0.2,1); animation-name: play-draw; }
+  [data-each="burst"] > * { --d: 2.2s; --gap: 0.02s; --wait: 1.7s; --e: linear; animation-name: play-burst; }
+  [data-play="tune"] { --d: 1.4s; --e: ease-out; animation-name: play-tune; }
+}
+
+@keyframes play-fade {
+  from { opacity: 0; }
+}
+
+@keyframes play-rise {
+  from { opacity: 0; transform: translateY(60px); }
+}
+
+@keyframes play-mask {
+  from { clip-path: inset(0 -5% 100%); transform: translateY(70%); }
+  to { clip-path: inset(-20% -5%); transform: none; }
+}
+
+@keyframes play-wipe {
+  from { clip-path: inset(-20% 100% -20% -5%); }
+  to { clip-path: inset(-20% -5%); }
+}
+
+@keyframes play-wipe-back {
+  from { clip-path: inset(-20% -5% -20% 100%); }
+  to { clip-path: inset(-20% -5%); }
+}
+
+@keyframes play-part {
+  from { clip-path: inset(-20% 50%); }
+  to { clip-path: inset(-20% -5%); }
+}
+
+@keyframes play-side {
+  from { opacity: 0; transform: translateX(var(--x)); }
+}
+
+@keyframes play-frame {
+  from { opacity: 0; clip-path: inset(18% 14%); transform: scale(1.08); }
+  30% { opacity: 1; }
+  to { clip-path: inset(0); transform: none; }
+}
+
+@keyframes play-curtain {
+  from { clip-path: inset(50% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes play-lift {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Room is left at the other sides for shadows and shelves */
+@keyframes play-unroll {
+  from { clip-path: inset(0 -10% 100%); }
+  to { clip-path: inset(0 -10% -10%); }
+}
+
+@keyframes play-unfold {
+  from { opacity: 0; transform: perspective(1600px) rotateX(-60deg); }
+  to { transform: perspective(1600px) rotateX(0); }
+}
+
+@keyframes play-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes play-grow {
+  from { transform: scaleY(0); }
+}
+
+@keyframes play-deal {
+  from { opacity: 0; transform: translateY(45%) rotate(-14deg) scale(0.85); }
+}
+
+@keyframes play-set-down {
+  from { opacity: 0; transform: translateY(-70px); }
+  70% { opacity: 1; transform: scale(1.04,0.95); }
+}
+
+@keyframes play-slam {
+  from { opacity: 0; transform: translateX(-120px) skewX(-14deg); }
+}
+
+@keyframes play-stamp {
+  from { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes play-sway {
+  0% { opacity: 0; transform: rotate(-7deg); }
+  12% { opacity: 1; }
+  30% { transform: rotate(5deg); }
+  55% { transform: rotate(-3deg); }
+  78% { transform: rotate(1.4deg); }
+  100% { transform: none; }
+}
+
+@keyframes play-coin {
+  from { opacity: 0; transform: perspective(1400px) rotateY(-100deg); }
+  25% { opacity: 1; }
+  to { transform: perspective(1400px) rotateY(0); }
+}
+
+@keyframes play-balance {
+  0% { opacity: 0; transform: rotate(-5deg); }
+  35% { opacity: 1; transform: rotate(3deg); }
+  65% { transform: rotate(-1.5deg); }
+  100% { transform: none; }
+}
+
+@keyframes play-sparkle {
+  from { clip-path: circle(4% at 50% 50%); }
+  25% { clip-path: circle(7% at 50% 50%); }
+  to { clip-path: circle(75% at 50% 50%); }
+}
+
+@keyframes play-switch-on {
+  0% { clip-path: inset(49.6% 40%); }
+  45% { clip-path: inset(49.6% 0); }
+  100% { clip-path: inset(0); }
+}
+
+@keyframes play-turn {
+  from { transform: rotate(-180deg) scale(0.4); }
+}
+
+@keyframes play-indicator {
+  0%,22%,38% { opacity: 0; }
+  12%,30% { opacity: 0.7; }
+  60%,100% { opacity: 1; }
+}
+
+@keyframes play-door {
+  from { opacity: 0; transform: perspective(900px) rotateY(80deg); }
+  to { transform: perspective(900px) rotateY(0); }
+}
+
+@keyframes play-drive {
+  from { transform: translateX(70%); }
+}
+
+@keyframes play-ring {
+  0% { opacity: 0; transform: translateY(60px); }
+  30% { opacity: 1; transform: none; }
+  40%,56%,72% { transform: rotate(-2.5deg); }
+  48%,64%,80% { transform: rotate(2.5deg); }
+  100% { transform: none; }
+}
+
+@keyframes play-menu {
+  from { opacity: 0; transform: perspective(2000px) rotateY(-75deg); }
+  30% { opacity: 1; }
+  to { transform: perspective(2000px) rotateY(0); }
+}
+
+@keyframes play-lights {
+  from { filter: brightness(0.08); }
+}
+
+@keyframes play-ripple {
+  from { opacity: 0; transform: scale(0.55); }
+}
+
+@keyframes play-serve {
+  from { opacity: 0; transform: rotate(-160deg) scale(0.4); }
+}
+
+@keyframes play-bar {
+  from { transform: var(--flat,scaleY(0)); }
+}
+
+@keyframes play-ride {
+  from { transform: translate(var(--rx,0),var(--ry,0)); }
+}
+
+@keyframes play-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes play-burst {
+  0% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(0.15,0.8,0.4,1); }
+  40% { opacity: 1; transform: translate(calc(var(--x) * var(--piece)),calc(var(--y) * var(--piece))) rotate(var(--turn)); animation-timing-function: cubic-bezier(0.5,0,0.9,0.6); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.15 * var(--piece)),calc((var(--y) + 300) * var(--piece))) rotate(calc(var(--turn) * 2.4)); }
+}
+
+@keyframes play-tune {
+  0% { opacity: 0; transform: translateX(-48px) skewX(-16deg) scaleX(1.15); }
+  35% { opacity: 1; transform: translateX(16px) skewX(7deg); }
+  65% { transform: translateX(-6px) skewX(-2.5deg); }
+  100% { transform: none; }
+}

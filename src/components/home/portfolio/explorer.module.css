@@ -31,18 +31,19 @@
   letter-spacing: -0.025em;
 }
 
+.word {
+  display: inline-block;
+}
+
 .lead {
   color: var(--color-body);
   font-size: 17px;
   line-height: 1.45;
 }
 
-/* Pulled up over the intro's bottom padding so it can stay stuck for the
-   whole length of the results. */
+/* Pulled up over the intro's bottom padding. */
 .bar {
-  position: sticky;
-  z-index: 20;
-  top: calc(var(--header-h, 72px) + 12px);
+  position: relative;
   height: var(--bar-h);
   padding-right: 0;
   margin-block: calc(-1 * (var(--bar-h) + var(--bar-gap))) var(--bar-gap);

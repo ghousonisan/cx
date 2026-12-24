@@ -1,0 +1,90 @@
+/* The branding section above leaves the space over the heading. */
+.section {
+  padding-bottom: 72px;
+  background: var(--color-white);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 65px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.tile img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.logo {
+  aspect-ratio: 1;
+  border-start-end-radius: 64px;
+  background: #f1f6ea;
+}
+
+.logo img {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.detail {
+  aspect-ratio: 372 / 180;
+  border-end-start-radius: 64px;
+  background: #dce8cc;
+}
+
+.detail img {
+  top: -105.56%;
+  left: -81.72%;
+  width: 188.17%;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-bottom: calc(120 * var(--k));
+  }
+
+  .heading p {
+    max-width: calc(380 * var(--k));
+  }
+
+  .grid {
+    grid-template-columns: 816fr 408fr;
+    gap: calc(16 * var(--k));
+    margin-top: calc(65 * var(--k));
+  }
+
+  .tile {
+    border-radius: calc(24 * var(--k));
+  }
+
+  .logo {
+    aspect-ratio: 816 / 520;
+    border-end-start-radius: calc(72 * var(--k));
+  }
+
+  .logo img {
+    top: -7.69%;
+    left: 13.24%;
+    width: 73.53%;
+  }
+
+  /* Takes its height from the logo tile beside it. */
+  .detail {
+    aspect-ratio: auto;
+    border-start-end-radius: calc(72 * var(--k));
+  }
+
+  .detail img {
+    top: -61.54%;
+    left: -223.04%;
+    width: 367.65%;
+  }
+}

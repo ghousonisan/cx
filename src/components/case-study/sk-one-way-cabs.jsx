@@ -1,6 +1,5 @@
 import { art } from "@/lib/portfolio-content";
-import { cx } from "@/lib/cx";
-import { Band, cs, Desktop, kit, NextStep, Phone, TopBar } from "./kit";
+import { Band, cs, Desktop, NextStep, Page, Phone, TopBar } from "./kit";
 import styles from "./sk-one-way-cabs.module.css";
 
 const STOPS = [
@@ -14,28 +13,28 @@ const TRIPS = ["One Way Cab Service", "Hourly Rental", "Tour Package", "Popular 
 
 export default function SkStudy() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.hero}>
-        <div className={styles.road} />
+        <div data-play="road" className={styles.road} />
         <TopBar href="https://skonewaycabs.in/" visit="Visit skonewaycabs.in" theme={styles} />
-        <h1>
+        <h1 data-play="from-left">
           Only the
           <br />
           way there.
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           One way cabs, hourly rentals and tour packages. A website that takes
           the enquiry, and an assistant that answers the call.
         </p>
-        <Desktop src="sk-cabs-desktop.webp" bar="browser-bar-soft.svg" alt="SK One Way Cabs website on a laptop" eager className={styles.heroShot} />
+        <Desktop src="sk-cabs-desktop.webp" bar="browser-bar-soft.svg" alt="SK One Way Cabs website on a laptop" eager data-play="drive" className={styles.heroShot} />
       </Band>
 
       <Band className={styles.ride}>
-        <div className={styles.road} />
-        <h2>From a ring to a ride</h2>
+        <div data-play="road" className={styles.road} />
+        <h2 data-play="fade">From a ring to a ride</h2>
         <ol className={styles.stops}>
-          {STOPS.map(({ icon, title, text }) => (
-            <li key={title}>
+          {STOPS.map(({ icon, title, text }, index) => (
+            <li key={title} data-play={index % 2 ? "from-right" : "from-left"}>
               <span className={styles.badge}>
                 <img src={cs(`icons/sk-${icon}.svg`)} alt="" />
               </span>
@@ -47,18 +46,18 @@ export default function SkStudy() {
       </Band>
 
       <Band className={styles.board}>
-        <h2>Every trip on one board.</h2>
-        <img src={art("mock-sk-cabs.webp")} alt="AI call assistant and booking dashboard, sample data" loading="lazy" />
+        <h2 data-play="from-left">Every trip on one board.</h2>
+        <img data-play="unfold" src={art("mock-sk-cabs.webp")} alt="AI call assistant and booking dashboard, sample data" loading="lazy" />
       </Band>
 
       <Band className={styles.choose}>
-        <h2>
+        <h2 data-play="mask">
           Choose the trip,
           <br />
           not the taxi.
         </h2>
-        <Phone src="sk-cabs-mobile.webp" alt="SK One Way Cabs website on a phone" className={styles.choosePhone} />
-        <ul>
+        <Phone src="sk-cabs-mobile.webp" alt="SK One Way Cabs website on a phone" data-play="ring" className={styles.choosePhone} />
+        <ul data-each="from-right" style={{ "--gap": "0.15s" }}>
           {TRIPS.map((trip) => (
             <li key={trip}>
               {trip}
@@ -68,7 +67,7 @@ export default function SkStudy() {
         </ul>
       </Band>
 
-      <NextStep title="Missing calls on the road?" action="Discuss your booking system" theme={styles} />
-    </div>
+      <NextStep title="Missing calls on the road?" action="Discuss your booking system" play="from-left" theme={styles} />
+    </Page>
   );
 }

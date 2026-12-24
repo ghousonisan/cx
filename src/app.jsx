@@ -13,8 +13,8 @@ import ServicesPage from "@/pages/services";
 import ServiceDetailPage from "@/pages/service-detail";
 // import CaseStudiesPage from "@/pages/case-studies";
 // import CaseStudyDetailPage from "@/pages/case-study-detail";
-import CareersPage from "@/pages/careers";
-import JobDetailPage from "@/pages/job-detail";
+// import CareersPage from "@/pages/careers";
+// import JobDetailPage from "@/pages/job-detail";
 import {
   PrivacyPolicyPage,
   TermsPage,
@@ -87,10 +87,13 @@ export default function App() {
           <Route path=":slug" element={<CaseStudyDetailPage />} />
         </Route> */}
 
+        {/* TEMPORARILY HIDDEN - to show Careers again, restore this block, its two
+            imports and the links in lib/site.js, and remove the redirect below.
         <Route path="careers">
           <Route index element={<CareersPage />} />
           <Route path=":category/:job" element={<JobDetailPage />} />
-        </Route>
+        </Route> */}
+        <Route path="careers/*" element={<Navigate to="/" replace />} />
 
         <Route path="case-studies" element={<Navigate to="/" replace />} />
 

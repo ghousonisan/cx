@@ -1,6 +1,6 @@
 import { art, COLLEGES } from "@/lib/portfolio-content";
 import { cx } from "@/lib/cx";
-import { Band, cs, Desktop, kit, NextStep, Phone, TopBar } from "./kit";
+import { Band, cs, Desktop, kit, NextStep, Page, Phone, TopBar } from "./kit";
 import styles from "./mother-terasa.module.css";
 
 const FIRST = [
@@ -29,24 +29,24 @@ const BONES = [
 
 export default function MotherTerasaStudy() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.hero}>
         <TopBar href="https://www.motherterasakalvi.com/" visit="Visit motherterasakalvi.com" theme={styles} />
-        <h1>
+        <h1 data-play="mask">
           One group.
           <br />
           Fifteen colleges.
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           One front door for the group, and a website of its own for every
           college behind it.
         </p>
-        <Desktop src="mother-terasa-desktop.webp" alt="Mother Terasa Group website on a laptop" eager className={styles.heroDesktop} />
-        <Phone src="mother-terasa-mobile.webp" alt="Mother Terasa Group website on a phone" eager className={styles.heroMobile} />
+        <Desktop src="mother-terasa-desktop.webp" alt="Mother Terasa Group website on a laptop" eager data-play="rise" style={{ "--wait": "0.2s" }} className={styles.heroDesktop} />
+        <Phone src="mother-terasa-mobile.webp" alt="Mother Terasa Group website on a phone" eager data-play="rise" style={{ "--wait": "0.4s" }} className={styles.heroMobile} />
       </Band>
 
       <Band className={styles.first}>
-        <header>
+        <header data-play="from-left">
           <h2>
             What a student
             <br />
@@ -57,7 +57,7 @@ export default function MotherTerasaStudy() {
             them to the right college.
           </p>
         </header>
-        <ul>
+        <ul data-each="wipe" style={{ "--gap": "0.18s" }}>
           {FIRST.map(({ title, text }) => (
             <li key={title}>
               <h3>{title}</h3>
@@ -68,7 +68,7 @@ export default function MotherTerasaStudy() {
       </Band>
 
       <Band className={styles.family}>
-        <header>
+        <header data-play="from-left">
           <h2>
             One family.
             <br />
@@ -78,11 +78,11 @@ export default function MotherTerasaStudy() {
         </header>
         {GROUPS.map(({ title, colleges }) => (
           <div key={title} className={cx(styles.group, colleges.length > 2 && styles.six)}>
-            <div className={styles.groupHead}>
+            <div data-play="fade" className={styles.groupHead}>
               <h3>{title}</h3>
               <p>{colleges.length} websites</p>
             </div>
-            <ul>
+            <ul data-each="door" style={{ "--gap": "0.14s" }}>
               {colleges.map(({ name, short, image, href }) => (
                 <li key={name}>
                   <a href={href} target="_blank" rel="noopener noreferrer" className={styles.college}>
@@ -107,12 +107,12 @@ export default function MotherTerasaStudy() {
       </Band>
 
       <Band className={styles.bones}>
-        <h2>
+        <h2 data-play="mask">
           Shared bones,
           <br />
           own colours.
         </h2>
-        <ul>
+        <ul data-each="unroll" style={{ "--gap": "0.2s" }}>
           {BONES.map(({ title, text, colour }) => (
             <li key={title} style={{ "--c": colour }}>
               <h3>{title}</h3>
@@ -122,7 +122,7 @@ export default function MotherTerasaStudy() {
         </ul>
       </Band>
 
-      <NextStep title="Many branches? Give them one family of websites." action="Discuss your website" theme={styles} />
-    </div>
+      <NextStep title="Many branches? Give them one family of websites." action="Discuss your website" play="mask" theme={styles} />
+    </Page>
   );
 }

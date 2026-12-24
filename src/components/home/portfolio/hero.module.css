@@ -68,20 +68,26 @@
 }
 
 .title span:nth-child(3) {
-  animation-delay: 0.24s;
+  animation-delay: 0.24s, 1s;
 }
 
 .title .accent {
   width: fit-content;
-  background: linear-gradient(to right, #006ff7, #16b3e8);
+  /* A glint over the gradient. It rests outside the words. */
+  background:
+    linear-gradient(100deg, transparent 44%, #ffffffbf 50%, transparent 56%) 0 0 / 300% 100%,
+    linear-gradient(to right, #006ff7, #16b3e8);
   background-clip: text;
   color: transparent;
+  animation:
+    rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    glint 1.6s ease-in-out backwards;
 }
 
 .screens {
   position: relative;
   height: 386px;
-  margin-top: 220px;
+  margin-top: 104px;
 }
 
 .screen {
@@ -137,11 +143,17 @@
   }
 }
 
+@keyframes glint {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+}
+
 /* The dashboard comes down from the top, then drifts like the others. */
 @keyframes drop {
   0% {
     opacity: 0;
-    transform: translateY(-140px);
+    transform: translateY(-70px);
   }
 
   25% {
@@ -168,13 +180,14 @@
   }
 
   60% {
-    transform: translateY(-10px);
+    transform: translateY(var(--lift, -10px));
     animation-timing-function: ease-in-out;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .title span,
+  .title .accent,
   .screen,
   .screen.dashboard,
   .seen .screen.dashboard {
@@ -212,7 +225,7 @@
 
   .screens {
     height: calc(615 * var(--u));
-    margin-top: 120px;
+    margin-top: 110px;
   }
 
   .dashboard {
@@ -234,8 +247,12 @@
   .store {
     --w: calc(572 * var(--u));
     --frame-bg: #fdf5e2;
-    top: calc(241 * var(--u));
+    /* Stands on the bottom edge of the hero, so it does not float up. */
+    --lift: 0px;
+    bottom: 0;
     left: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
     box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) #0d244b14, 0 calc(30 * var(--u)) calc(60 * var(--u)) #0d244b3d;
     animation-delay: 0.15s;
   }
@@ -255,7 +272,7 @@
   }
 
   .screens {
-    margin-top: calc(368 * var(--u));
+    margin-top: calc(150 * var(--u));
   }
 }
 
@@ -264,10 +281,6 @@
 @media (max-width: 767px) {
   .title {
     letter-spacing: -0.026em;
-  }
-
-  .screens {
-    margin-top: 318px;
   }
 }
 

@@ -1,6 +1,6 @@
 import { Ak57Brand } from "@/components/home/portfolio/shared";
 import { cx } from "@/lib/cx";
-import { Band, cs, Desktop, kit, NextStep, Phone, TopBar } from "./kit";
+import { Band, cs, Desktop, NextStep, Page, Phone, TopBar } from "./kit";
 import styles from "./ak57.module.css";
 
 const TICKER = ["Shirt", "Veshti", "Combo", "Festive", "Single piece", "Full bundle"];
@@ -28,7 +28,7 @@ const COLOURS = [
 
 export default function Ak57Study() {
   return (
-    <div className={cx(kit.page, styles.page)}>
+    <Page className={styles.page}>
       <Band className={styles.hero}>
         <span className={styles.watermark} aria-hidden="true">AK57</span>
         <TopBar
@@ -37,16 +37,16 @@ export default function Ak57Study() {
           visit="Visit ak57.shop"
           theme={styles}
         />
-        <h1>
+        <h1 data-each="slam" style={{ "--gap": "0.2s" }}>
           <span>Dress sharp.</span>
           <span>Pay wholesale.</span>
         </h1>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.5s" }}>
           One store in Dindigul that sells a single shirt and veshti set to a
           customer, and two hundred of them to a shop.
         </p>
         <div className={styles.sun}>
-          <img src={cs("ak57-shirts.webp")} alt="AK57 shirts on a rail" />
+          <img data-play="sway" src={cs("ak57-shirts.webp")} alt="AK57 shirts on a rail" />
         </div>
       </Band>
 
@@ -64,25 +64,25 @@ export default function Ak57Study() {
 
       <section className={styles.buyers}>
         <div className={styles.retail}>
-          <h2>
+          <h2 data-play="stamp">
             <span className={styles.number}>1</span> <span className={styles.word}>Piece</span>
           </h2>
-          <p>
+          <p data-play="fade" style={{ "--wait": "0.3s" }}>
             Pick a colour, pick a size from S to XXL, add to bag. Free delivery
             and an easy exchange.
           </p>
           <div className={cx(styles.cloth, styles.gold)} style={{ "--c": "#f0d488" }} />
-          <Phone src="ak57-mobile.webp" alt="AK57 store on a phone" className={styles.phone} />
+          <Phone src="ak57-mobile.webp" alt="AK57 store on a phone" data-play="rise" className={styles.phone} />
         </div>
         <div className={styles.wholesale}>
-          <h2>
+          <h2 data-play="stamp" style={{ "--wait": "0.25s" }}>
             <span className={styles.number}>200</span> <span className={styles.word}>Pieces</span>
           </h2>
-          <p>
+          <p data-play="fade" style={{ "--wait": "0.5s" }}>
             Send one enquiry, mix sizes and colours, get a wholesale price by
             quantity.
           </p>
-          <div className={styles.bundles}>
+          <div data-each="unroll" style={{ "--gap": "0.08s" }} className={styles.bundles}>
             {BUNDLE.map((colour) => (
               <div key={colour} className={styles.cloth} style={{ "--c": colour }} />
             ))}
@@ -91,21 +91,21 @@ export default function Ak57Study() {
       </section>
 
       <Band className={styles.module}>
-        <h2>
+        <h2 data-play="slam">
           The notebook
           <br />
           became a module.
         </h2>
-        <p>
+        <p data-play="fade" style={{ "--wait": "0.3s" }}>
           Wholesale orders were noted down by hand. In the new admin panel every
           enquiry has a shop, a quantity, a colour and a stage.
         </p>
-        <img src={cs("ak57-admin.webp")} width={2400} height={1572} alt="AK57 store admin panel, sample data" loading="lazy" />
+        <img data-play="unfold" src={cs("ak57-admin.webp")} width={2400} height={1572} alt="AK57 store admin panel, sample data" loading="lazy" />
       </Band>
 
       <Band className={styles.ladder}>
-        <h2>Buy more, climb higher.</h2>
-        <ol>
+        <h2 data-play="slam">Buy more, climb higher.</h2>
+        <ol data-each="wipe" style={{ "--gap": "0.3s" }}>
           {TIERS.map(({ range, name, style }) => (
             <li key={name} style={style}>
               <b>{range}</b>
@@ -119,12 +119,12 @@ export default function Ak57Study() {
       </Band>
 
       <section className={styles.colours}>
-        <h2>
+        <h2 data-play="slam">
           Shop by colour,
           <br />
           not by code.
         </h2>
-        <ul className={styles.strips}>
+        <ul data-each="unroll" className={styles.strips}>
           {COLOURS.map(({ name, colour }) => (
             <li key={name} className={styles.cloth} style={{ "--c": colour }}>
               <span>{name}</span>
@@ -134,11 +134,11 @@ export default function Ak57Study() {
       </section>
 
       <section className={styles.store}>
-        <Desktop src="ak57-desktop.webp" alt="AK57 store on a laptop" className={styles.storeDesktop} />
-        <Phone src="ak57-mobile.webp" alt="AK57 store on a phone" className={styles.storeMobile} />
+        <Desktop src="ak57-desktop.webp" alt="AK57 store on a laptop" data-play="from-left" className={styles.storeDesktop} />
+        <Phone src="ak57-mobile.webp" alt="AK57 store on a phone" data-play="from-right" style={{ "--wait": "0.25s" }} className={styles.storeMobile} />
       </section>
 
-      <NextStep title="Sell one. Sell two hundred." action="Discuss your store" theme={styles} />
-    </div>
+      <NextStep title="Sell one. Sell two hundred." action="Discuss your store" play="slam" theme={styles} />
+    </Page>
   );
 }

@@ -3,52 +3,10 @@
   background: var(--color-white);
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 .top h2 {
   color: var(--color-body);
   font-size: 16px;
   font-weight: 400;
-}
-
-.pause {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid var(--color-grey-1);
-  border-radius: 12px;
-  background: var(--color-white);
-  color: var(--color-navy);
-  font-size: 14px;
-  transition: border-color 0.25s;
-}
-
-.pause:hover {
-  border-color: var(--color-grey-2);
-}
-
-.pause img {
-  width: 14px;
-  height: 14px;
-}
-
-.pause > span:last-child {
-  display: none;
-}
-
-.playIcon {
-  width: 11px;
-  height: 14px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 .viewport {
@@ -84,8 +42,7 @@
   animation: travel 24s linear infinite;
 }
 
-.viewport:hover .track,
-.paused {
+.viewport:hover .track {
   animation-play-state: paused;
 }
 
@@ -121,6 +78,13 @@
 
 .inilaxa {
   font-size: calc(44 * var(--size));
+}
+
+.aragamAngadi {
+  display: block;
+  width: auto;
+  height: calc(68 * var(--size));
+  max-width: none;
 }
 
 .name {
@@ -192,16 +156,6 @@
     font-size: max(17px, calc(20 * var(--t)));
   }
 
-  .pause {
-    width: auto;
-    height: auto;
-    padding: 8px 14px;
-  }
-
-  .pause > span:last-child {
-    display: inline;
-  }
-
   .viewport {
     --size: var(--k);
     margin-top: calc(34 * var(--k));
@@ -237,7 +191,6 @@
   }
 
   .copy,
-  .pause,
   .viewport::before,
   .viewport::after {
     display: none;
@@ -249,11 +202,6 @@
 @media (max-width: 767px) {
   .clients {
     padding-block: 36px 38px;
-  }
-
-  .pause img {
-    width: 16px;
-    height: 16px;
   }
 
   .viewport {

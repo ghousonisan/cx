@@ -458,7 +458,7 @@ export function Header() {
                                   {child.label}
                                 </span>
                                 <img
-                                  src={asset.arrowRight02}
+                                  src={asset.arrowRight02Dark}
                                   alt=""
                                   className={styles.mobileCardArrow}
                                 />
