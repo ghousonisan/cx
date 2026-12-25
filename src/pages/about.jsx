@@ -5,102 +5,11 @@ import { usePageMeta } from "@/lib/use-page-meta";
 import { useStartProject } from "@/lib/start-project";
 import { Container, HeroPill, PrimaryButton, SectionHeading,  } from "@/components/ui";
 import { CtaPanel } from "@/components/cta-panel";
+import { IndustryDiagram } from "@/components/industry-diagram";
 import styles from "./about.module.css";
 
-/* Hero — three concentric orbits carrying the tools we work with. */
 const aboutLogo = (path) =>
   `/about%20logo/${path.split("/").map(encodeURIComponent).join("/")}`;
-
-const orbits = [
-  {
-    ring: asset.ellipse3,
-    size: 226.82,
-    logos: [
-      { icon: aboutLogo("Figma.svg"), label: "Figma" },
-      { icon: aboutLogo("Miro.svg"), label: "Miro" },
-      { icon: aboutLogo("Diamond.svg"), label: "Sketch" },
-      { icon: aboutLogo("Ai.svg"), label: "Illustrator" },
-      { icon: aboutLogo("Photoshop.svg"), label: "Photoshop" },
-      { icon: aboutLogo("Canva.svg"), label: "Canva" },
-    ],
-  },
-  {
-    ring: asset.ellipse4,
-    size: 301.79,
-    logos: [
-      { icon: aboutLogo("html 5.svg"), label: "HTML5" },
-      { icon: aboutLogo("css 3.svg"), label: "CSS3" },
-      { icon: aboutLogo("js.svg"), label: "JavaScript" },
-      { icon: aboutLogo("nextjs-original.svg"), label: "Next.js" },
-      { icon: aboutLogo("react.svg"), label: "React" },
-      { icon: aboutLogo("CodePen.svg"), label: "CodePen" },
-    ],
-  },
-  {
-    ring: asset.ellipse5,
-    size: 386.7,
-    logos: [
-      { icon: aboutLogo("Semrush.svg"), label: "Semrush" },
-      { icon: aboutLogo("Buffer.svg"), label: "Buffer" },
-      { icon: aboutLogo("Ahref.svg"), label: "Ahrefs" },
-      { icon: aboutLogo("Google Ads.svg"), label: "Google Ads" },
-      { icon: aboutLogo("Google Analytics.svg"), label: "Google Analytics" },
-      { icon: aboutLogo("Mailchimp.svg"), label: "Mailchimp" },
-    ],
-  },
-];
-
-const orbitDurations = [24, 32, 42];
-
-function Orbits() {
-  return (
-    <div className={styles.orbits}>
-      <div className={styles.orbitCenter}>
-        <img src={asset.cxLogomark} alt="CX" />
-      </div>
-      {orbits.map((orbit, orbitIndex) => {
-        const duration = orbitDurations[orbitIndex % orbitDurations.length];
-        const reverse = orbitIndex % 2 === 1;
-        return (
-          <div
-            key={orbit.ring}
-            className={styles.orbit}
-            style={{ width: orbit.size, height: orbit.size }}
-          >
-            <div
-              className={styles.orbitSpinner}
-              style={{
-                animationDuration: `${duration}s`,
-                animationDirection: reverse ? "reverse" : "normal",
-              }}
-            >
-              <img src={orbit.ring} alt="" className={styles.orbitRing} />
-              {orbit.logos.map((logo, index) => {
-                const angle =
-                  (index / orbit.logos.length) * 2 * Math.PI - Math.PI / 2;
-                const radius = orbit.size / 2;
-                return (
-                  <span
-                    key={logo.label}
-                    className={styles.orbitLogo}
-                    style={{
-                      left: `calc(50% + ${Math.cos(angle) * radius}px - 17px)`,
-                      top: `calc(50% + ${Math.sin(angle) * radius}px - 17px)`,
-                      animationDuration: `${duration}s`,
-                      animationDirection: reverse ? "normal" : "reverse",
-                    }}
-                  >
-                    <img src={logo.icon} alt={logo.label} />
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 const metrics = [
   {
@@ -747,8 +656,8 @@ export default function AboutPage() {
             </PrimaryButton>
           </div>
 
-          <div className={styles.orbitsClip}>
-            <Orbits />
+          <div className={styles.heroArt}>
+            <IndustryDiagram className={styles.diagram} />
           </div>
         </Container>
       </section>

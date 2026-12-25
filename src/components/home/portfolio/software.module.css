@@ -1,0 +1,817 @@
+.section {
+  padding-block: 24px 72px;
+  background: var(--color-white);
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.copy,
+.skCopy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card h3 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.sector {
+  font-size: 15px;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.foot {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.tags li {
+  padding: 7px 14px;
+  border: 1px solid var(--tag-border);
+  border-radius: 9px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.wideOnly {
+  display: none;
+}
+
+.fade {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.tiles span {
+  width: 280px;
+  height: 240px;
+  background: linear-gradient(127.57deg, rgba(91, 155, 255, 0.16), rgba(91, 155, 255, 0));
+}
+
+.tiles span:nth-child(1) { top: -30px; left: 428px; }
+.tiles span:nth-child(2) { top: 220px; left: 138px; }
+.tiles span:nth-child(3) { top: -30px; left: -152px; }
+
+/* --- Mukkani --- */
+
+.mukkani {
+  --tag-border: #ffffff40;
+  border-start-end-radius: 72px;
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.mukkani .sector,
+.mukkani .text {
+  color: #b9c6dc;
+}
+
+.mukkaniScreen {
+  --w: 600px;
+  position: absolute;
+  top: 110px;
+  left: 60px;
+}
+
+.mukkaniScreen img {
+  width: var(--w);
+  max-width: none;
+  aspect-ratio: 1200 / 786;
+  border-radius: calc(var(--w) * 0.01667);
+  box-shadow: 0 40px 80px #0d244b80;
+  rotate: -6deg;
+}
+
+.mukkaniActivity {
+  rotate: -6deg;
+}
+
+.mukkani .fade {
+  top: 200px;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(13, 36, 75, 0), var(--color-navy) 42%);
+}
+
+.logoChip {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: flex;
+  height: 46px;
+  align-items: center;
+  padding-inline: 14px;
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.mukkaniLogo {
+  --img-h: 168.64%;
+  --top: -36.45%;
+  width: 93px;
+  height: 30px;
+}
+
+.mukkani .copy {
+  padding: 352px 22px 18px;
+}
+
+/* On the narrow card the two tags read as one line of text. */
+.mukkani .tags {
+  gap: 0;
+  color: #b9c6dc;
+}
+
+.mukkani .tags li {
+  padding: 0;
+  border: 0;
+}
+
+.mukkani .tags li + li::before {
+  content: "/";
+  margin-inline: 5px;
+}
+
+/* --- Vyess FMS --- */
+
+.vyess {
+  --tag-border: #08043a;
+  background: #e8f6fc;
+  color: #08043a;
+}
+
+.vyessArt {
+  height: 280px;
+  overflow: hidden;
+  background: #0fa3df;
+}
+
+.vyessArt img {
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+}
+
+.vyessLogo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 8px 15px;
+  border-radius: 40px;
+  background: var(--color-white);
+}
+
+.vyessLogo img {
+  width: auto;
+  height: 29px;
+}
+
+.vyessMessage {
+  --m: 0.84px;
+  position: absolute;
+  top: 200px;
+  right: 22px;
+}
+
+.vyessCopy {
+  padding: 20px 22px 35px;
+}
+
+.vyess h3 {
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.vyess .sector {
+  line-height: 1.4;
+}
+
+.vyess .sector,
+.vyess .text {
+  color: #3a4060;
+}
+
+.vyess .text {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.vyessFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.vyess .tags {
+  gap: 10px;
+  font-size: 15px;
+}
+
+.vyess .tags li {
+  border-radius: 8px;
+  line-height: 19px;
+}
+
+.vyessButton {
+  position: relative;
+  z-index: 2;
+  background: #08043a;
+  color: var(--color-white);
+}
+
+/* --- AK57 --- */
+
+.ak57 {
+  --tag-border: #0e0e0e;
+  height: 536px;
+  background: #f5f011;
+  color: #0e0e0e;
+}
+
+.ak57 .copy {
+  padding: 26px 22px 0;
+}
+
+.ak57 h3 {
+  max-width: 320px;
+  font-size: 27px;
+}
+
+.ak57Brand {
+  margin-bottom: 8px;
+  font-size: 38px;
+}
+
+.ak57Screen {
+  position: absolute;
+  top: 236px;
+  left: 22px;
+}
+
+.ak57Screen img {
+  width: 620px;
+  max-width: none;
+  aspect-ratio: 800 / 524;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 24px 50px #0a0a1447;
+}
+
+/* --- SK One Way Cabs --- */
+
+.sk {
+  --tag-border: #5b5140;
+  border-radius: 72px 20px;
+  background: #100f0d;
+  color: var(--color-white);
+}
+
+.sk::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  left: -100px;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(closest-side, rgba(224, 169, 53, 0.32), rgba(224, 169, 53, 0));
+}
+
+/* Headlight that passes over the card once, see motion.css. */
+.beam {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: radial-gradient(38% 75% at 50% 50%, rgba(255, 214, 120, 0.5), rgba(224, 169, 53, 0));
+  opacity: 0;
+}
+
+.sk .sector,
+.sk .text {
+  color: #cfcac0;
+}
+
+.sk h3 {
+  font-size: 30px;
+  letter-spacing: -0.015em;
+}
+
+.skCopy {
+  padding: 32px 22px 0;
+}
+
+.skBrand {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+
+.sk .text {
+  font-size: 17px;
+}
+
+.skScreen {
+  position: relative;
+  height: 236px;
+  margin: 20px 0 0 22px;
+}
+
+.skScreen img {
+  width: 820px;
+  max-width: none;
+  aspect-ratio: 960 / 628.8;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px #0a0a1499;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: calc(64 * var(--k)) calc(120 * var(--k));
+  }
+
+  .cards {
+    gap: calc(24 * var(--k));
+    margin-top: calc(48 * var(--k));
+  }
+
+  .card {
+    border-radius: calc(32 * var(--k));
+  }
+
+  .card.mukkani,
+  .card.ak57 {
+    border-start-end-radius: calc(96 * var(--k));
+  }
+
+  .card.vyess {
+    display: grid;
+    border-start-end-radius: calc(96 * var(--k));
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vyessArt,
+  .vyessArt > div {
+    height: 100%;
+  }
+
+  .vyessArt img {
+    height: calc(100% - 20 * var(--k));
+    margin-top: calc(20 * var(--k));
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .vyessLogo {
+    top: calc(28 * var(--k));
+    left: calc(28 * var(--k));
+    padding: calc(9 * var(--k)) calc(18 * var(--k));
+  }
+
+  .vyessLogo img {
+    height: calc(34 * var(--k));
+  }
+
+  .vyessMessage {
+    top: auto;
+    right: calc(50% + 24px);
+    bottom: 24px;
+  }
+
+  .vyessCopy {
+    align-self: center;
+    padding: 72px 32px 40px;
+  }
+
+  .card.sk {
+    border-radius: calc(72 * var(--k)) calc(20 * var(--k));
+  }
+
+  .wideOnly {
+    display: block;
+  }
+
+  .tags.wideOnly {
+    display: flex;
+  }
+
+  .foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: calc(14 * var(--k));
+  }
+
+  .tags {
+    gap: calc(8 * var(--k));
+    font-size: max(13px, calc(14 * var(--t)));
+  }
+
+  .tags li {
+    padding: calc(7 * var(--k)) calc(14 * var(--k));
+    border-radius: calc(9 * var(--k));
+  }
+
+  .sector {
+    font-size: max(13px, calc(15 * var(--t)));
+  }
+
+  .text {
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .copy {
+    gap: calc(14 * var(--k));
+  }
+
+  .mukkani .tags {
+    gap: calc(8 * var(--k));
+    color: inherit;
+  }
+
+  .mukkani .tags li {
+    padding: calc(7 * var(--k)) calc(14 * var(--k));
+    border: 1px solid var(--tag-border);
+  }
+
+  .mukkani .tags li + li::before {
+    content: none;
+  }
+
+  .mukkani h3 {
+    max-width: calc(560 * var(--k));
+    font-size: calc(38 * var(--t));
+  }
+
+  .mukkani .text {
+    max-width: calc(656 * var(--k));
+  }
+
+  .mukkaniScreen {
+    --w: calc(864 * var(--k));
+    top: calc(74 * var(--k));
+    left: calc(178 * var(--k));
+  }
+
+  .mukkani .fade {
+    top: calc(290 * var(--k));
+    background: linear-gradient(to bottom, rgba(13, 36, 75, 0), var(--color-navy) 36%);
+  }
+
+  .logoChip {
+    top: calc(36 * var(--k));
+    left: calc(36 * var(--k));
+    height: calc(52 * var(--k));
+    padding-inline: calc(16 * var(--k));
+    border-radius: calc(12 * var(--k));
+  }
+
+  .mukkaniLogo {
+    width: calc(105.6 * var(--k));
+    height: calc(34 * var(--k));
+  }
+
+  .mukkani .copy {
+    padding: calc(440 * var(--k)) calc(36 * var(--k)) calc(36 * var(--k));
+  }
+
+  .ak57Screen img {
+    width: calc(100vw - 60px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .cards {
+    grid-template-columns: 728fr 488fr;
+  }
+
+  .card.mukkani {
+    height: calc(720 * var(--k));
+  }
+
+  .card.vyess {
+    display: block;
+    height: calc(720 * var(--k));
+  }
+
+  .vyessArt {
+    height: calc(412 * var(--k));
+  }
+
+  .vyessArt img {
+    height: auto;
+  }
+
+  .vyessMessage {
+    --m: calc(0.96 * var(--k));
+    top: calc(324 * var(--k));
+    right: calc(31 * var(--k));
+    bottom: auto;
+  }
+
+  /* Fills the rest of the card and holds the button row, which would otherwise
+     jump from here to the card once the entrance has played. */
+  .vyessCopy {
+    position: relative;
+    height: calc(308 * var(--k));
+    padding: calc(20 * var(--k)) calc(36 * var(--k)) 0;
+  }
+
+  .vyess h3 {
+    margin-top: calc(5 * var(--k));
+    font-size: calc(34 * var(--t));
+  }
+
+  .vyess .text {
+    margin-top: calc(12 * var(--k));
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .vyessFoot {
+    position: absolute;
+    right: calc(36 * var(--k));
+    bottom: calc(32 * var(--k));
+    left: calc(36 * var(--k));
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .vyess .tags {
+    flex-wrap: nowrap;
+    gap: calc(8 * var(--k));
+    font-size: max(12px, calc(14 * var(--t)));
+  }
+
+  .vyess .tags li {
+    padding: calc(5 * var(--k)) calc(10 * var(--k));
+    border-radius: calc(8 * var(--k));
+    line-height: 1.3;
+  }
+
+  .tiles span {
+    width: calc(280 * var(--k));
+    height: calc(240 * var(--k));
+  }
+
+  .tiles span:nth-child(1) { top: calc(-30 * var(--k)); left: calc(428 * var(--k)); }
+  .tiles span:nth-child(2) { top: calc(220 * var(--k)); left: calc(138 * var(--k)); }
+  .tiles span:nth-child(3) { top: calc(-30 * var(--k)); left: calc(-152 * var(--k)); }
+
+  .card.ak57 {
+    height: calc(600 * var(--k));
+    grid-column: 1 / -1;
+    border-radius: calc(24 * var(--k));
+    border-start-end-radius: calc(72 * var(--k));
+  }
+
+  /* The panel is cut off at the right and by the end of the card. */
+  .ak57Screen {
+    top: calc(64 * var(--k));
+    left: calc(48 * var(--k));
+    width: calc(690 * var(--k));
+    height: calc(536 * var(--k));
+    overflow: hidden;
+    border-radius: calc(16 * var(--k)) calc(16 * var(--k)) 0 0;
+  }
+
+  .ak57Screen img {
+    width: calc(830 * var(--k));
+    border-radius: calc(12.45 * var(--k));
+  }
+
+  .ak57 .copy {
+    position: absolute;
+    top: calc(313 * var(--k));
+    left: calc(790 * var(--k));
+    width: calc(416 * var(--k));
+    padding: 0;
+  }
+
+  .ak57Brand {
+    position: absolute;
+    top: calc(-249 * var(--k));
+    left: 0;
+    margin: 0;
+    font-size: calc(44 * var(--t));
+  }
+
+  .ak57 h3 {
+    max-width: calc(400 * var(--k));
+    font-size: calc(30 * var(--t));
+  }
+
+  .ak57 .text {
+    max-width: calc(400 * var(--k));
+  }
+
+  .sk {
+    height: calc(600 * var(--k));
+    grid-column: 1 / -1;
+  }
+
+  .sk::before {
+    top: calc(-160 * var(--k));
+    left: calc(480 * var(--k));
+    width: calc(900 * var(--k));
+    height: calc(900 * var(--k));
+  }
+
+  .skCopy {
+    z-index: 1;
+    width: calc(420 * var(--k));
+    gap: 0;
+    padding: 0;
+    margin: calc(48 * var(--k)) 0 0 calc(48 * var(--k));
+  }
+
+  .skBrand {
+    margin: 0;
+    font-size: calc(34 * var(--t));
+  }
+
+  .sk .sector {
+    margin-top: calc(154 * var(--k));
+    font-size: max(14px, calc(17 * var(--t)));
+  }
+
+  .sk h3 {
+    margin-top: calc(9 * var(--k));
+    font-size: calc(42 * var(--t));
+    line-height: 1.12;
+  }
+
+  .sk .text {
+    max-width: calc(390 * var(--k));
+    margin-top: calc(18 * var(--k));
+    font-size: max(15px, calc(19 * var(--t)));
+  }
+
+  .sk .tags {
+    gap: calc(10 * var(--k));
+    margin-top: calc(30 * var(--k));
+  }
+
+  .skScreen {
+    position: absolute;
+    top: calc(72 * var(--k));
+    left: calc(500 * var(--k));
+    height: auto;
+    margin: 0;
+  }
+
+  .skScreen img {
+    width: calc(960 * var(--k));
+    border-radius: calc(14.4 * var(--k));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .skCopy {
+    padding: 40px 40px 0;
+  }
+
+  .skScreen {
+    height: 380px;
+    margin-left: 40px;
+  }
+
+  .ak57 .copy {
+    padding: 36px 36px 0;
+  }
+
+  .card.ak57 {
+    height: 660px;
+  }
+
+  .ak57Screen {
+    top: 330px;
+    left: 36px;
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 40px 80px;
+  }
+
+  .cards {
+    gap: 28px;
+  }
+
+  .copy {
+    gap: 12px;
+  }
+
+  .text {
+    line-height: 1.45;
+  }
+
+  .tiles,
+  .sk::before {
+    display: none;
+  }
+
+  .mukkani {
+    border-start-end-radius: 64px;
+  }
+
+  .mukkani h3 {
+    letter-spacing: -0.008em;
+  }
+
+  .mukkani .copy {
+    padding-bottom: 10px;
+  }
+
+  .mukkani .foot {
+    gap: 12px;
+  }
+
+  /* The screenshot follows the copy, however many lines that takes. */
+  .ak57 {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .ak57Screen {
+    position: relative;
+    top: auto;
+    height: 300px;
+    order: 1;
+    margin-top: 14px;
+  }
+
+  .ak57Brand {
+    margin-bottom: 0;
+  }
+
+  .ak57 h3 {
+    max-width: none;
+    font-size: 26px;
+    line-height: 1.12;
+    letter-spacing: -0.007em;
+  }
+
+  .sk {
+    border-radius: 24px;
+    border-start-end-radius: 64px;
+  }
+
+  .skCopy {
+    gap: 0;
+    padding-top: 28px;
+  }
+
+  .skBrand {
+    height: 34px;
+    margin-bottom: 22px;
+  }
+
+  .sk h3 {
+    margin-top: 7px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .sk .text {
+    margin-top: 12px;
+    line-height: 24px;
+  }
+}

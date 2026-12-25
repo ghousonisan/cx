@@ -1,0 +1,46 @@
+.pieces {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.pieces img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  transform-origin: 50% 46%;
+  will-change: transform, opacity;
+}
+
+/* The papers start as a small pile in the middle of the picture, then glide out to
+   their places: a gentle start and a long, soft landing. Only transform and opacity
+   move, which keeps every frame cheap. */
+@media (prefers-reduced-motion: no-preference) {
+  .pieces {
+    display: block;
+  }
+
+  .playing img {
+    animation:
+      glide 2.2s cubic-bezier(0.4, 0, 0.1, 1) var(--wait) both,
+      show 0.7s ease-out var(--wait) forwards;
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translate3d(var(--x), var(--y), 0) rotate(var(--turn)) scale(0.72);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,302 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-end-start-radius: 40px;
+  border-end-end-radius: 40px;
+  background: linear-gradient(to bottom, #ffffff, #f4faff 45%, #d9eeff);
+}
+
+.tiles {
+  --tw: 200px;
+  --th: 180px;
+  --x0: -10px;
+  --y0: -6px;
+  opacity: 0.7;
+}
+
+.tiles span {
+  top: calc(var(--y0) + var(--row) * (var(--th) + 4px));
+  left: calc(var(--x0) + var(--col) * (var(--tw) + 4px));
+  width: var(--tw);
+  height: var(--th);
+  background: linear-gradient(127.57deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+}
+
+.tiles span:nth-child(5n + 1) { --col: 0; }
+.tiles span:nth-child(5n + 2) { --col: 1; }
+.tiles span:nth-child(5n + 3) { --col: 2; }
+.tiles span:nth-child(5n + 4) { --col: 3; }
+.tiles span:nth-child(5n) { --col: 4; }
+.tiles span:nth-child(n) { --row: 0; }
+.tiles span:nth-child(n + 6) { --row: 1; }
+.tiles span:nth-child(n + 11) { --row: 2; }
+.tiles span:nth-child(n + 16) { --row: 3; }
+.tiles span:nth-child(n + 21) { --row: 4; }
+
+.inner {
+  position: relative;
+  padding-top: 40px;
+}
+
+.eyebrow {
+  color: var(--color-blue);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin-top: 10px;
+  color: var(--color-navy);
+  font-size: clamp(44px, 13.6vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.title span {
+  display: block;
+  /* Room for descenders inside the clipped gradient. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.title span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.title span:nth-child(3) {
+  animation-delay: 0.24s, 1s;
+}
+
+.title .accent {
+  width: fit-content;
+  /* A glint over the gradient. It rests outside the words. */
+  background:
+    linear-gradient(100deg, transparent 44%, #ffffffbf 50%, transparent 56%) 0 0 / 300% 100%,
+    linear-gradient(to right, #006ff7, #16b3e8);
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    glint 1.6s ease-in-out backwards;
+}
+
+.screens {
+  position: relative;
+  height: 386px;
+  margin-top: 104px;
+}
+
+.screen {
+  position: absolute;
+  animation: settle 6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dashboard {
+  top: 0;
+  left: 0;
+  width: 600px;
+  max-width: none;
+  aspect-ratio: 984 / 644.52;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px #0d244b33;
+}
+
+/* Waits until it is on screen, and plays again on every return. */
+.screen.dashboard {
+  opacity: 0;
+  animation: none;
+}
+
+.seen .screen.dashboard {
+  opacity: 1;
+  animation: drop 6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dashboard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.screen.store,
+.screen.college {
+  display: none;
+}
+
+.storePhone {
+  --w: 186px;
+  top: 86px;
+  right: 0;
+  box-shadow: 0 4px 10px #0d244b14, 0 24px 50px #0d244b4d;
+  animation-delay: 0.3s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes glint {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+}
+
+/* The dashboard comes down from the top, then drifts like the others. */
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+
+  25% {
+    opacity: 1;
+    transform: none;
+  }
+
+  60% {
+    transform: translateY(-10px);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* Settle into place, then drift up and back once. */
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  25% {
+    opacity: 1;
+    transform: none;
+  }
+
+  60% {
+    transform: translateY(var(--lift, -10px));
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title span,
+  .title .accent,
+  .screen,
+  .screen.dashboard,
+  .seen .screen.dashboard {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    border-end-start-radius: 72px;
+    border-end-end-radius: 72px;
+  }
+
+  .tiles {
+    --tw: calc(300 * var(--u));
+    --th: calc(260 * var(--u));
+    --x0: calc(-20 * var(--u));
+    --y0: calc(-56 * var(--u));
+  }
+
+  .inner {
+    padding-top: calc(74 * var(--k));
+  }
+
+  .eyebrow {
+    font-size: max(14px, calc(16 * var(--t)));
+    line-height: calc(20 * var(--t));
+  }
+
+  .title {
+    margin-top: calc(14 * var(--k));
+    font-size: 72px;
+  }
+
+  .screens {
+    height: calc(615 * var(--u));
+    margin-top: 110px;
+  }
+
+  .dashboard {
+    left: calc(128 * var(--u));
+    width: calc(984 * var(--u));
+    border-radius: calc(16.4 * var(--u));
+    box-shadow: 0 calc(40 * var(--u)) calc(90 * var(--u)) #0d244b33;
+  }
+
+  .screen.store,
+  .screen.college {
+    display: block;
+  }
+
+  .screen.storePhone {
+    display: none;
+  }
+
+  .store {
+    --w: calc(572 * var(--u));
+    --frame-bg: #fdf5e2;
+    /* Stands on the bottom edge of the hero, so it does not float up. */
+    --lift: 0px;
+    bottom: 0;
+    left: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) #0d244b14, 0 calc(30 * var(--u)) calc(60 * var(--u)) #0d244b3d;
+    animation-delay: 0.15s;
+  }
+
+  .college {
+    --w: calc(276 * var(--u));
+    top: calc(82 * var(--u));
+    right: 0;
+    box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) #0d244b14, 0 calc(30 * var(--u)) calc(60 * var(--u)) #0d244b42;
+    animation-delay: 0.3s;
+  }
+}
+
+@media (min-width: 1200px) {
+  .title {
+    font-size: calc(104 * var(--t));
+  }
+
+  .screens {
+    margin-top: calc(150 * var(--u));
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .title {
+    letter-spacing: -0.026em;
+  }
+}
+
+@media (max-width: 479px) {
+  .tiles {
+    --y0: -2px;
+  }
+
+  .tiles span {
+    border-start-end-radius: 48px;
+    border-end-start-radius: 48px;
+  }
+
+  .tiles span:nth-child(5n + 3),
+  .tiles span:nth-child(5n + 4),
+  .tiles span:nth-child(5n) {
+    display: none;
+  }
+}

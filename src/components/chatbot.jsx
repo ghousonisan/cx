@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 
 import { asset } from "@/lib/assets";
-import { services } from "@/lib/site";
+import { askAssistant } from "@/lib/chat";
 import styles from "./chatbot.module.css";
 
 /* three.js plus the 2.7 MB mascot is far too much to put in front of a first
@@ -14,29 +14,8 @@ const MuxaroStage = lazy(() =>
 /**
  * Floating assistant from Figma "chatbot" (1533:5280): a white "chatbot float"
  * launcher, the "chatbot welcome" card (bot, greeting, Start Asking) and the
- * "chatting interface". There is no backend in the design, so replies come
- * from a small local, keyword-based responder.
+ * "chatting interface". Replies come from the AI assistant in public/chat.php.
  */
-
-const reply = (text) => {
-  const q = text.toLowerCase();
-  if (/(service|offer|do you do|provide)/.test(q)) {
-    return `We offer: ${services.map((s) => s.title).join(", ")}.`;
-  }
-  if (/(price|cost|quote|budget)/.test(q)) {
-    return "Pricing depends on scope. Share your idea on the Contact page and we'll send a tailored quote.";
-  }
-  if (/(contact|call|talk|reach|meeting)/.test(q)) {
-    return "You can reach the CX team from the Contact page, or book a free consultation call from the home page.";
-  }
-  if (/(career|job|hiring|work with)/.test(q)) {
-    return "We're always looking for talent. See open roles on the Careers page.";
-  }
-  if (/(hi|hello|hey)\b/.test(q)) {
-    return "Hello! Ask me anything about CipherMuteX: our services, process or how to get started.";
-  }
-  return "Thanks for your message! For anything specific, our team will be happy to help on the Contact page.";
-};
 
 function Launcher({ onClick, ref, mascot }) {
   const mark = <img src={asset.logoHead} alt="" className={styles.symbol} />;
@@ -70,26 +49,29 @@ function Chat() {
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
   const listRef = useRef(null);
-  const timer = useRef(0);
+  const request = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => request.current?.abort(), []);
 
   useEffect(() => {
     const node = listRef.current;
     if (node) node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
   }, [messages, typing]);
 
-  const send = (event) => {
+  const send = async (event) => {
     event.preventDefault();
     const text = draft.trim();
     if (!text || typing) return;
-    setMessages((m) => [...m, { from: "user", text }]);
+    const conversation = [...messages, { from: "user", text }];
+    setMessages(conversation);
     setDraft("");
     setTyping(true);
-    timer.current = window.setTimeout(() => {
-      setTyping(false);
-      setMessages((m) => [...m, { from: "bot", text: reply(text) }]);
-    }, 900);
+    const controller = new AbortController();
+    request.current = controller;
+    const answer = await askAssistant(conversation, controller.signal);
+    if (controller.signal.aborted) return;
+    setTyping(false);
+    setMessages((m) => [...m, answer]);
   };
 
   return (
@@ -99,7 +81,14 @@ function Chat() {
           m.from === "bot" ? (
             <div key={i} className={styles.botRow}>
               <img src="/figma/chat/avatar.png" alt="" className={styles.avatar} />
-              <p className={`${styles.bubble} ${styles.bubbleBot}`}>{m.text}</p>
+              <div className={`${styles.bubble} ${styles.bubbleBot}`}>
+                <p>{m.text}</p>
+                {m.link ? (
+                  <a href={m.link} target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
+                    Chat on WhatsApp
+                  </a>
+                ) : null}
+              </div>
             </div>
           ) : (
             <div key={i} className={styles.userRow}>
@@ -121,6 +110,7 @@ function Chat() {
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
+          maxLength={1000}
           placeholder="Enter Your Message"
           aria-label="Your message"
           className={styles.input}

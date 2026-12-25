@@ -3,6 +3,8 @@ import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { devChat } from "./server/dev-chat.js";
+
 /* Hover effects only apply from 768px up; the mobile view (<768px) has none.
    Any selector containing :hover is moved into a min-width media query, so
    no CSS file needs touching. Non-hover selectors in the same rule stay put. */
@@ -27,7 +29,7 @@ const desktopOnlyHover = () => ({
 desktopOnlyHover.postcss = true;
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), devChat()],
   css: { postcss: { plugins: [desktopOnlyHover()] } },
   resolve: {
     alias: {

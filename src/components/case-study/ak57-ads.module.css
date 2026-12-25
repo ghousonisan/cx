@@ -1,0 +1,835 @@
+.page {
+  --bg: #0e0e0e;
+  --fg: #ffffff;
+  --btn-bg: #0e0e0e;
+  --btn-fg: #ffffff;
+  --btn-r: 40px;
+  --yellow: #f5f00f;
+  --paper: #f5f4ef;
+  --muted: #b9b8b2;
+  --muted-dark: #56554f;
+  font-family: "Inter",var(--font-outfit);
+}
+
+.page h1,.page h2,.page strong {
+  font-family: var(--font-anton);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.page h1,.page h2 {
+  text-transform: uppercase;
+}
+
+.page h2 {
+  font-size: calc(40 * var(--u));
+}
+
+/* Anton has no rupee sign */
+.rupee {
+  font-family: "Inter",var(--font-outfit);
+  font-weight: 700;
+  line-height: 0;
+}
+
+.back {
+  font-size: 15px;
+}
+
+/* Text under a section title */
+.best > p,.november > p,.pick > p,.orders div > p {
+  margin-top: calc(12 * var(--u));
+  font-size: max(15px,calc(17 * var(--t)));
+  line-height: 1.5;
+}
+
+/* --- Bar charts. Phone cover: bars lie down. Everywhere else they stand. --- */
+
+.bars li {
+  display: flex;
+}
+
+.bars b {
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.bars li > span {
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.bars i {
+  background: var(--bar);
+}
+
+/* --- Cover --- */
+
+.cover {
+  padding-top: calc(88 * var(--u));
+  padding-bottom: calc(10 * var(--u));
+}
+
+.cover h1 {
+  font-size: calc(40 * var(--u));
+  white-space: nowrap;
+}
+
+.cover h1 span {
+  display: block;
+}
+
+.cover h1 span + span {
+  margin-top: calc(5 * var(--u));
+  color: var(--yellow);
+}
+
+.cover p {
+  margin-top: calc(21 * var(--u));
+  color: var(--muted);
+  font-size: max(15px,calc(17 * var(--t)));
+  line-height: 1.5;
+}
+
+.cover small {
+  display: block;
+  margin-top: calc(32 * var(--u));
+  color: var(--muted);
+  font-size: max(13px,calc(14 * var(--t)));
+  line-height: 1.5;
+}
+
+.chats {
+  --bar: var(--yellow);
+  display: grid;
+  gap: calc(22 * var(--u));
+  margin-top: calc(68 * var(--u));
+}
+
+.chats li {
+  --long: calc(210 * var(--u) * var(--share));
+  --flat: scaleX(0);
+  --from: left;
+  --rx: calc(-1 * var(--long));
+  height: calc(34 * var(--u));
+  align-items: center;
+}
+
+.chats li > span {
+  width: calc(84 * var(--u));
+  color: var(--muted);
+  font-size: calc(15 * var(--u));
+}
+
+.chats i {
+  width: var(--long);
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.chats b {
+  margin-left: calc(10 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+/* --- Totals --- */
+
+.totals {
+  display: grid;
+  gap: calc(27 * var(--u));
+  padding-block: calc(48 * var(--u)) calc(51 * var(--u));
+  background: var(--yellow);
+  color: #0e0e0e;
+}
+
+.totals p {
+  width: fit-content;
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.totals strong {
+  display: block;
+  font-size: calc(72 * var(--u));
+  white-space: nowrap;
+}
+
+/* --- Reach, spend, clicks --- */
+
+.months {
+  padding-block: calc(64 * var(--u)) calc(70 * var(--u));
+  background: var(--paper);
+  color: #0e0e0e;
+}
+
+.charts {
+  display: grid;
+  gap: calc(50 * var(--u));
+  margin-top: calc(41 * var(--u));
+}
+
+.charts h3 {
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.charts p {
+  color: var(--muted-dark);
+  font-size: calc(15 * var(--u));
+  line-height: 1.5;
+}
+
+.small {
+  --bar: #0e0e0e;
+  --tall: calc(180 * var(--u));
+  --line: var(--muted-dark);
+  --drop: calc(28 * var(--u));
+  position: relative;
+  display: grid;
+  height: calc(var(--tall) + 50 * var(--u));
+  grid-template-columns: repeat(8,1fr);
+  margin-top: calc(17 * var(--u));
+}
+
+.small::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: var(--drop);
+  left: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.small li {
+  --long: calc(var(--tall) * var(--share));
+  --ry: var(--long);
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.small b {
+  order: 1;
+  margin-bottom: calc(4 * var(--u));
+  font-size: calc(12 * var(--u));
+}
+
+.small i {
+  order: 2;
+  width: 62%;
+  height: var(--long);
+  flex-shrink: 0;
+  border-radius: 4px 4px 0 0;
+}
+
+.small li > span {
+  order: 3;
+  height: var(--drop);
+  padding-top: calc(10 * var(--u));
+  color: var(--muted-dark);
+  font-size: calc(12 * var(--u));
+}
+
+/* --- Best campaign each month --- */
+
+.best {
+  padding-block: calc(64 * var(--u)) calc(88 * var(--u));
+}
+
+.best > p {
+  color: var(--muted);
+}
+
+.head {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  color: var(--muted);
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.campaigns {
+  display: grid;
+  gap: calc(32 * var(--u));
+  margin-top: calc(5 * var(--u));
+}
+
+.campaigns li {
+  --long: calc(180 * var(--u) * var(--share));
+  --flat: scaleX(0);
+  --from: left;
+  --rx: calc(-1 * var(--long));
+  --bar: #8a8983;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+.campaigns .cheapest {
+  --bar: var(--yellow);
+}
+
+.cheapest .who,.cheapest b,.cheapest strong {
+  color: var(--yellow);
+}
+
+.who {
+  grid-column: 1 / -1;
+  margin-bottom: calc(6 * var(--u));
+  color: var(--muted);
+  font-size: calc(16 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.who em {
+  margin-left: calc(4 * var(--u));
+  font-style: normal;
+}
+
+.campaigns i {
+  width: var(--long);
+  height: calc(30 * var(--u));
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+}
+
+.campaigns b {
+  justify-self: start;
+  margin-left: calc(10 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.campaigns strong {
+  font-size: calc(30 * var(--u));
+}
+
+.extra {
+  display: none;
+}
+
+/* --- Where November's money went --- */
+
+.november {
+  padding-block: calc(64 * var(--u)) calc(83 * var(--u));
+  background: var(--paper);
+  color: #0e0e0e;
+}
+
+.november > p,.pick > p {
+  color: var(--muted-dark);
+}
+
+.spend {
+  display: flex;
+  height: calc(427 * var(--u));
+  flex-direction: column;
+  gap: 3px;
+  margin-top: calc(46 * var(--u));
+}
+
+.spend li {
+  display: grid;
+  min-height: 0;
+  flex: var(--part) 1 0;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  padding: calc(12 * var(--u)) calc(16 * var(--u)) 0;
+  background: #bdbcb4;
+}
+
+.spend li:first-child {
+  background: #0e0e0e;
+  color: #ffffff;
+}
+
+.spend li:nth-child(2) {
+  background: var(--yellow);
+}
+
+.spend h3 {
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.spend strong {
+  grid-area: 1 / 2 / 3;
+  font-size: calc(38 * var(--u));
+}
+
+.spend li > span {
+  font-size: calc(16 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* --- Pick a month --- */
+
+.pick {
+  padding-block: calc(24 * var(--u)) calc(60 * var(--u));
+  background: var(--paper);
+  color: #0e0e0e;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: calc(8 * var(--u));
+  margin-top: calc(30 * var(--u));
+}
+
+.tabs button {
+  min-height: max(44px,calc(48 * var(--u)));
+  padding: 0;
+  border: 1px solid #d5d3ca;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0e0e0e;
+  font: 700 calc(14 * var(--u)) / 1.25 "Inter",var(--font-outfit);
+  white-space: nowrap;
+  transition: background-color 0.2s ease-out,border-color 0.2s ease-out;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(22 * var(--u)) 0;
+  margin-top: calc(32 * var(--u));
+}
+
+.facts dt {
+  color: var(--muted-dark);
+  font-size: calc(15 * var(--u));
+  font-weight: 500;
+  line-height: 1.21;
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-anton);
+  font-size: calc(40 * var(--u));
+  line-height: 1.505;
+  white-space: nowrap;
+}
+
+/* As tall as the tallest report, so the page stays still when the month changes */
+.reports {
+  min-height: calc(598 * var(--u));
+  margin-top: calc(38 * var(--u));
+}
+
+.report {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.report img {
+  width: calc(var(--wide) * var(--u));
+  max-width: none;
+  height: auto;
+}
+
+/* --- Group shirt orders --- */
+
+.orders {
+  display: grid;
+  gap: calc(22 * var(--u));
+  padding-block: calc(56 * var(--u)) calc(46 * var(--u));
+}
+
+.orders h2 {
+  color: var(--yellow);
+  font-size: calc(34 * var(--u));
+}
+
+.orders p {
+  width: fit-content;
+  color: var(--muted);
+}
+
+.orders > p {
+  font-size: calc(17 * var(--u));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.orders > div {
+  margin-bottom: calc(-10 * var(--u));
+}
+
+.orders strong {
+  display: block;
+  margin-bottom: calc(3 * var(--u));
+  color: #ffffff;
+  font-size: calc(60 * var(--u));
+  white-space: nowrap;
+}
+
+/* --- Next step --- */
+
+.cta {
+  gap: calc(53 * var(--u));
+  padding-top: calc(64 * var(--u));
+  padding-bottom: calc(85 * var(--u) + 52px);
+  background: var(--yellow);
+  color: #0e0e0e;
+}
+
+.cta h2 {
+  font-size: calc(38 * var(--u));
+}
+
+.button {
+  min-height: 55px;
+  padding-inline: 30px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .report img {
+    animation: appear 0.2s ease-out;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@media (min-width: 900px) {
+  .page h2 {
+    font-size: calc(84 * var(--u));
+  }
+
+  .back {
+    font-size: max(15px,calc(16 * var(--t)));
+  }
+
+  .best > p,.november > p,.pick > p,.orders div > p {
+    max-width: calc(760 * var(--u));
+    margin-top: calc(14 * var(--u));
+    font-size: max(15px,calc(20 * var(--t)));
+  }
+
+  .cover {
+    padding-top: calc(150 * var(--u));
+    padding-bottom: calc(33 * var(--u));
+  }
+
+  .cover h1 {
+    font-size: calc(120 * var(--u));
+  }
+
+  .cover h1 span + span {
+    margin-top: calc(2 * var(--u));
+  }
+
+  .cover p {
+    max-width: calc(620 * var(--u));
+    margin-top: calc(20 * var(--u));
+    font-size: max(16px,calc(21 * var(--t)));
+  }
+
+  .cover small {
+    margin-top: calc(18 * var(--u));
+    font-size: max(14px,calc(15 * var(--t)));
+  }
+
+  /* The cover's bars stand up, as in the small charts */
+  .chats {
+    position: relative;
+    height: calc(423 * var(--u));
+    grid-template-columns: repeat(8,1fr);
+    gap: 0;
+    margin-top: calc(80 * var(--u));
+  }
+
+  .chats::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: calc(36 * var(--u));
+    left: 0;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .chats li {
+    --long: calc(350 * var(--u) * var(--share));
+    --flat: scaleY(0);
+    --from: bottom;
+    --rx: 0;
+    --ry: var(--long);
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .chats b {
+    order: 1;
+    margin: 0 0 calc(4 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+
+  .chats i {
+    order: 2;
+    width: 60%;
+    height: var(--long);
+    flex-shrink: 0;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .chats li > span {
+    width: auto;
+    height: calc(36 * var(--u));
+    order: 3;
+    padding-top: calc(10 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+
+  .totals {
+    grid-template-columns: 440fr 380fr 460fr;
+    gap: 0;
+    padding-block: calc(84 * var(--u)) calc(113 * var(--u));
+  }
+
+  .totals p {
+    font-size: calc(22 * var(--u));
+  }
+
+  .totals strong {
+    margin-bottom: calc(9 * var(--u));
+    font-size: calc(108 * var(--u));
+  }
+
+  .months {
+    padding-block: calc(96 * var(--u)) calc(38 * var(--u));
+  }
+
+  .charts {
+    grid-template-columns: repeat(3,1fr);
+    gap: calc(40 * var(--u));
+    margin-top: calc(46 * var(--u));
+  }
+
+  .charts h3 {
+    font-size: calc(22 * var(--u));
+  }
+
+  .charts p {
+    margin-top: calc(-3 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+
+  .small {
+    --tall: calc(280 * var(--u));
+    height: calc(var(--tall) + 52 * var(--u));
+    margin-top: calc(20 * var(--u));
+  }
+
+  .small b {
+    font-size: calc(13 * var(--u));
+  }
+
+  .best {
+    padding-block: calc(96 * var(--u)) calc(120 * var(--u));
+  }
+
+  .head {
+    margin-top: calc(12 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+
+  .campaigns {
+    gap: calc(34 * var(--u));
+    margin-top: calc(20 * var(--u));
+  }
+
+  .campaigns li {
+    --long: calc(560 * var(--u) * var(--share));
+    height: calc(44 * var(--u));
+    grid-template-columns: calc(340 * var(--u)) auto 1fr auto;
+  }
+
+  .who {
+    display: grid;
+    grid-column: auto;
+    grid-template-columns: calc(130 * var(--u)) 1fr;
+    margin: 0;
+    font-size: calc(18 * var(--u));
+  }
+
+  .who em {
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .cheapest .who {
+    color: var(--muted);
+  }
+
+  .cheapest .who em {
+    color: var(--yellow);
+  }
+
+  .campaigns i {
+    height: 100%;
+  }
+
+  .campaigns b {
+    margin-left: calc(14 * var(--u));
+    font-size: calc(19 * var(--u));
+  }
+
+  .campaigns strong {
+    font-size: calc(42 * var(--u));
+  }
+
+  .extra {
+    display: inline;
+  }
+
+  .november {
+    padding-block: calc(96 * var(--u)) calc(110 * var(--u));
+  }
+
+  .spend {
+    height: calc(220 * var(--u));
+    flex-direction: row;
+  }
+
+  .spend li {
+    min-width: 0;
+    grid-template-columns: 1fr;
+    padding: calc(18 * var(--u)) 0 0 calc(24 * var(--u));
+  }
+
+  .spend h3 {
+    font-size: calc(20 * var(--u));
+  }
+
+  .spend strong {
+    margin-block: calc(22 * var(--u)) calc(23 * var(--u));
+    grid-area: auto;
+    font-size: calc(60 * var(--u));
+  }
+
+  .spend li > span {
+    font-size: calc(19 * var(--u));
+  }
+
+  .pick {
+    padding-block: calc(40 * var(--u)) calc(60 * var(--u));
+  }
+
+  .pick > p {
+    margin-top: calc(12 * var(--u));
+  }
+
+  .swipe {
+    display: none;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(8,1fr);
+    gap: calc(11.4 * var(--u));
+    margin-top: calc(44 * var(--u));
+  }
+
+  .tabs button {
+    min-height: max(44px,calc(56 * var(--u)));
+    font-size: max(13px,calc(17 * var(--t)));
+  }
+
+  .facts {
+    grid-template-columns: repeat(4,1fr);
+    margin-top: calc(36 * var(--u));
+  }
+
+  .facts dt {
+    font-size: calc(17 * var(--u));
+  }
+
+  .facts dd {
+    margin-top: calc(5 * var(--u));
+    font-size: calc(64 * var(--u));
+  }
+
+  .reports {
+    min-height: calc(682 * var(--u));
+    margin-top: calc(26 * var(--u));
+  }
+
+  .report {
+    width: fit-content;
+    padding: calc(16 * var(--u));
+    border-radius: 16px;
+  }
+
+  .report img {
+    width: calc(var(--full) * var(--u));
+  }
+
+  .orders {
+    grid-template-columns: 480fr 340fr 460fr;
+    gap: 0;
+    padding-block: calc(80 * var(--u)) calc(174 * var(--u));
+  }
+
+  .orders h2 {
+    font-size: calc(56 * var(--u));
+    white-space: nowrap;
+  }
+
+  .orders div > p {
+    max-width: calc(380 * var(--u));
+  }
+
+  .orders > div {
+    margin: 0;
+  }
+
+  .orders > p {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .orders strong {
+    margin-bottom: calc(11 * var(--u));
+    font-size: calc(88 * var(--u));
+  }
+
+  .cta {
+    gap: calc(50 * var(--u));
+    padding-block: calc(92 * var(--u)) calc(109 * var(--u) + 52px);
+  }
+
+  .cta h2 {
+    font-size: calc(84 * var(--u));
+  }
+
+  .button {
+    min-height: max(48px,calc(55 * var(--u)));
+    padding-inline: calc(30 * var(--u));
+    font-size: max(15px,calc(16 * var(--t)));
+  }
+}

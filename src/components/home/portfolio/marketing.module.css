@@ -1,0 +1,175 @@
+.outer {
+  background: var(--color-white);
+}
+
+.section {
+  padding-block: 72px;
+  border-start-start-radius: 40px;
+  border-start-end-radius: 40px;
+  background: var(--color-white-2);
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.goal {
+  min-width: 0;
+  padding: 24px 22px;
+  border-radius: 24px;
+}
+
+.leads {
+  background: #ddf1e6;
+  color: #14523c;
+}
+
+.orders {
+  background: #ffe8d2;
+  color: #7a3b08;
+}
+
+.goal h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.goal p {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.goal ol {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  margin-top: 28px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.goal li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 24px;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.step img:last-child {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+/* Line joining one step to the next. */
+.goal li + li::before {
+  content: "";
+  position: absolute;
+  bottom: 50%;
+  left: 11px;
+  width: 2px;
+  height: calc(100% + 21px);
+  background: currentColor;
+  opacity: 0.3;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: calc(120 * var(--k)) calc(114 * var(--k));
+    border-start-start-radius: calc(72 * var(--k));
+    border-start-end-radius: calc(72 * var(--k));
+  }
+
+  .section > header p {
+    max-width: calc(440 * var(--k));
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--k));
+    margin-top: calc(65 * var(--k));
+  }
+
+  .goal {
+    padding: calc(28 * var(--k)) calc(32 * var(--k));
+    border-radius: calc(24 * var(--k));
+  }
+
+  .goal h3 {
+    font-size: calc(40 * var(--t));
+  }
+
+  .goal p {
+    margin-top: calc(10 * var(--k));
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .goal ol {
+    gap: calc(32 * var(--k));
+    margin-top: calc(63 * var(--k));
+    font-size: max(15px, calc(18 * var(--t)));
+  }
+
+  .goal li + li::before {
+    height: calc(100% + calc(32 * var(--k)));
+  }
+
+  .orders {
+    border-start-end-radius: calc(72 * var(--k));
+  }
+}
+
+@media (min-width: 1200px) {
+  .goal {
+    height: calc(360 * var(--k));
+  }
+}
+
+/* --- Phone layout, from the "Portfolio – Mobile" design --------------- */
+
+@media (max-width: 767px) {
+  .grid {
+    margin-top: 41px;
+  }
+
+  .goal {
+    min-height: 276px;
+    padding-block: 20px;
+    border-radius: 20px;
+  }
+
+  .goal h3 {
+    line-height: 40px;
+    letter-spacing: -0.008em;
+  }
+
+  .goal p {
+    line-height: 22px;
+  }
+
+  .goal ol {
+    gap: 22px;
+    margin-top: 36px;
+  }
+
+  .goal li {
+    gap: 14px;
+  }
+
+  .goal li + li::before {
+    height: calc(100% + 22px);
+  }
+}

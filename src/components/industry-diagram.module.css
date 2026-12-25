@@ -1,0 +1,305 @@
+/* The frame takes the scaled size, so the layout around it stays true. */
+.frame {
+  width: calc(478px * var(--diagram-scale, 1));
+  height: calc(241px * var(--diagram-scale, 1));
+  flex-shrink: 0;
+}
+
+.stage {
+  width: 478px;
+  transform: scale(var(--diagram-scale, 1));
+  transform-origin: top left;
+}
+
+.diagram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50.26px;
+}
+
+.halo {
+  position: absolute;
+  top: 75.39px;
+  left: 30.71px;
+  display: block;
+  width: 416.58px;
+  height: 90.46px;
+  pointer-events: none;
+}
+
+.flowLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 478px;
+  height: 241.23px;
+  pointer-events: none;
+}
+
+.flowLine {
+  position: absolute;
+  display: block;
+}
+
+.flowLine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A dark segment flows along each connector, matching the Figma "Pulse"
+   nodes: a 0.2318-length dash travels the path three times per 8s loop,
+   cascading line-by-line via a per-pulse animation-delay. */
+.pulseSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pulsePath {
+  fill: none;
+  stroke: #e87836;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
+  vector-effect: non-scaling-stroke;
+  animation: flowPulse 8s linear infinite;
+}
+
+@keyframes flowPulse {
+  0% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.514, 0, 0.548, 0.886);
+  }
+
+  25% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.312, 0.652, 0.645, 1);
+  }
+
+  27.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.433, 0, 0.682, 0.615);
+  }
+
+  32.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: -0.7682;
+    animation-timing-function: cubic-bezier(0.289, 0.579, 0.606, 1);
+  }
+
+  35% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+
+  49.9% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    animation-timing-function: linear;
+  }
+
+  50% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+
+  52.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.433, 0, 0.682, 0.615);
+  }
+
+  57.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: -0.7682;
+    animation-timing-function: cubic-bezier(0.289, 0.579, 0.606, 1);
+  }
+
+  60% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+
+  74.9% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    animation-timing-function: linear;
+  }
+
+  75% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+
+  77.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.433, 0, 0.682, 0.615);
+  }
+
+  82.5% {
+    stroke-dasharray: 0.2318 1;
+    stroke-dashoffset: -0.7682;
+    animation-timing-function: cubic-bezier(0.289, 0.579, 0.606, 1);
+  }
+
+  85% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+    animation-timing-function: linear;
+  }
+
+  100% {
+    stroke-dasharray: 0 1;
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsePath {
+    animation: none;
+  }
+}
+
+.centreDrop {
+  position: absolute;
+  top: 51.37px;
+  left: 239px;
+  display: block;
+  width: 1px;
+  height: 48.02px;
+}
+
+.centreDrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chipRowTop,
+.chipRowBottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.chipRowTop {
+  width: 100%;
+  gap: 58.08px;
+}
+
+.chipRowBottom {
+  gap: 56.96px;
+}
+
+/* The ring is drawn as a box-shadow, not a border, so it does not add to the
+   chip's layout box. That keeps each chip at the Figma 49.14px (icon + padding)
+   and lets the top row span exactly 478px — aligned with the flow lines. */
+.chip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9.828px;
+  border-radius: 999px;
+  background: var(--color-white);
+  box-shadow: 0 0 0 4.914px rgba(219, 219, 219, 0.22);
+  /* `alternate` reverses the same two keyframes each lap instead of
+     snapping back to 0%, so the ease-in-out holds through the whole
+     cycle with no stutter at the loop point. */
+  animation: chipFloat 1.6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Stagger each chip's float so the row bounces like loose balloons, not a
+   single rigid block. Each gets its own slice of the 1.6s cycle. */
+.chipRowTop .chip:nth-child(2),
+.chipRowBottom .chip:nth-child(3) {
+  animation-delay: -0.32s;
+}
+
+.chipRowTop .chip:nth-child(3),
+.chipRowBottom .chip:nth-child(4) {
+  animation-delay: -0.64s;
+}
+
+.chipRowTop .chip:nth-child(4) {
+  animation-delay: -0.96s;
+}
+
+.chipRowTop .chip:nth-child(5) {
+  animation-delay: -1.28s;
+}
+
+.chipRowBottom .chip:nth-child(2) {
+  animation-delay: -0.8s;
+}
+
+/* Whichever chip is currently risen paints above its neighbours instead of
+   tucking underneath them. */
+.chip:hover,
+.chipRowTop .chip:nth-child(2n) {
+  z-index: 2;
+}
+
+.chip img {
+  width: 29.48px;
+  height: 29.48px;
+  animation: chipZoom 1.6s ease-in-out infinite alternate;
+  animation-delay: inherit;
+  will-change: transform;
+}
+
+@keyframes chipFloat {
+  from {
+    transform: translateY(6px) rotate(-6deg);
+  }
+
+  to {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+@keyframes chipZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.74);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chip img {
+    animation: none;
+  }
+}
+
+.badge {
+  position: relative;
+  padding: 8.94px 31.27px;
+  border: 1.117px solid var(--color-orange);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.21);
+  font-size: 17.87px;
+  font-weight: 500;
+  color: var(--color-body);
+}

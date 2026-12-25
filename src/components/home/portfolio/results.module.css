@@ -1,0 +1,338 @@
+/* Sizes follow the card's own width: --p is one pixel of the design, whose
+   card is 372px wide on a phone and 612px on desktop. --s is the same for
+   type, which stops shrinking on the smallest phones. */
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  container-type: inline-size;
+}
+
+.inner {
+  --p: min(100cqw / 372, 1.3px);
+  --s: max(var(--p), 0.88px);
+  position: relative;
+  height: calc(440 * var(--p));
+  padding: calc(20 * var(--p)) calc(18 * var(--p)) 0 calc(22 * var(--p));
+}
+
+.top {
+  position: relative;
+  display: flex;
+  height: calc(28 * var(--s));
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.client {
+  padding-top: calc(2 * var(--s));
+  font-size: calc(17 * var(--s));
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Wording there is only room for on the desktop card. */
+.extra {
+  display: none;
+}
+
+.tag {
+  padding: calc(5 * var(--s)) calc(11 * var(--s));
+  border-radius: 40px;
+  font-size: calc(14 * var(--s));
+  font-weight: 500;
+  line-height: calc(18 * var(--s));
+}
+
+.card h3 {
+  position: relative;
+  font-weight: 500;
+}
+
+.note {
+  position: relative;
+  font-size: calc(16 * var(--s));
+  line-height: 1.3;
+}
+
+.button {
+  position: relative;
+  margin-top: calc(23 * var(--p));
+}
+
+/* --- AK57: bars standing on the bottom edge --- */
+
+.ak57 {
+  background: #0e0e0e;
+  color: var(--color-white);
+}
+
+.ak57 .client {
+  color: #f5f00f;
+}
+
+.ak57 .tag,
+.ak57 .button {
+  background: #f5f00f;
+  color: #0e0e0e;
+}
+
+.ak57 h3 {
+  margin-top: calc(6 * var(--p));
+  font-size: calc(30 * var(--s));
+  line-height: 1.12;
+}
+
+.ak57 .note {
+  margin-top: calc(5 * var(--p));
+  color: #b9b8b2;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+}
+
+.bars span {
+  position: absolute;
+  bottom: 0;
+  left: calc(5.914% + 11.367% * var(--i));
+  width: 8.602%;
+  height: calc(150 * var(--p) * var(--share));
+  border-radius: 4px 4px 0 0;
+  background: #f5f00f;
+}
+
+.bars b {
+  position: absolute;
+  bottom: calc(100% + 4 * var(--p));
+  left: 50%;
+  font-size: calc(16 * var(--s));
+  font-weight: 500;
+  line-height: 1.3;
+  translate: -50%;
+}
+
+/* --- Akashvani: rainbow, confetti and party poppers --- */
+
+.akashvani {
+  background: var(--color-white);
+}
+
+.akashvani .client {
+  color: #a3195b;
+}
+
+.akashvani .tag {
+  background: #f9e3ef;
+  color: #8a1249;
+}
+
+.akashvani h3 {
+  margin: calc(-2 * var(--p)) 0 0 calc(-2 * var(--p));
+  color: var(--color-navy);
+  font-size: calc(64 * var(--s));
+  line-height: 1.1;
+}
+
+.akashvani .note {
+  margin-top: calc(5.5 * var(--p));
+  color: #56585e;
+}
+
+.akashvani .button {
+  margin-top: calc(27 * var(--p));
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.party {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(372 * var(--p));
+  height: calc(440 * var(--p));
+  translate: -50%;
+}
+
+.party img {
+  max-width: none;
+  height: auto;
+}
+
+/* Six arcs, each set inside the one before it. */
+.arc {
+  position: absolute;
+  top: calc((313.75 + 15 * var(--i)) * var(--p));
+  left: calc((51.75 + 15 * var(--i)) * var(--p));
+  width: calc((268.5 - 30 * var(--i)) * var(--p));
+}
+
+.dot,
+.strip {
+  position: absolute;
+  top: calc(var(--y) * var(--p));
+  left: calc(var(--x) * var(--p));
+  translate: -50% -50%;
+}
+
+.dot {
+  width: calc(7.2 * var(--p));
+}
+
+.strip {
+  width: calc(5.6 * var(--p));
+  height: calc(12 * var(--p));
+  border-radius: 2px;
+}
+
+.confettiWide {
+  display: none;
+}
+
+.popper {
+  position: absolute;
+  top: calc(378 * var(--p));
+  width: calc(64 * var(--p));
+  height: calc(64 * var(--p));
+}
+
+.popper img {
+  position: absolute;
+  top: 51.73%;
+  width: 48%;
+  translate: -50% -50%;
+}
+
+.popperLeft {
+  left: calc(-8 * var(--p));
+}
+
+.popperLeft img {
+  left: 49%;
+  rotate: 30deg;
+}
+
+.popperRight {
+  left: calc(316 * var(--p));
+}
+
+.popperRight img {
+  left: 51%;
+  rotate: -30deg;
+}
+
+@media (min-width: 1200px) {
+  .card {
+    border-radius: calc(24 * var(--k));
+  }
+
+  .inner {
+    --p: calc(100cqw / 612);
+    height: calc(540 * var(--p));
+    padding: calc(29 * var(--p)) calc(30 * var(--p)) 0 calc(36 * var(--p));
+  }
+
+  .top {
+    height: calc(37 * var(--p));
+  }
+
+  .client {
+    padding-top: 0;
+    font-size: calc(20 * var(--s));
+  }
+
+  .tag {
+    padding: calc(8 * var(--s)) calc(16 * var(--s));
+    font-size: calc(17 * var(--s));
+    line-height: calc(21 * var(--s));
+  }
+
+  .note {
+    font-size: calc(18 * var(--s));
+  }
+
+  .button {
+    margin-top: calc(29 * var(--p));
+  }
+
+  .ak57 h3 {
+    margin-top: calc(2 * var(--p));
+    font-size: calc(42 * var(--s));
+  }
+
+  .ak57 .note {
+    margin-top: calc(8 * var(--p));
+  }
+
+  .bars span {
+    left: calc(5.882% + 11.391% * var(--i));
+    width: 8.497%;
+    height: calc(210 * var(--p) * var(--share));
+  }
+
+  .bars b {
+    font-size: calc(20 * var(--s));
+  }
+
+  .akashvani h3 {
+    margin: calc(-2 * var(--p)) 0 0 calc(-4 * var(--p));
+    font-size: calc(88 * var(--s));
+  }
+
+  .akashvani .note {
+    margin-top: calc(5 * var(--p));
+  }
+
+  .akashvani .button {
+    margin-top: calc(32.6 * var(--p));
+  }
+
+  .party {
+    width: calc(612 * var(--p));
+    height: calc(540 * var(--p));
+  }
+
+  .arc {
+    top: calc((334 + 24 * var(--i)) * var(--p));
+    left: calc((84 + 24 * var(--i)) * var(--p));
+    width: calc((444 - 48 * var(--i)) * var(--p));
+  }
+
+  .extra {
+    display: inline;
+  }
+
+  .confettiWide {
+    display: block;
+  }
+
+  .confettiNarrow {
+    display: none;
+  }
+
+  .dot {
+    width: calc(9 * var(--p));
+  }
+
+  .strip {
+    width: calc(7 * var(--p));
+    height: calc(15 * var(--p));
+  }
+
+  .popper {
+    top: calc(444 * var(--p));
+    width: calc(96 * var(--p));
+    height: calc(96 * var(--p));
+  }
+
+  .popperLeft {
+    left: calc(-6 * var(--p));
+  }
+
+  .popperRight {
+    left: calc(522 * var(--p));
+  }
+}
