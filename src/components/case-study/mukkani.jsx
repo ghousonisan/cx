@@ -531,7 +531,7 @@ export default function MukkaniStudy() {
       <Band as="header" className={styles.bar}>
         <Link to="/">
           <img src={icon("arrow-left")} alt="" />
-          Back to Portfolio
+          Back to Home
         </Link>
         <a href="#similar-project" onClick={goToEnquiry}>
           Let’s Talk
@@ -814,7 +814,7 @@ export default function MukkaniStudy() {
           </Play>
           <Link to="/" className={styles.enquiryBack}>
             <img src={icon("arrow-left-2")} alt="" />
-            Back to Portfolio
+            Back to Home
           </Link>
         </div>
         <Enquiry />

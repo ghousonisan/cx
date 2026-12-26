@@ -91,7 +91,7 @@ export function TopBar({ logo, href, visit, theme = {} }) {
     <header className={cx(styles.bar, logo && styles.branded, theme.bar)}>
       {logo ? <div className={cx(styles.logo, theme.logo)}>{logo}</div> : null}
       <Link to="/" className={cx(styles.back, theme.back)}>
-        Back to portfolio
+        Back to Home
       </Link>
       {href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" className={cx(styles.visit, theme.visit)}>

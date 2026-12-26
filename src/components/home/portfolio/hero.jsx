@@ -17,10 +17,10 @@ export function PortfolioHero() {
       <Tiles count={25} className={styles.tiles} />
 
       <div className={cx(shared.wrap, styles.inner)}>
-        <p className={styles.eyebrow}>OUR PORTFOLIO</p>
+        {/* <p className={styles.eyebrow}>OUR PORTFOLIO</p> */}
         <h1 className={styles.title}>
           <span>Real Businesses. </span>
-          <span>Real Problems. </span>
+          <span>Real Challenges. </span>
           <span className={styles.accent}>Real Digital Solutions.</span>
         </h1>
 

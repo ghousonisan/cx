@@ -640,8 +640,10 @@ export default function AboutPage() {
     <>
       <section className={styles.hero}>
         <Container className={styles.heroInner}>
+          {/* On phones the pill sits above the diagram, apart from the copy. */}
+          <HeroPill className={styles.phonePill}>About Us</HeroPill>
           <div className={styles.copy}>
-            <HeroPill>About Us</HeroPill>
+            <HeroPill className={styles.heroPill}>About Us</HeroPill>
             <h1 className={styles.title}>
               We build technology that moves{" "}
               <span className={styles.accent}>Businesses forward</span>

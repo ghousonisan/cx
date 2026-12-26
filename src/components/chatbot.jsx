@@ -6,7 +6,7 @@ import styles from "./chatbot.module.css";
 
 /* three.js plus the 2.7 MB mascot is far too much to put in front of a first
    paint for a button, so it is both code-split and held back until the page
-   has gone idle. The flat CX mark holds the spot until then. */
+   has gone idle. A still of the same robot holds the spot until it has drawn. */
 const MuxaroStage = lazy(() =>
   import("./muxaro").then((m) => ({ default: m.MuxaroStage })),
 );
@@ -18,7 +18,8 @@ const MuxaroStage = lazy(() =>
  */
 
 function Launcher({ onClick, ref, mascot }) {
-  const mark = <img src={asset.logoHead} alt="" className={styles.symbol} />;
+  const [live, setLive] = useState(false);
+  const showLive = useCallback(() => setLive(true), []);
 
   return (
     <button
@@ -29,15 +30,16 @@ function Launcher({ onClick, ref, mascot }) {
       aria-expanded={false}
       className={styles.float}
     >
-      {mascot ? (
-        <span className={styles.mascot}>
-          <Suspense fallback={mark}>
-            <MuxaroStage animation="Greeting" />
+      <span className={styles.mascot}>
+        {live ? null : (
+          <img src="/figma/chat/muxaro.webp" width={56} height={56} alt="" className={styles.still} />
+        )}
+        {mascot ? (
+          <Suspense fallback={null}>
+            <MuxaroStage animation="Greeting" onReady={showLive} />
           </Suspense>
-        </span>
-      ) : (
-        mark
-      )}
+        ) : null}
+      </span>
     </button>
   );
 }

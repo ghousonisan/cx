@@ -15,14 +15,14 @@ export const FILTERS = [
 
 /** Grouped by the rows they are drawn in on desktop. */
 export const CAPABILITIES = [
-  [{ label: "Custom Software Development", icon: "tag-code.svg", to: "/services/custom-software-solutions" }],
+  [
+    { label: "Custom Software Development", icon: "tag-code.svg", to: "/services/custom-software-solutions" },
+    { label: "Website Development", icon: "tag-globe.svg", to: "/services/web-and-app-development" },
+    // { label: "Landing Page Development", icon: "tag-file-text.svg", to: "/services/web-and-app-development" },
+  ],
   [
     { label: "Business Process Automation", icon: "tag-workflow-white.svg", to: "/services/custom-software-solutions" },
     { label: "E-Commerce Development", icon: "tag-shopping-bag.svg", to: "/services/web-and-app-development" },
-  ],
-  [
-    { label: "Website Development", icon: "tag-globe.svg", to: "/services/web-and-app-development" },
-    { label: "Landing Page Development", icon: "tag-file-text.svg", to: "/services/web-and-app-development" },
   ],
   [
     { label: "UI/UX Design", icon: "tag-pen-tool.svg", to: "/services/ui-ux-and-product-design" },

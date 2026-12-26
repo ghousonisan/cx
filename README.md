@@ -114,13 +114,16 @@ the marketing text can be edited without touching layout code.
   an endpoint, so none is wired up — point them at an API or form service when
   one exists.
 - **The chatbox needs a key.** `public/chat.php` holds the assistant's
-  instructions and calls the Claude API. On the web host the key goes in
-  `chat-config.php`, one folder above `public_html` (copy
-  `server/chat-config.example.php`). For `npm run dev`, put
-  `CHAT_API_KEY=...` in `.env.local`. Never put it in `src/` or `public/`.
+  instructions and calls the Claude API. Put
+  `CHAT_API_KEY=...` in `.env.local`: `npm run dev` reads it, and
+  `npm run build` writes it to `dist/chat-config.php` for the web host. A
+  `chat-config.php` one folder above `public_html` (copy
+  `server/chat-config.example.php`) wins over that one. Never put the key in
+  `src/` or `public/`, and never commit or share `dist`.
 - **Deploying needs an SPA fallback.** This is a client-rendered single-page
   app, so the host must serve `index.html` for any unmatched path, otherwise
-  deep links like `/services/seo-and-sem` will 404 on refresh. On Netlify add
+  deep links like `/services/seo-and-sem` will 404 on refresh.
+  `public/.htaccess` does this on Hostinger. On Netlify add
   `/* /index.html 200` to a `_redirects` file; on Vercel add a catch-all
   rewrite; on nginx use `try_files $uri /index.html`.
 - **SEO is weaker than server rendering.** Titles and meta descriptions are set

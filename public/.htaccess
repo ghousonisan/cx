@@ -1,0 +1,22 @@
+# Hostinger settings. The build copies this file into dist; upload it to public_html.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # The chatbox's private key is never served. chat.php can still read it.
+  RewriteRule ^chat-config\.php$ - [R=404,L]
+
+  # Real files (pictures, scripts, chat.php, send-mail.php) are served as they are.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # A missing picture or script stays "not found".
+  RewriteRule ^(assets|figma|models)/ - [R=404,L]
+
+  # Every other address is a page of the site, which index.html shows.
+  RewriteRule ^ index.html [L]
+</IfModule>

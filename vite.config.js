@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { chatConfig } from "./server/build-chat-config.js";
 import { devChat } from "./server/dev-chat.js";
 
 /* Hover effects only apply from 768px up; the mobile view (<768px) has none.
@@ -29,7 +30,7 @@ const desktopOnlyHover = () => ({
 desktopOnlyHover.postcss = true;
 
 export default defineConfig({
-  plugins: [react(), devChat()],
+  plugins: [react(), devChat(), chatConfig()],
   css: { postcss: { plugins: [desktopOnlyHover()] } },
   resolve: {
     alias: {

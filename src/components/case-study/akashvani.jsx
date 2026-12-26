@@ -139,7 +139,7 @@ export default function AkashvaniStudy() {
         </p>
       </Band>
 
-      <NextStep title="See more of our work" action="Back to portfolio" to="/" play="mask" theme={styles} />
+      <NextStep title="See more of our work" action="Back to Home" to="/" play="mask" theme={styles} />
     </Page>
   );
 }

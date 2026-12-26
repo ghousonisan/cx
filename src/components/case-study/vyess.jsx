@@ -51,7 +51,7 @@ export default function VyessStudy() {
         <img src={cs("vyess-hero.webp")} alt="" className={styles.experts} />
         <header className={styles.bar}>
           <Link to="/" className={cx(kit.back, styles.back)}>
-            Back to portfolio
+            Back to Home
           </Link>
           <span className={styles.logo}>
             <img src={art("logo-vyess.svg")} alt="Vyess FMS" width={198} height={46} />
@@ -215,7 +215,7 @@ export default function VyessStudy() {
         </ol>
       </Band>
 
-      <NextStep title="See more of our work" action="Back to portfolio" to="/" play="mask" theme={styles} />
+      <NextStep title="See more of our work" action="Back to Home" to="/" play="mask" theme={styles} />
     </Page>
   );
 }

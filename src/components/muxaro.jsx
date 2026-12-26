@@ -1,5 +1,5 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { LoopOnce, LoopRepeat } from "three";
 
@@ -61,7 +61,7 @@ function FitCamera({ margin = 1.12 }) {
   return null;
 }
 
-function Model({ animation, onFinished, still }) {
+function Model({ animation, onFinished, onReady, still }) {
   const { scene, animations } = useGLTF(MODEL_URL);
   const { actions, mixer } = useAnimations(animations, scene);
 
@@ -89,14 +89,23 @@ function Model({ animation, onFinished, still }) {
     return () => mixer.removeEventListener("finished", handleFinished);
   }, [mixer, onFinished, still]);
 
+  // Runs just before the first frame with the model in it is drawn.
+  const drawn = useRef(false);
+  useFrame(() => {
+    if (drawn.current) return;
+    drawn.current = true;
+    requestAnimationFrame(() => onReady?.());
+  });
+
   return <primitive object={scene} />;
 }
 
 /**
  * Renders MUXARO on a transparent canvas, sized by its container. Pass any
  * name from MUXARO_ANIMATIONS; "Greeting" plays once and settles into "Idle".
+ * `onReady` is called once the model is on screen.
  */
-export function MuxaroStage({ animation = "Idle", className, label = "", style }) {
+export function MuxaroStage({ animation = "Idle", className, label = "", onReady, style }) {
   const [still] = useState(prefersReducedMotion);
   const [clip, setClip] = useState(animation);
 
@@ -111,6 +120,9 @@ export function MuxaroStage({ animation = "Idle", className, label = "", style }
       // the mascot is decorative and clicks belong to whatever contains it.
       style={{ pointerEvents: "none", ...style }}
       camera={{ position: [0, MODEL.centerY, 3.5], fov: 35 }}
+      // Measure the layout size, not the on-screen one: the launcher scales in as
+      // the page opens, and the canvas would keep that smaller size until a scroll.
+      resize={{ offsetSize: true, scroll: false }}
       dpr={[1, 2]}
       // A static pose needs a frame on demand, not a render loop.
       frameloop={still ? "demand" : "always"}
@@ -126,7 +138,7 @@ export function MuxaroStage({ animation = "Idle", className, label = "", style }
       <directionalLight position={[2, 3, 3]} intensity={2.2} />
       <directionalLight position={[-3, 1, -2]} intensity={0.8} />
       <Suspense fallback={null}>
-        <Model animation={clip} onFinished={settle} still={still} />
+        <Model animation={clip} onFinished={settle} onReady={onReady} still={still} />
       </Suspense>
     </Canvas>
   );

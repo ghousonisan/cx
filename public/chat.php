@@ -6,8 +6,9 @@
  *   POST /chat.php   {"messages":[{"role":"user","content":"Hi"}]}
  *   ->               {"ok":true,"reply":"..."}
  *
- * Upload this file to public_html next to index.html. The key goes in
- * chat-config.php one folder ABOVE public_html (see server/chat-config.example.php).
+ * Upload this file to public_html next to index.html. The key is read from
+ * chat-config.php, one folder ABOVE public_html if it is there (see
+ * server/chat-config.example.php), else next to this file, where the build puts it.
  */
 
 // ---- Settings -------------------------------------------------------------
@@ -136,6 +137,7 @@ foreach (is_array($input['messages'] ?? null) ? array_slice($input['messages'], 
 if (!$messages || end($messages)['role'] !== 'user') fail(400, 'message');
 
 $configFile = dirname(__DIR__) . '/chat-config.php';
+if (!is_file($configFile)) $configFile = __DIR__ . '/chat-config.php';
 $config = is_file($configFile) ? include $configFile : [];
 $key = trim((string) ($config['CHAT_API_KEY'] ?? getenv('CHAT_API_KEY')));
 if ($key === '') {

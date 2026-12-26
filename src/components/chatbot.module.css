@@ -33,18 +33,21 @@
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
 }
 
-.symbol {
-  display: block;
-  height: 19px;
-  width: auto;
-}
-
 /* The canvas fills this box; r3f sizes itself to its parent. */
 .mascot {
+  position: relative;
   display: block;
   width: 56px;
   height: 56px;
   flex: none;
+}
+
+/* The robot before its 3D version has drawn, in exactly the same place. */
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .panel {
